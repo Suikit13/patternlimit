@@ -1,0 +1,9 @@
+{
+  "patternlimit.screen.title": "Limit der Schablonen-Zugriffs-Konsole",
+  "patternlimit.screen.description": "Maximale Anzahl an Schablonen pro Container, die an die Schablonen-Zugriffs-Konsole von AE2 gesendet wird. Änderungen werden sofort übernommen.",
+  "patternlimit.slider.value": "Limit: %s Schablonen",
+  "patternlimit.screen.reset": "Auf Standard zurücksetzen (2048)",
+  "commands.patternlimit.show": "Das Limit der Schablonen-Zugriffs-Konsole liegt derzeit bei %s Schablonen.",
+  "commands.patternlimit.set": "Das Limit der Schablonen-Zugriffs-Konsole wurde auf %s Schablonen festgelegt.",
+  "commands.patternlimit.set.snapped": "Das Limit der Schablonen-Zugriffs-Konsole wurde auf %s Schablonen festgelegt (angefragt: %s, auf ein Vielfaches von 64 gerundet)."
+}

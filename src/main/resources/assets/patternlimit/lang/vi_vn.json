@@ -1,0 +1,9 @@
+{
+  "patternlimit.screen.title": "Giới hạn Terminal Truy cập Mẫu",
+  "patternlimit.screen.description": "Số lượng mẫu tối đa cho mỗi vật chứa được gửi đến Terminal Truy cập Mẫu của AE2. Thay đổi có hiệu lực ngay lập tức.",
+  "patternlimit.slider.value": "Giới hạn: %s mẫu",
+  "patternlimit.screen.reset": "Đặt lại về mặc định (2048)",
+  "commands.patternlimit.show": "Giới hạn Terminal Truy cập Mẫu hiện tại là %s mẫu.",
+  "commands.patternlimit.set": "Đã đặt giới hạn Terminal Truy cập Mẫu thành %s mẫu.",
+  "commands.patternlimit.set.snapped": "Đã đặt giới hạn Terminal Truy cập Mẫu thành %s mẫu (yêu cầu: %s, đã làm tròn đến bội số của 64)."
+}

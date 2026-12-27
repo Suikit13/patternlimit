@@ -1,0 +1,9 @@
+{
+  "patternlimit.screen.title": "Batas Terminal Akses Pola",
+  "patternlimit.screen.description": "Jumlah maksimum pola per kontainer yang dikirim ke Terminal Akses Pola AE2. Perubahan langsung berlaku.",
+  "patternlimit.slider.value": "Batas: %s pola",
+  "patternlimit.screen.reset": "Kembalikan ke bawaan (2048)",
+  "commands.patternlimit.show": "Batas Terminal Akses Pola saat ini adalah %s pola.",
+  "commands.patternlimit.set": "Batas Terminal Akses Pola telah diatur ke %s pola.",
+  "commands.patternlimit.set.snapped": "Batas Terminal Akses Pola telah diatur ke %s pola (diminta %s, dibulatkan ke kelipatan 64)."
+}

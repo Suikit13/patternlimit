@@ -1,0 +1,9 @@
+{
+  "patternlimit.screen.title": "Limite del Terminale di Accesso Modelli",
+  "patternlimit.screen.description": "Numero massimo di modelli per contenitore inviati al Terminale di Accesso Modelli di AE2. Le modifiche vengono applicate immediatamente.",
+  "patternlimit.slider.value": "Limite: %s modelli",
+  "patternlimit.screen.reset": "Ripristina predefinito (2048)",
+  "commands.patternlimit.show": "Il limite del Terminale di Accesso Modelli è attualmente di %s modelli.",
+  "commands.patternlimit.set": "Il limite del Terminale di Accesso Modelli è stato impostato a %s modelli.",
+  "commands.patternlimit.set.snapped": "Il limite del Terminale di Accesso Modelli è stato impostato a %s modelli (richiesti %s, arrotondato a un multiplo di 64)."
+}

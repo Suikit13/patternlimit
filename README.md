@@ -40,7 +40,7 @@ There is no AE2 config option for this limit, and it is still hard-coded to `128
 - In-game config screen with a **slider** (Mods → Pattern Access Limit → Config) — useful in singleplayer and on the host of an integrated server.
 - Config file: `config/patternlimit-common.toml` (`maxPatterns`).
 - Server admin command: **`/aepattern limit [<value>]`** for dedicated servers.
-- English and French translations (`en_us`, `fr_fr`).
+- Translated into **22 languages** (see [Languages](#languages)).
 - No blocks, items, recipes or world data are added; the mod can be added or removed at any time without affecting your saves.
 - Works with any AE2 addon — the limit applies to the Pattern Access Terminal itself, not to a specific addon.
 
@@ -109,6 +109,37 @@ The packet format is identical to AE2's; only the maximum entry count changes. N
 - Recommended values for servers: **2048–4096**. Very high values (e.g. 16384) sync a very large list to every player who opens the terminal, which can produce large packets and client-side memory/bandwidth usage.
 - If an admin lowers the limit below the number of patterns in a container, opening the terminal on that network will disconnect again for that container (with the clear message described above).
 
+## Languages
+
+All mod strings (config screen, slider, reset button and `/aepattern limit` feedback) are translated into 22 languages — the most spoken languages among those supported by Minecraft Java:
+
+| # | Language | Locale |
+|---|---|---|
+| 1 | English | `en_us` |
+| 2 | 简体中文 (Mandarin) | `zh_cn` |
+| 3 | हिन्दी (Hindi) | `hi_in` |
+| 4 | Español (Spanish) | `es_es` |
+| 5 | Français (French) | `fr_fr` |
+| 6 | العربية (Arabic) | `ar_sa` |
+| 7 | Português – Brasil (Portuguese) | `pt_br` |
+| 8 | Русский (Russian) | `ru_ru` |
+| 9 | Bahasa Indonesia (Indonesian) | `id_id` |
+| 10 | Deutsch (German) | `de_de` |
+| 11 | 日本語 (Japanese) | `ja_jp` |
+| 12 | Türkçe (Turkish) | `tr_tr` |
+| 13 | தமிழ் (Tamil) | `ta_in` |
+| 14 | 繁體中文 – 香港 (Cantonese / Traditional Chinese) | `zh_hk` |
+| 15 | Tiếng Việt (Vietnamese) | `vi_vn` |
+| 16 | Filipino | `fil_ph` |
+| 17 | 한국어 (Korean) | `ko_kr` |
+| 18 | فارسی (Persian) | `fa_ir` |
+| 19 | Italiano (Italian) | `it_it` |
+| 20 | ไทย (Thai) | `th_th` |
+| 21 | ಕನ್ನಡ (Kannada) | `kn_in` |
+| 22 | Polski (Polish) | `pl_pl` |
+
+The Minecraft client automatically picks the translation matching its selected language; no configuration is needed. Some of the world's most spoken languages (Bengali, Urdu, Marathi, Telugu, Hausa, Swahili, …) have no selectable locale in Minecraft Java 1.21.1 and are therefore not included. Translations are best-effort; corrections are welcome via issues or pull requests.
+
 ## Compatibility and limitations
 
 - Targets AE2 19.2.x's `PatternAccessTerminalPacket` (verified with AE2 19.2.20). If a future AE2 or Minecraft version changes that class, the mod will need an update.
@@ -141,6 +172,10 @@ src/main/resources/
 ```
 
 ## Changelog
+
+### 1.2.0
+
+- Added translations for 22 languages (see [Languages](#languages)); no code changes.
 
 ### 1.1.0
 

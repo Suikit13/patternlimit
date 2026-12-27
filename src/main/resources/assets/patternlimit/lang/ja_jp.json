@@ -1,0 +1,9 @@
+{
+  "patternlimit.screen.title": "パターンアクセスターミナルの上限",
+  "patternlimit.screen.description": "AE2 のパターンアクセスターミナルに送信される、コンテナごとのパターンの最大数。変更は即座に反映されます。",
+  "patternlimit.slider.value": "上限: %s パターン",
+  "patternlimit.screen.reset": "デフォルトに戻す (2048)",
+  "commands.patternlimit.show": "パターンアクセスターミナルの上限は現在 %s パターンです。",
+  "commands.patternlimit.set": "パターンアクセスターミナルの上限を %s パターンに設定しました。",
+  "commands.patternlimit.set.snapped": "パターンアクセスターミナルの上限を %s パターンに設定しました（要求値: %s、64 の倍数に丸められました）。"
+}

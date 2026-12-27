@@ -1,0 +1,9 @@
+{
+  "patternlimit.screen.title": "Limitasyon ng Pattern Access Terminal",
+  "patternlimit.screen.description": "Pinakamaraming pattern sa bawat container na ipinapadala sa Pattern Access Terminal ng AE2. Agad na inilalapat ang mga pagbabago.",
+  "patternlimit.slider.value": "Limitasyon: %s pattern",
+  "patternlimit.screen.reset": "I-reset sa default (2048)",
+  "commands.patternlimit.show": "Kasalukuyang %s pattern ang limitasyon ng Pattern Access Terminal.",
+  "commands.patternlimit.set": "Itinakda ang limitasyon ng Pattern Access Terminal sa %s pattern.",
+  "commands.patternlimit.set.snapped": "Itinakda ang limitasyon ng Pattern Access Terminal sa %s pattern (hiniling: %s, ni-round sa multiple ng 64)."
+}

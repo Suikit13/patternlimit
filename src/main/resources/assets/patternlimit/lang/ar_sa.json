@@ -1,0 +1,9 @@
+{
+  "patternlimit.screen.title": "حدّ طرفية الوصول إلى الأنماط",
+  "patternlimit.screen.description": "الحد الأقصى لعدد الأنماط المُرسَلة لكل حاوية إلى طرفية الوصول إلى الأنماط في AE2. تُطبَّق التغييرات فورًا.",
+  "patternlimit.slider.value": "الحد: %s نمطًا",
+  "patternlimit.screen.reset": "إعادة التعيين إلى الافتراضي (2048)",
+  "commands.patternlimit.show": "حدّ طرفية الوصول إلى الأنماط حاليًا %s نمطًا.",
+  "commands.patternlimit.set": "تم تعيين حدّ طرفية الوصول إلى الأنماط على %s نمطًا.",
+  "commands.patternlimit.set.snapped": "تم تعيين حدّ طرفية الوصول إلى الأنماط على %s نمطًا (المطلوب %s، وتم التقريب إلى مضاعف 64)."
+}

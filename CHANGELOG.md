@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.0 — 2026-12-27
+
+### Added
+- Translations for 20 additional languages (22 languages in total):
+  `zh_cn` (简体中文), `zh_hk` (繁體中文, 香港), `hi_in` (हिन्दी), `es_es` (Español), `ar_sa` (العربية),
+  `pt_br` (Português – Brasil), `ru_ru` (Русский), `id_id` (Bahasa Indonesia), `de_de` (Deutsch),
+  `ja_jp` (日本語), `tr_tr` (Türkçe), `ta_in` (தமிழ்), `vi_vn` (Tiếng Việt), `fil_ph` (Filipino),
+  `ko_kr` (한국어), `fa_ir` (فارسی), `it_it` (Italiano), `th_th` (ไทย), `kn_in` (ಕನ್ನಡ), `pl_pl` (Polski).
+  Translation of all mod strings: config screen, slider, reset button, `/aepattern limit` feedback.
+
+### Notes
+- No code changes; only language files (`assets/patternlimit/lang/*.json`) were added.
+- Locales not shipped by Minecraft Java 1.21.1 (e.g. Bengali, Urdu, Marathi, Telugu, Hausa, Swahili) cannot be selected in-game and are therefore not included.
+
 ## 1.1.0 — 2026-12-27
 
 First public release.

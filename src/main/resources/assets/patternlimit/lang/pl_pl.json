@@ -1,0 +1,9 @@
+{
+  "patternlimit.screen.title": "Limit terminala dostępu do wzorców",
+  "patternlimit.screen.description": "Maksymalna liczba wzorców na kontener wysyłana do terminala dostępu do wzorców AE2. Zmiany działają natychmiast.",
+  "patternlimit.slider.value": "Limit: %s wzorców",
+  "patternlimit.screen.reset": "Przywróć domyślne (2048)",
+  "commands.patternlimit.show": "Limit terminala dostępu do wzorców wynosi obecnie %s wzorców.",
+  "commands.patternlimit.set": "Ustawiono limit terminala dostępu do wzorców na %s wzorców.",
+  "commands.patternlimit.set.snapped": "Ustawiono limit terminala dostępu do wzorców na %s wzorców (żądano %s, zaokrąglono do wielokrotności 64)."
+}

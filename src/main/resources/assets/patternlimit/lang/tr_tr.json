@@ -1,0 +1,9 @@
+{
+  "patternlimit.screen.title": "Şablon Erişim Terminali Sınırı",
+  "patternlimit.screen.description": "AE2'nin Şablon Erişim Terminaline her kapsayıcı için gönderilen en fazla şablon sayısı. Değişiklikler anında uygulanır.",
+  "patternlimit.slider.value": "Sınır: %s şablon",
+  "patternlimit.screen.reset": "Varsayılana sıfırla (2048)",
+  "commands.patternlimit.show": "Şablon Erişim Terminali sınırı şu anda %s şablon.",
+  "commands.patternlimit.set": "Şablon Erişim Terminali sınırı %s şablon olarak ayarlandı.",
+  "commands.patternlimit.set.snapped": "Şablon Erişim Terminali sınırı %s şablon olarak ayarlandı (istenen: %s, 64'ün katına yuvarlandı)."
+}

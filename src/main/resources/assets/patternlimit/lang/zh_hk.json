@@ -1,0 +1,9 @@
+{
+  "patternlimit.screen.title": "樣板存取終端機上限",
+  "patternlimit.screen.description": "傳送到 AE2 樣板存取終端機的每個容器最多樣板數量。修改立即生效。",
+  "patternlimit.slider.value": "上限：%s 個樣板",
+  "patternlimit.screen.reset": "恢復預設（2048）",
+  "commands.patternlimit.show": "樣板存取終端機的目前上限為 %s 個樣板。",
+  "commands.patternlimit.set": "樣板存取終端機上限已設為 %s 個樣板。",
+  "commands.patternlimit.set.snapped": "樣板存取終端機上限已設為 %s 個樣板（要求值 %s，已四捨五入至 64 的倍數）。"
+}

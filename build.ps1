@@ -55,7 +55,7 @@ Copy-Item (Join-Path $res "*") $classes -Recurse -Force
 # Package jar
 $jarDir = Join-Path $proj "build\libs"
 New-Item -ItemType Directory -Force -Path $jarDir | Out-Null
-$jarPath = Join-Path $jarDir "patternlimit-1.1.0.jar"
+$jarPath = Join-Path $jarDir "patternlimit-1.2.0.jar"
 if (Test-Path $jarPath) { Remove-Item $jarPath -Force }
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem

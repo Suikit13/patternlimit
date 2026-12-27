@@ -1,0 +1,9 @@
+{
+  "patternlimit.screen.title": "样板管理终端上限",
+  "patternlimit.screen.description": "发送到 AE2 样板管理终端的每个容器最多样板数量。修改立即生效。",
+  "patternlimit.slider.value": "上限：%s 个样板",
+  "patternlimit.screen.reset": "恢复默认（2048）",
+  "commands.patternlimit.show": "样板管理终端的当前上限为 %s 个样板。",
+  "commands.patternlimit.set": "样板管理终端上限已设为 %s 个样板。",
+  "commands.patternlimit.set.snapped": "样板管理终端上限已设为 %s 个样板（请求值 %s，已四舍五入为 64 的倍数）。"
+}

@@ -1,0 +1,9 @@
+{
+  "patternlimit.screen.title": "محدودیت ترمینال دسترسی به الگوها",
+  "patternlimit.screen.description": "حداکثر تعداد الگوهایی که برای هر ظرف به ترمینال دسترسی به الگوهای AE2 فرستاده می‌شود. تغییرات فوراً اعمال می‌شوند.",
+  "patternlimit.slider.value": "محدودیت: %s الگو",
+  "patternlimit.screen.reset": "بازنشانی به پیش‌فرض (2048)",
+  "commands.patternlimit.show": "محدودیت ترمینال دسترسی به الگوها در حال حاضر %s الگو است.",
+  "commands.patternlimit.set": "محدودیت ترمینال دسترسی به الگوها روی %s الگو تنظیم شد.",
+  "commands.patternlimit.set.snapped": "محدودیت ترمینال دسترسی به الگوها روی %s الگو تنظیم شد (درخواستی: %s، گرد شده به مضربی از 64)."
+}

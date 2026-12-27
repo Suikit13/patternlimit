@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="patternlimit"
-version="1.1.0"
+version="1.2.0"
 displayName="Pattern Access Limit"
 description="Raises AE2's Pattern Access Terminal slot limit from the hard-coded 128 to a configurable value (128-16384) adjustable with an in-game slider."
 

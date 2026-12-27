@@ -1,0 +1,9 @@
+{
+  "patternlimit.screen.title": "Límite del Terminal de Acceso a los Patrones",
+  "patternlimit.screen.description": "Número máximo de patrones por contenedor enviados al Terminal de Acceso a los Patrones de AE2. Los cambios se aplican inmediatamente.",
+  "patternlimit.slider.value": "Límite: %s patrones",
+  "patternlimit.screen.reset": "Restablecer al valor predeterminado (2048)",
+  "commands.patternlimit.show": "El límite del Terminal de Acceso a los Patrones es actualmente de %s patrones.",
+  "commands.patternlimit.set": "El límite del Terminal de Acceso a los Patrones se ha establecido en %s patrones.",
+  "commands.patternlimit.set.snapped": "El límite del Terminal de Acceso a los Patrones se ha establecido en %s patrones (solicitado: %s, redondeado a un múltiplo de 64)."
+}
