@@ -1,5 +1,7 @@
 # Pattern Access Limit
 
+<img src="icon.png" width="140" alt="Pattern Access Limit icon">
+
 **Raises Applied Energistics 2's Pattern Access Terminal limit from the hard-coded 128 to a configurable value (128–16384, default 2048).**
 
 A small NeoForge 1.21.1 utility mod for AE2 networks that contain a single pattern container with more than 128 patterns — for example the **Quantum CPU** (1620 pattern slots) or **Insane Pattern Provider** from InsaneAE, or any other addon that exposes a large pattern inventory to the ME Pattern Access Terminal.
@@ -191,6 +193,7 @@ src/main/resources/
 
 ## License
 
-[MIT](LICENSE) © 2026 Suikit.
+- **Code and documentation:** [MIT](LICENSE) © 2026 Suikit.
+- **Project icon (`icon.png`):** derived from Applied Energistics 2 textures — © 2020 Ridanisaurus Rid, © 2013–2020 AlgorithmX2 et al. — licensed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). The icon is distributed under the same CC BY-NC-SA 3.0 license (attribution, non-commercial, share-alike) and is not covered by the MIT license of the rest of the project.
 
 Not affiliated with or endorsed by Applied Energistics 2, NeoForge, InsaneAE or any other addon.

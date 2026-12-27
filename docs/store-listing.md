@@ -10,7 +10,7 @@ Textes prêts à coller pour Modrinth et CurseForge (v1.2.0). Le README du dép�
 | Nom (FR) | Pattern Access Limit (limite du terminal d'accès aux patterns AE2) |
 | Slug | `patternlimit` |
 | Version | 1.2.0 |
-| Licence | MIT |
+| Licence | MIT (code et documentation) · CC BY-NC-SA 3.0 (icône, dérivée des textures d'AE2 — © 2020 Ridanisaurus Rid, © 2013–2020 AlgorithmX2 et al.) |
 | Minecraft | 1.21.1 |
 | Loader | NeoForge 21.1.169+ |
 | Dépendance | Applied Energistics 2 19.2.0+ (obligatoire) |
@@ -85,7 +85,8 @@ A Mixin redirects the `ByteBufCodecs.map(..., 128)` call in `PatternAccessTermin
 ### Links
 
 - Source & issues: https://github.com/Suikit13/patternlimit
-- License: MIT
+- Code and documentation: MIT © 2026 Suikit.
+- Icon: derived from Applied Energistics 2 textures — © 2020 Ridanisaurus Rid, © 2013–2020 AlgorithmX2 et al. — licensed under CC BY-NC-SA 3.0 (https://creativecommons.org/licenses/by-nc-sa/3.0/). The icon is distributed under CC BY-NC-SA 3.0 and is not covered by the MIT license of the rest of the project.
 
 ---
 
@@ -145,7 +146,8 @@ Un Mixin redirige l'appel `ByteBufCodecs.map(..., 128)` de l'initialiseur statiq
 ### Liens
 
 - Source et issues : https://github.com/Suikit13/patternlimit
-- Licence : MIT
+- Code et documentation : MIT © 2026 Suikit.
+- Icône : dérivée des textures d'Applied Energistics 2 — © 2020 Ridanisaurus Rid, © 2013–2020 AlgorithmX2 et al. — sous licence CC BY-NC-SA 3.0 (https://creativecommons.org/licenses/by-nc-sa/3.0/). L'icône est distribuée sous CC BY-NC-SA 3.0 et n'est pas couverte par la licence MIT du reste du projet.
 
 ## Changelog v1.2.0 (pour la release)
 
