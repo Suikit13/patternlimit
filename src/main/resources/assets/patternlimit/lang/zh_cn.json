@@ -10,5 +10,8 @@
   "patternlimit.screen.hint": "在专用服务器上，上限由服务器设置：/aepattern limit <value>",
   "patternlimit.disconnect.too_many": "样板容器“%s”包含 %s 个样板，超过了服务器的上限 %s。请让管理员使用 /aepattern limit <value> 提高上限。",
   "patternlimit.tooltip.limit": "样板管理终端上限：%s 个样板",
-  "patternlimit.tooltip.container": "样板：%s（上限：%s）"
+  "patternlimit.tooltip.container": "样板：%s（上限：%s）",
+  "commands.patternlimit.confirm.required": "警告：%s 个样板超过了正常最大值 %s。大量样板可能导致巨大的数据包并占用大量客户端内存/带宽。请在 60 秒内运行 /aepattern limit confirm 以应用。",
+  "commands.patternlimit.confirm.none": "没有待确认的高上限（请先运行 /aepattern limit <value>；请求会在 60 秒后过期）。",
+  "patternlimit.screen.high_limit": "已确认的高上限：%s 个样板（超过正常最大值 %s）— 使用 /aepattern limit 修改"
 }

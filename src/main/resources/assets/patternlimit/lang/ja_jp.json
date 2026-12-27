@@ -10,5 +10,8 @@
   "patternlimit.screen.hint": "専用サーバーでは、上限はサーバー側で設定されます: /aepattern limit <value>",
   "patternlimit.disconnect.too_many": "パターンコンテナ「%s」には %s パターンが含まれており、サーバーの上限 %s を超えています。管理者に /aepattern limit <value> で上限を上げてもらってください。",
   "patternlimit.tooltip.limit": "パターンアクセスターミナルの上限: %s パターン",
-  "patternlimit.tooltip.container": "パターン: %s (上限: %s)"
+  "patternlimit.tooltip.container": "パターン: %s (上限: %s)",
+  "commands.patternlimit.confirm.required": "警告: %s パターンは通常の上限 %s を超えています。大量のパターンは巨大なパケットとクライアントのメモリ/帯域消費を引き起こす可能性があります。適用するには 60 秒以内に /aepattern limit confirm を実行してください。",
+  "commands.patternlimit.confirm.none": "確認待ちの上限値はありません（先に /aepattern limit <value> を実行してください。リクエストは 60 秒で期限切れになります）。",
+  "patternlimit.screen.high_limit": "確認済みの高上限: %s パターン（通常の上限 %s を超過）— 変更するには /aepattern limit を使用"
 }

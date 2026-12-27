@@ -10,5 +10,8 @@
   "patternlimit.screen.hint": "Sa dedicated server, ang limitasyon ay itinatakda ng server: /aepattern limit <value>",
   "patternlimit.disconnect.too_many": "Ang pattern container na \"%s\" ay may %s pattern, na lumalampas sa limitasyon ng server na %s. Hilingin sa isang admin na taasan ito gamit ang /aepattern limit <value>.",
   "patternlimit.tooltip.limit": "Limitasyon ng Pattern Access Terminal: %s pattern",
-  "patternlimit.tooltip.container": "Mga pattern: %s (limitasyon: %s)"
+  "patternlimit.tooltip.container": "Mga pattern: %s (limitasyon: %s)",
+  "commands.patternlimit.confirm.required": "Babala: ang %s pattern ay lumalampas sa normal na maximum na %s. Ang napakalaking listahan ng pattern ay maaaring magdulot ng malalaking packet at mataas na paggamit ng memory/bandwidth ng client. Patakbuhin ang /aepattern limit confirm sa loob ng 60 segundo para ilapat ito.",
+  "commands.patternlimit.confirm.none": "Walang nakabinbing mataas na limitasyon na kukumpirmahin (patakbuhin muna ang /aepattern limit <value>; mag-e-expire ang kahilingan pagkatapos ng 60 segundo).",
+  "patternlimit.screen.high_limit": "Kumpirmadong mataas na limitasyon: %s pattern (lampas sa normal na maximum na %s) — gamitin ang /aepattern limit para baguhin ito"
 }

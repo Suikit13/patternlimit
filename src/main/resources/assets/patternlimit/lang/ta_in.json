@@ -10,5 +10,8 @@
   "patternlimit.screen.hint": "டெடிகேட்டட் சர்வரில் வரம்பை சர்வர் அமைக்கும்: /aepattern limit <value>",
   "patternlimit.disconnect.too_many": "பேட்டர்ன் கொள்கலன் \"%s\"-இல் %s பேட்டர்ன்கள் உள்ளன, இது சர்வர் வரம்பான %s-ஐ மீறுகிறது. /aepattern limit <value> மூலம் வரம்பை உயர்த்த ஒரு அட்மினைக் கேளுங்கள்.",
   "patternlimit.tooltip.limit": "பேட்டர்ன் அணுகல் டெர்மினல் வரம்பு: %s பேட்டர்ன்கள்",
-  "patternlimit.tooltip.container": "பேட்டர்ன்கள்: %s (வரம்பு: %s)"
+  "patternlimit.tooltip.container": "பேட்டர்ன்கள்: %s (வரம்பு: %s)",
+  "commands.patternlimit.confirm.required": "எச்சரிக்கை: %s பேட்டர்ன்கள் இயல்பான அதிகபட்சம் %s-ஐ மீறுகிறது. அதிக பேட்டர்ன்கள் பெரிய பாக்கெட்டுகளையும் அதிக கிளையண்ட் நினைவகம்/பேண்ட்விட்த் பயன்பாட்டையும் ஏற்படுத்தலாம். பயன்படுத்த 60 வினாடிகளுக்குள் /aepattern limit confirm-ஐ இயக்கவும்.",
+  "commands.patternlimit.confirm.none": "உறுதிப்படுத்த காத்திருக்கும் உயர் வரம்பு இல்லை (முதலில் /aepattern limit <value> இயக்கவும்; கோரிக்கை 60 வினாடிகளில் காலாவதியாகும்).",
+  "patternlimit.screen.high_limit": "உறுதிப்படுத்தப்பட்ட உயர் வரம்பு: %s பேட்டர்ன்கள் (இயல்பான அதிகபட்சம் %s-ஐ மீறி) — மாற்ற /aepattern limit-ஐ பயன்படுத்தவும்"
 }

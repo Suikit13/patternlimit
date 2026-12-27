@@ -10,5 +10,8 @@
   "patternlimit.screen.hint": "Su un server dedicato, il limite è impostato dal server: /aepattern limit <value>",
   "patternlimit.disconnect.too_many": "Il contenitore di modelli \"%s\" contiene %s modelli, superando il limite del server di %s. Chiedi a un admin di aumentarlo con /aepattern limit <value>.",
   "patternlimit.tooltip.limit": "Limite del Terminale di Accesso Modelli: %s modelli",
-  "patternlimit.tooltip.container": "Modelli: %s (limite: %s)"
+  "patternlimit.tooltip.container": "Modelli: %s (limite: %s)",
+  "commands.patternlimit.confirm.required": "Avviso: %s modelli supera il massimo normale di %s. Elenchi molto grandi di modelli possono generare pacchetti enormi e un alto uso di memoria/banda del client. Esegui /aepattern limit confirm entro 60 secondi per applicarlo.",
+  "commands.patternlimit.confirm.none": "Nessun limite alto in attesa di conferma (esegui prima /aepattern limit <value>; la richiesta scade dopo 60 secondi).",
+  "patternlimit.screen.high_limit": "Limite alto confermato: %s modelli (oltre il massimo normale di %s) — usa /aepattern limit per modificarlo"
 }

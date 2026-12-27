@@ -10,5 +10,8 @@
   "patternlimit.screen.hint": "Auf einem dedizierten Server wird das Limit vom Server festgelegt: /aepattern limit <value>",
   "patternlimit.disconnect.too_many": "Der Schablonen-Container \"%s\" enthält %s Schablonen und überschreitet damit das Server-Limit von %s. Bitte einen Admin, es mit /aepattern limit <value> zu erhöhen.",
   "patternlimit.tooltip.limit": "Limit der Schablonen-Zugriffs-Konsole: %s Schablonen",
-  "patternlimit.tooltip.container": "Schablonen: %s (Limit: %s)"
+  "patternlimit.tooltip.container": "Schablonen: %s (Limit: %s)",
+  "commands.patternlimit.confirm.required": "Warnung: %s Schablonen überschreitet das normale Maximum von %s. Sehr große Schablonenlisten können riesige Pakete und hohe clientseitige Speicher-/Bandbreitennutzung verursachen. Führe innerhalb von 60 Sekunden /aepattern limit confirm aus, um es anzuwenden.",
+  "commands.patternlimit.confirm.none": "Kein ausstehendes hohes Limit zur Bestätigung (führe zuerst /aepattern limit <value> aus; eine Anfrage verfällt nach 60 Sekunden).",
+  "patternlimit.screen.high_limit": "Bestätigtes hohes Limit: %s Schablonen (über dem normalen Maximum von %s) — mit /aepattern limit ändern"
 }

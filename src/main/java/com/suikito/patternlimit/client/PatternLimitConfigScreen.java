@@ -22,6 +22,8 @@ public final class PatternLimitConfigScreen extends Screen {
     private MaxPatternsSlider slider;
     private boolean serverManaged;
     private int serverLimit;
+    private boolean highLimitManaged;
+    private int highLimitValue;
 
     public PatternLimitConfigScreen(Screen parent) {
         super(Component.translatable("patternlimit.screen.title"));
@@ -38,9 +40,15 @@ public final class PatternLimitConfigScreen extends Screen {
                 && this.minecraft.getConnection() != null
                 && !this.minecraft.hasSingleplayerServer()
                 && ClientLimitState.hasServerLimit();
+        this.highLimitManaged = false;
 
         if (this.serverManaged) {
             this.serverLimit = ClientLimitState.getServerLimit();
+        } else if (PatternLimitConfig.get() > PatternLimitConfig.MAX) {
+            // A confirmed high limit (> 16384) is active locally: show it read-only; use
+            // /aepattern limit <value> to go back to a normal slider value.
+            this.highLimitManaged = true;
+            this.highLimitValue = PatternLimitConfig.get();
         } else {
             this.slider = new MaxPatternsSlider(centerX - SLIDER_WIDTH / 2, centerY - 10, SLIDER_WIDTH, 20);
             addRenderableWidget(this.slider);
@@ -75,6 +83,14 @@ public final class PatternLimitConfigScreen extends Screen {
             guiGraphics.drawCenteredString(this.font,
                     Component.translatable("patternlimit.screen.server_managed", this.serverLimit),
                     centerX, centerY - 4, MANAGED_COLOR);
+        } else if (this.highLimitManaged) {
+            List<FormattedCharSequence> highLines = this.font.split(Component.translatable(
+                    "patternlimit.screen.high_limit", this.highLimitValue, PatternLimitConfig.MAX), MAX_TEXT_WIDTH);
+            int hy = centerY - 4 - (highLines.size() - 1) * 5;
+            for (FormattedCharSequence line : highLines) {
+                guiGraphics.drawCenteredString(this.font, line, centerX, hy, MANAGED_COLOR);
+                hy += 11;
+            }
         } else if (this.slider != null) {
             int sliderX = centerX - SLIDER_WIDTH / 2;
             int sliderY = centerY - 10;
@@ -95,7 +111,7 @@ public final class PatternLimitConfigScreen extends Screen {
 
     @Override
     public void onClose() {
-        if (!this.serverManaged) {
+        if (!this.serverManaged && !this.highLimitManaged) {
             PatternLimitConfig.save();
         }
         if (this.minecraft != null) {

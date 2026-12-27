@@ -10,5 +10,8 @@
   "patternlimit.screen.hint": "На выделенном сервере лимит задаётся сервером: /aepattern limit <value>",
   "patternlimit.disconnect.too_many": "Контейнер шаблонов «%s» содержит %s шаблонов, что превышает лимит сервера %s. Попросите администратора увеличить его командой /aepattern limit <value>.",
   "patternlimit.tooltip.limit": "Лимит МЭ терминала доступа к шаблонам: %s шаблонов",
-  "patternlimit.tooltip.container": "Шаблоны: %s (лимит: %s)"
+  "patternlimit.tooltip.container": "Шаблоны: %s (лимит: %s)",
+  "commands.patternlimit.confirm.required": "Внимание: %s шаблонов превышает обычный максимум %s. Очень большие списки шаблонов могут создавать огромные пакеты и высокую нагрузку на память/трафик клиента. Чтобы применить, выполните /aepattern limit confirm в течение 60 секунд.",
+  "commands.patternlimit.confirm.none": "Нет ожидающего подтверждения высокого лимита (сначала выполните /aepattern limit <value>; запрос истекает через 60 секунд).",
+  "patternlimit.screen.high_limit": "Подтверждён высокий лимит: %s шаблонов (выше обычного максимума %s) — для изменения используйте /aepattern limit"
 }

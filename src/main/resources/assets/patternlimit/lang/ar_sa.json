@@ -10,5 +10,8 @@
   "patternlimit.screen.hint": "على الخادم المخصص، يتم تعيين الحد من قبل الخادم: /aepattern limit <value>",
   "patternlimit.disconnect.too_many": "حاوية الأنماط \"%s\" تحتوي على %s نمطًا، وهو ما يتجاوز حد الخادم %s. اطلب من أحد المشرفين رفعه باستخدام /aepattern limit <value>.",
   "patternlimit.tooltip.limit": "حدّ طرفية الوصول إلى الأنماط: %s نمطًا",
-  "patternlimit.tooltip.container": "الأنماط: %s (الحد: %s)"
+  "patternlimit.tooltip.container": "الأنماط: %s (الحد: %s)",
+  "commands.patternlimit.confirm.required": "تحذير: %s نمطًا يتجاوز الحد الأقصى العادي %s. قد تتسبب قوائم الأنماط الكبيرة في حزم ضخمة واستهلاك كبير لذاكرة/نطاق العميل. شغّل /aepattern limit confirm خلال 60 ثانية لتطبيقه.",
+  "commands.patternlimit.confirm.none": "لا يوجد حد أعلى معلّق للتأكيد (شغّل أولاً /aepattern limit <value>؛ تنتهي صلاحية الطلب بعد 60 ثانية).",
+  "patternlimit.screen.high_limit": "الحد الأعلى المؤكَّد: %s نمطًا (فوق الحد الأقصى العادي %s) — استخدم /aepattern limit لتغييره"
 }

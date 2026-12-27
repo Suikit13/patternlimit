@@ -10,5 +10,8 @@
   "patternlimit.screen.hint": "บนเซิร์ฟเวอร์เฉพาะ ขีดจำกัดถูกกำหนดโดยเซิร์ฟเวอร์: /aepattern limit <value>",
   "patternlimit.disconnect.too_many": "คอนเทนเนอร์แพตเทิร์น \"%s\" มี %s แพตเทิร์น เกินขีดจำกัดของเซิร์ฟเวอร์ที่ %s โปรดขอให้ผู้ดูแลเพิ่มขีดจำกัดด้วย /aepattern limit <value>",
   "patternlimit.tooltip.limit": "ขีดจำกัดของเทอร์มินัลเข้าถึงแพตเทิร์น: %s แพตเทิร์น",
-  "patternlimit.tooltip.container": "แพตเทิร์น: %s (ขีดจำกัด: %s)"
+  "patternlimit.tooltip.container": "แพตเทิร์น: %s (ขีดจำกัด: %s)",
+  "commands.patternlimit.confirm.required": "คำเตือน: %s แพตเทิร์นเกินค่าสูงสุดปกติ %s รายการแพตเทิร์นขนาดใหญ่มากอาจทำให้เกิดแพ็กเก็ตขนาดมหึมาและใช้หน่วยความจำ/แบนด์วิดท์ของไคลเอนต์สูง รัน /aepattern limit confirm ภายใน 60 วินาทีเพื่อนำไปใช้",
+  "commands.patternlimit.confirm.none": "ไม่มีขีดจำกัดสูงที่รอการยืนยัน (รัน /aepattern limit <value> ก่อน คำขอจะหมดอายุหลัง 60 วินาที)",
+  "patternlimit.screen.high_limit": "ขีดจำกัดสูงที่ยืนยันแล้ว: %s แพตเทิร์น (เกินค่าสูงสุดปกติ %s) — ใช้ /aepattern limit เพื่อเปลี่ยน"
 }

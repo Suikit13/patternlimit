@@ -10,5 +10,8 @@
   "patternlimit.screen.hint": "Na serwerze dedykowanym limit ustawia serwer: /aepattern limit <value>",
   "patternlimit.disconnect.too_many": "Kontener wzorców \"%s\" zawiera %s wzorców, przekraczając limit serwera wynoszący %s. Poproś administratora o zwiększenie go za pomocą /aepattern limit <value>.",
   "patternlimit.tooltip.limit": "Limit terminala dostępu do wzorców: %s wzorców",
-  "patternlimit.tooltip.container": "Wzorce: %s (limit: %s)"
+  "patternlimit.tooltip.container": "Wzorce: %s (limit: %s)",
+  "commands.patternlimit.confirm.required": "Ostrzeżenie: %s wzorców przekracza normalne maksimum %s. Bardzo duże listy wzorców mogą powodować ogromne pakiety i duże zużycie pamięci/pasma klienta. Aby zastosować, uruchom /aepattern limit confirm w ciągu 60 sekund.",
+  "commands.patternlimit.confirm.none": "Brak oczekującego wysokiego limitu do potwierdzenia (najpierw uruchom /aepattern limit <value>; żądanie wygasa po 60 sekundach).",
+  "patternlimit.screen.high_limit": "Potwierdzony wysoki limit: %s wzorców (powyżej normalnego maksimum %s) — użyj /aepattern limit, aby go zmienić"
 }

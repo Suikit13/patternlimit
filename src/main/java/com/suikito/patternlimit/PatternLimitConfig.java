@@ -7,7 +7,14 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class PatternLimitConfig {
     public static final int MIN = 128;
+    /** Normal maximum (slider, /aepattern limit, decode of standard clients). */
     public static final int MAX = 16384;
+    /**
+     * Absolute maximum: slot indexes in the AE2 packet are SHORTs, so 32704 is the highest
+     * multiple of 64 that fits. Values above {@link #MAX} are only accepted through
+     * /aepattern limit &lt;value&gt; followed by /aepattern limit confirm.
+     */
+    public static final int ABSOLUTE_MAX = 32704;
     public static final int DEFAULT = 2048;
     public static final int STEP = 64;
 
@@ -24,17 +31,19 @@ public final class PatternLimitConfig {
                 .comment(
                         "Nombre maximum de patterns non vides qu'un conteneur (Quantum CPU, pattern provider...)",
                         "peut envoyer au Pattern Access Terminal d'AE2 sans provoquer de deconnexion.",
-                        "Plage : 128 a 16384 (pas de 64). Valeur par defaut : 2048.",
+                        "Plage normale : 128 a 16384 (pas de 64). Valeur par defaut : 2048.",
+                        "Les valeurs au-dessus de 16384 (jusqu'a 32704) sont des limites hautes non standard :",
+                        "en jeu, elles ne s'appliquent que via /aepattern limit <valeur> puis /aepattern limit confirm.",
                         "En multijoueur, le client et le serveur doivent utiliser la meme valeur."
                 )
-                .defineInRange("maxPatterns", DEFAULT, MIN, MAX);
+                .defineInRange("maxPatterns", DEFAULT, MIN, ABSOLUTE_MAX);
         HIDE_ABOVE = builder
                 .comment(
                         "Masque du Pattern Access Terminal les conteneurs qui contiennent plus de N patterns.",
-                        "0 = desactive (par defaut). Plage : 0 a 16384.",
+                        "0 = desactive (par defaut). Plage : 0 a 32704.",
                         "Utile pour les serveurs qui veulent garder le terminal utilisable sans augmenter la limite."
                 )
-                .defineInRange("hideAbove", 0, 0, MAX);
+                .defineInRange("hideAbove", 0, 0, ABSOLUTE_MAX);
         SPEC = builder.build();
     }
 
@@ -101,8 +110,28 @@ public final class PatternLimitConfig {
         return Math.max(MIN, Math.min(MAX, snapped));
     }
 
+    /**
+     * Clamps the value to [MIN, ABSOLUTE_MAX] and snaps it to the nearest multiple of STEP above MIN.
+     * Only use after the explicit /aepattern limit confirm step for values above MAX.
+     */
+    public static int snapUnsafe(int value) {
+        int clamped = Math.max(MIN, Math.min(ABSOLUTE_MAX, value));
+        int steps = (int) Math.round((clamped - MIN) / (double) STEP);
+        int snapped = MIN + steps * STEP;
+        return Math.max(MIN, Math.min(ABSOLUTE_MAX, snapped));
+    }
+
+    /** Normal setter: always stays within [MIN, MAX] (values above MAX are clamped down to MAX). */
     public static void set(int value) {
-        int snapped = snap(value);
+        setRaw(snap(value));
+    }
+
+    /** Setter used after the confirmation step: accepts the whole [MIN, ABSOLUTE_MAX] range. */
+    public static void setUnsafe(int value) {
+        setRaw(snapUnsafe(value));
+    }
+
+    private static void setRaw(int snapped) {
         current = snapped;
         syncedFromConfig = true;
         if (SPEC.isLoaded()) {

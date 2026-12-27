@@ -10,5 +10,8 @@
   "patternlimit.screen.hint": "ಡೆಡಿಕೇಟೆಡ್ ಸರ್ವರ್‌ನಲ್ಲಿ ಮಿತಿಯನ್ನು ಸರ್ವರ್ ನಿಗದಿಪಡಿಸುತ್ತದೆ: /aepattern limit <value>",
   "patternlimit.disconnect.too_many": "ಪ್ಯಾಟರ್ನ್ ಕಂಟೇನರ್ \"%s\" ನಲ್ಲಿ %s ಪ್ಯಾಟರ್ನ್‌ಗಳಿವೆ, ಇದು ಸರ್ವರ್ ಮಿತಿ %s ಮೀರಿದೆ. /aepattern limit <value> ಬಳಸಿ ಮಿತಿ ಹೆಚ್ಚಿಸಲು ಅಡ್ಮಿನ್ ಅನ್ನು ಕೇಳಿ.",
   "patternlimit.tooltip.limit": "ಪ್ಯಾಟರ್ನ್ ಪ್ರವೇಶ ಟರ್ಮಿನಲ್ ಮಿತಿ: %s ಪ್ಯಾಟರ್ನ್‌ಗಳು",
-  "patternlimit.tooltip.container": "ಪ್ಯಾಟರ್ನ್‌ಗಳು: %s (ಮಿತಿ: %s)"
+  "patternlimit.tooltip.container": "ಪ್ಯಾಟರ್ನ್‌ಗಳು: %s (ಮಿತಿ: %s)",
+  "commands.patternlimit.confirm.required": "ಎಚ್ಚರಿಕೆ: %s ಪ್ಯಾಟರ್ನ್‌ಗಳು ಸಾಮಾನ್ಯ ಗರಿಷ್ಠ %s ಮೀರಿವೆ. ತುಂಬಾ ಹೆಚ್ಚು ಪ್ಯಾಟರ್ನ್‌ಗಳು ದೊಡ್ಡ ಪ್ಯಾಕೆಟ್‌ಗಳನ್ನು ಮತ್ತು ಹೆಚ್ಚಿನ ಕ್ಲೈಂಟ್ ಮೆಮೊರಿ/ಬ್ಯಾಂಡ್‌ವಿಡ್ತ್ ಬಳಕೆಯನ್ನು ಉಂಟುಮಾಡಬಹುದು. ಅನ್ವಯಿಸಲು 60 ಸೆಕೆಂಡುಗಳ ಒಳಗೆ /aepattern limit confirm ಚಲಾಯಿಸಿ.",
+  "commands.patternlimit.confirm.none": "ದೃಢೀಕರಿಸಲು ಬಾಕಿ ಇರುವ ಹೆಚ್ಚಿನ ಮಿತಿ ಇಲ್ಲ (ಮೊದಲು /aepattern limit <value> ಚಲಾಯಿಸಿ; ವಿನಂತಿ 60 ಸೆಕೆಂಡುಗಳ ನಂತರ ಅವಧಿ ಮುಗಿಯುತ್ತದೆ).",
+  "patternlimit.screen.high_limit": "ದೃಢೀಕರಿಸಿದ ಹೆಚ್ಚಿನ ಮಿತಿ: %s ಪ್ಯಾಟರ್ನ್‌ಗಳು (ಸಾಮಾನ್ಯ ಗರಿಷ್ಠ %s ಮೀರಿ) — ಬದಲಿಸಲು /aepattern limit ಬಳಸಿ"
 }

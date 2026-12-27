@@ -10,5 +10,8 @@
   "patternlimit.screen.hint": "در سرور اختصاصی، محدودیت توسط سرور تعیین می‌شود: /aepattern limit <value>",
   "patternlimit.disconnect.too_many": "ظرف الگو «%s» دارای %s الگو است که از محدودیت سرور %s فراتر می‌رود. از یک ادمین بخواهید آن را با /aepattern limit <value> افزایش دهد.",
   "patternlimit.tooltip.limit": "محدودیت ترمینال دسترسی به الگوها: %s الگو",
-  "patternlimit.tooltip.container": "الگوها: %s (محدودیت: %s)"
+  "patternlimit.tooltip.container": "الگوها: %s (محدودیت: %s)",
+  "commands.patternlimit.confirm.required": "هشدار: %s الگو بیشتر از حداکثر عادی %s است. فهرست‌های بزرگ الگو می‌توانند بسته‌های عظیم و مصرف زیاد حافظه/پهنای باند کلاینت ایجاد کنند. برای اعمال، ظرف ۶۰ ثانیه /aepattern limit confirm را اجرا کنید.",
+  "commands.patternlimit.confirm.none": "هیچ محدودیت بالای در انتظار تأییدی وجود ندارد (ابتدا /aepattern limit <value> را اجرا کنید؛ درخواست پس از ۶۰ ثانیه منقضی می‌شود).",
+  "patternlimit.screen.high_limit": "محدودیت بالای تأییدشده: %s الگو (بالاتر از حداکثر عادی %s) — برای تغییر از /aepattern limit استفاده کنید"
 }

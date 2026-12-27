@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.4.0 — 2026-12-27
+
+### Added
+- **Two-step confirmation for high limits (> 16384):** `/aepattern limit <value>` now accepts values up to the absolute maximum **32704**. Values above the normal maximum (16384) are not applied directly: the command prints a warning (huge packets, client memory/bandwidth) and stores a pending request for 60 seconds. Only `/aepattern limit confirm` (or `/aepattern confirm`) within that window applies the high limit. Pending requests are cleared by any normal limit change/reset/reload or on expiry; `/aepattern status` shows pending requests and highlights confirmed high limits.
+- **`/aepattern confirm`** alias for `/aepattern limit confirm`.
+- Config screen shows a read-only "Confirmed high limit" message when the local value is above 16384.
+- 3 new strings translated into all 22 languages (`confirm.required`, `confirm.none`, `screen.high_limit`).
+
+### Changed
+- Decode cap raised from 16384 to **32704** (absolute maximum; highest multiple of 64 that fits in a SHORT slot index). Normal limits stay 128–16384.
+- Config `maxPatterns` / `hideAbove` ranges extended to 32704 for confirmed/uncommon values.
+- Tab completion adds 20480, 24576, 28672, 32704.
+
+### Testing status
+- ⚠️ **Versions 1.3.0 and 1.4.0 are not fully tested in-game.** Dedicated-server commands, config reload and mixin application were verified on NeoForge 21.1.268 / AE2 19.2.20; client-side features (remote-server config screen, item tooltip, Jade integration, server→client limit sync, high-limit confirmation UI) have not been verified in a live client yet.
+
 ## 1.3.0 — 2026-12-27
 
 ### Added

@@ -22,8 +22,10 @@ public final class DynamicSlotsCodec implements StreamCodec<RegistryFriendlyByte
             StreamCodec<? super RegistryFriendlyByteBuf, Integer> keyCodec,
             StreamCodec<? super RegistryFriendlyByteBuf, ItemStack> valueCodec) {
         // The decoded count comes from the network: never use an unbounded value for it.
-        // It is capped at the mod's hard maximum (the slider/command cannot go above it).
-        this.delegate = ByteBufCodecs.map(factory, keyCodec, valueCodec, PatternLimitConfig.MAX);
+        // It is capped at the mod's absolute maximum (32704, the highest multiple of 64 that fits
+        // in the SHORT slot index space). Normal values stay <= 16384; higher values require the
+        // two-step /aepattern limit <value> + /aepattern limit confirm flow on the server.
+        this.delegate = ByteBufCodecs.map(factory, keyCodec, valueCodec, PatternLimitConfig.ABSOLUTE_MAX);
     }
 
     @Override

@@ -1,6 +1,6 @@
 # Store listing — Pattern Access Limit (`patternlimit`)
 
-Textes prêts à coller pour Modrinth et CurseForge (v1.3.0). Le README du dépôt reste la référence complète.
+Textes prêts à coller pour Modrinth et CurseForge (v1.4.0). Le README du dépôt reste la référence complète.
 
 ## Métadonnées
 
@@ -9,7 +9,7 @@ Textes prêts à coller pour Modrinth et CurseForge (v1.3.0). Le README du dép�
 | Nom (EN) | Pattern Access Limit |
 | Nom (FR) | Pattern Access Limit (limite du terminal d'accès aux patterns AE2) |
 | Slug | `patternlimit` |
-| Version | 1.3.0 |
+| Version | 1.4.0 |
 | Licence | MIT (code et documentation) · CC BY-NC-SA 3.0 (icône, dérivée des textures d'AE2 — © 2020 Ridanisaurus Rid, © 2013–2020 AlgorithmX2 et al.) |
 | Minecraft | 1.21.1 |
 | Loader | NeoForge 21.1.169+ |
@@ -51,7 +51,9 @@ Pattern Access Limit replaces the fixed 128 with a configurable limit (default 2
 
 - In-game config screen with a slider: Mods → Pattern Access Limit → Config (singleplayer / integrated server); on a remote server it shows the server's limit read-only (synced automatically).
 - Config file: `config/patternlimit-common.toml` (`maxPatterns`, optional `hideAbove` to hide huge containers from the terminal).
-- Admin commands on dedicated servers: `/aepattern limit` (show), `/aepattern limit <value>` (set & save), `/aepattern limit reset`, `/aepattern limit auto` (16384), `/aepattern status` (limit, hideAbove, last blocked container), `/aepattern reload` — permission level 2 / console / singleplayer owner, tab completion, values rounded to a multiple of 64.
+- Admin commands on dedicated servers: `/aepattern limit` (show), `/aepattern limit <value>` (set & save, 128–16384), `/aepattern limit reset`, `/aepattern limit auto` (16384), `/aepattern status` (limit, hideAbove, last blocked container, pending high limit), `/aepattern reload` — permission level 2 / console / singleplayer owner, tab completion, values rounded to a multiple of 64.
+- **High limits (> 16384, up to 32704) require confirmation:** `/aepattern limit <value>` only stores a pending request (60 s lifetime) with a warning; `/aepattern limit confirm` (or `/aepattern confirm`) must be run afterwards to apply it.
+- ⚠️ **Testing status:** versions 1.3.0 and 1.4.0 are not fully tested in-game — dedicated-server commands/mixins were verified, client-side features (remote config screen, tooltips, Jade, limit sync, high-limit UI) have not been verified in a live client yet.
 - Clear diagnostics: instead of a cryptic netty error, an overflowing container shows a readable translated message to the player and logs the container name, position, pattern count and limit for admins.
 - Tooltip line on AE2's ME Pattern Access Terminal item with the current limit; optional Jade tooltip on pattern containers (`Patterns: X (limit: Y)`).
 - Project icon shown in the NeoForge Mods list.
@@ -117,7 +119,9 @@ Pattern Access Limit remplace le 128 fixe par une limite configurable (2048 par 
 
 - Écran de configuration en jeu avec un slider : Mods → Pattern Access Limit → Config (solo / serveur intégré) ; sur un serveur distant il affiche la limite du serveur en lecture seule (synchronisée automatiquement).
 - Fichier de config : `config/patternlimit-common.toml` (`maxPatterns`, option `hideAbove` pour masquer les très gros conteneurs du terminal).
-- Commandes admin pour serveurs dédiés : `/aepattern limit` (afficher), `/aepattern limit <valeur>` (régler et enregistrer), `/aepattern limit reset`, `/aepattern limit auto` (16384), `/aepattern status` (limite, hideAbove, dernier conteneur bloqué), `/aepattern reload` — permission niveau 2 / console / propriétaire solo, complétion tab, arrondi au multiple de 64.
+- Commandes admin pour serveurs dédiés : `/aepattern limit` (afficher), `/aepattern limit <valeur>` (régler et enregistrer, 128–16384), `/aepattern limit reset`, `/aepattern limit auto` (16384), `/aepattern status` (limite, hideAbove, dernier conteneur bloqué, limite haute en attente), `/aepattern reload` — permission niveau 2 / console / propriétaire solo, complétion tab, arrondi au multiple de 64.
+- **Limites hautes (> 16384, jusqu'à 32704) soumises à confirmation :** `/aepattern limit <valeur>` enregistre seulement une demande en attente (60 s) avec un avertissement ; `/aepattern limit confirm` (ou `/aepattern confirm`) doit être lancée ensuite pour l'appliquer.
+- ⚠️ **État des tests :** les versions 1.3.0 et 1.4.0 ne sont pas entièrement testées en jeu — commandes/mixins du serveur dédié vérifiés, fonctionnalités côté client (écran de config distant, tooltips, Jade, sync, UI limite haute) pas encore vérifiées dans un vrai client.
 - Diagnostic clair : au lieu d'une erreur netty cryptique, un conteneur en dépassement affiche un message lisible et traduit au joueur et logge nom, position, nombre de patterns et limite côté serveur pour les admins.
 - Ligne de tooltip sur l'item ME Pattern Access Terminal d'AE2 avec la limite actuelle ; tooltip Jade optionnel sur les conteneurs (`Patterns : X (limite : Y)`).
 - Icône du projet affichée dans la liste des mods de NeoForge.
@@ -159,7 +163,13 @@ Un Mixin redirige l'appel `ByteBufCodecs.map(..., 128)` de l'initialiseur statiq
 - Code et documentation : MIT © 2026 Suikit.
 - Icône : dérivée des textures d'Applied Energistics 2 — © 2020 Ridanisaurus Rid, © 2013–2020 AlgorithmX2 et al. — sous licence CC BY-NC-SA 3.0 (https://creativecommons.org/licenses/by-nc-sa/3.0/). L'icône est distribuée sous CC BY-NC-SA 3.0 et n'est pas couverte par la licence MIT du reste du projet.
 
-## Changelog v1.3.0 (pour la release)
+## Changelog v1.4.0 (pour la release)
+
+- High limits above 16384 (up to 32704) now require a two-step confirmation: `/aepattern limit <value>` stores a pending request (warning + 60 s expiry) and `/aepattern limit confirm` (alias `/aepattern confirm`) applies it; pending requests shown by `/aepattern status`.
+- Decode cap raised to 32704; config screen shows a read-only "Confirmed high limit" message above 16384; 3 new strings translated into 22 languages.
+- ⚠️ Testing status: versions 1.3.0 and 1.4.0 are not fully tested in-game (dedicated-server parts verified only).
+
+## Changelog v1.3.0
 
 - New admin tools: `/aepattern limit reset`, `/aepattern limit auto`, `/aepattern status`, `/aepattern reload`; clearer diagnostics on overflow (readable player message + server log with container name, position, count and limit) instead of a cryptic netty disconnect.
 - Server → client limit sync (config screen read-only on remote servers, tooltips updated live).

@@ -10,5 +10,8 @@
   "patternlimit.screen.hint": "On a dedicated server, the limit is set by the server: /aepattern limit <value>",
   "patternlimit.disconnect.too_many": "Pattern container \"%s\" has %s patterns, exceeding the server limit of %s. Ask an admin to raise it with /aepattern limit <value>.",
   "patternlimit.tooltip.limit": "Pattern Access Terminal limit: %s patterns",
-  "patternlimit.tooltip.container": "Patterns: %s (limit: %s)"
+  "patternlimit.tooltip.container": "Patterns: %s (limit: %s)",
+  "commands.patternlimit.confirm.required": "Warning: %s patterns is above the normal maximum of %s. Large pattern lists can cause huge packets and high client memory/bandwidth usage. Run /aepattern limit confirm within 60 seconds to apply it.",
+  "commands.patternlimit.confirm.none": "No pending high limit to confirm (run /aepattern limit <value> first; a request expires after 60 seconds).",
+  "patternlimit.screen.high_limit": "Confirmed high limit: %s patterns (above the normal maximum of %s) — use /aepattern limit to change it"
 }

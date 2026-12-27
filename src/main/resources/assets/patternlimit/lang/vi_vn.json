@@ -10,5 +10,8 @@
   "patternlimit.screen.hint": "Trên máy chủ chuyên dụng, giới hạn do máy chủ đặt: /aepattern limit <value>",
   "patternlimit.disconnect.too_many": "Vật chứa mẫu \"%s\" có %s mẫu, vượt quá giới hạn của máy chủ là %s. Hãy nhờ quản trị viên tăng lên bằng /aepattern limit <value>.",
   "patternlimit.tooltip.limit": "Giới hạn Terminal Truy cập Mẫu: %s mẫu",
-  "patternlimit.tooltip.container": "Mẫu: %s (giới hạn: %s)"
+  "patternlimit.tooltip.container": "Mẫu: %s (giới hạn: %s)",
+  "commands.patternlimit.confirm.required": "Cảnh báo: %s mẫu vượt quá mức tối đa thông thường %s. Danh sách mẫu quá lớn có thể tạo ra gói tin khổng lồ và tiêu tốn nhiều bộ nhớ/băng thông của máy khách. Hãy chạy /aepattern limit confirm trong vòng 60 giây để áp dụng.",
+  "commands.patternlimit.confirm.none": "Không có giới hạn cao nào đang chờ xác nhận (hãy chạy /aepattern limit <value> trước; yêu cầu hết hạn sau 60 giây).",
+  "patternlimit.screen.high_limit": "Giới hạn cao đã xác nhận: %s mẫu (trên mức tối đa thông thường %s) — dùng /aepattern limit để thay đổi"
 }

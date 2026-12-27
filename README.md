@@ -34,14 +34,15 @@ There is no AE2 config option for this limit, and it is still hard-coded to `128
 
 - Redirects the `SLOTS_STREAM_CODEC` construction in `PatternAccessTerminalPacket` to a dynamic codec (`DynamicSlotsCodec`). The wire format is unchanged; only the maximum number of entries is configurable.
 - The limit is read at **encode time**, so changing it applies immediately — no game restart needed.
-- Default: **2048**. Allowed range: **128–16384**, rounded to a multiple of 64 (same as the in-game slider).
+- Default: **2048**. Normal range: **128–16384** (slider and `/aepattern limit <value>`), rounded to a multiple of 64. Values above 16384 up to the absolute maximum **32704** are reserved for server operators and only apply after the two-step confirmation `/aepattern limit <value>` then `/aepattern limit confirm` within 60 seconds.
 - If a container still exceeds the configured limit, the terminal update is blocked cleanly: the player gets a readable message (container name, count, limit) and the server log records the container and its position (also available in `/aepattern status`).
 
 ## Features
 
 - In-game config screen with a **slider** (Mods → Pattern Access Limit → Config) — singleplayer and integrated server host. On a remote server the screen shows the server's limit (read-only, synced automatically).
 - Config file: `config/patternlimit-common.toml` (`maxPatterns`, `hideAbove`).
-- Server admin commands: **`/aepattern limit [<value> | reset | auto]`**, **`/aepattern status`**, **`/aepattern reload`**.
+- Server admin commands: **`/aepattern limit [<value> | reset | auto | confirm]`**, **`/aepattern status`**, **`/aepattern reload`**.
+- **Confirmed high limit:** values above 16384 (up to 32704) are never applied directly — `/aepattern limit <value>` stores a pending request and a second command `/aepattern limit confirm` (within 60 s) is required to apply it, with a clear warning about huge packets and client memory usage.
 - Clear diagnostics: a container that is too large never produces a cryptic netty error — the player sees a readable message and the server logs the container name, position, pattern count and current limit.
 - Optional **`hideAbove`** setting: hide containers with more than N patterns from the Pattern Access Terminal instead of raising the limit (useful for server admins).
 - Tooltip line on AE2's **ME Pattern Access Terminal** item showing the current limit, plus an optional **Jade** tooltip on pattern containers (`Patterns: X (limit: Y)`).
@@ -58,7 +59,7 @@ There is no AE2 config option for this limit, and it is still hard-coded to `128
 | NeoForge | 21.1.169 or newer (tested on 21.1.268) |
 | Applied Energistics 2 | 19.2.0 or newer (tested on 19.2.20) |
 
-**The mod is required on both server and clients** when a container exceeds 128 patterns. A client without the mod still uses AE2's original 128-entry decoder and will be disconnected from the terminal (`DecoderException`) on a network that sends more than 128 patterns. Clients that have the mod accept up to 16384 entries regardless of their own configured value.
+**The mod is required on both server and clients** when a container exceeds 128 patterns. A client without the mod still uses AE2's original 128-entry decoder and will be disconnected from the terminal (`DecoderException`) on a network that sends more than 128 patterns. Clients that have the mod accept up to 32704 entries regardless of their own configured value.
 
 ## Installation
 
@@ -86,8 +87,8 @@ maxPatterns = 2048
 hideAbove = 0
 ```
 
-- `maxPatterns`: maximum number of non-empty patterns per container that the Pattern Access Terminal may sync (128–16384, default 2048).
-- `hideAbove`: optional. When greater than 0, any pattern container holding more than this number of patterns is hidden from the Pattern Access Terminal (its patterns still craft normally). Useful for servers that prefer hiding huge containers over raising the limit.
+- `maxPatterns`: maximum number of non-empty patterns per container that the Pattern Access Terminal may sync. Normal range 128–16384 (default 2048, slider). Values above 16384 up to 32704 are high limits: in game they are only accepted through the two-step admin confirmation (`/aepattern limit <value>` then `/aepattern limit confirm`). Editing the server file directly is of course still possible for the server owner.
+- `hideAbove`: optional. When greater than 0, any pattern container holding more than this number of patterns is hidden from the Pattern Access Terminal (its patterns still craft normally; range 0–32704). Useful for servers that prefer hiding huge containers over raising the limit.
 
 Both options are reloaded automatically when the file changes on disk; `/aepattern reload` re-reads them and re-syncs connected clients.
 
@@ -96,15 +97,19 @@ Both options are reloaded automatically when the file changes on disk; `/aepatte
 ```
 /aepattern limit              → shows the current server limit
 /aepattern limit <value>      → sets the limit (128–16384) and saves it to the server config
-/aepattern limit reset        → resets the limit to the default (2048)
-/aepattern limit auto         → uses the maximum supported limit (16384)
-/aepattern status             → limit, hideAbove setting and last container blocked by the limit
+                                (above 16384 up to 32704: only stores a pending request)
+/aepattern confirm            → (see below) applies a pending high limit (> 16384) within 60 seconds
+/aepattern limit confirm      → alias: applies the pending high limit within 60 seconds
+/aepattern limit reset        → resets the limit to the default (2048) and clears any pending request
+/aepattern limit auto         → uses the normal maximum (16384) and clears any pending request
+/aepattern status             → limit, hideAbove setting, last blocked container and pending high-limit request
 /aepattern reload             → re-reads the config file and re-syncs connected clients
 ```
 
 - Values that are not a multiple of 64 are rounded to the closest multiple and the message tells you the requested value.
-- Out-of-range values are rejected (`Integer must not be less than 128` / `must not be more than 16384`).
-- Tab completion suggests common values (128, 256, 512, 1024, 2048, 4096, 8192, 16384).
+- Out-of-range values are rejected (`Integer must not be less than 128` / `must not be more than 32704`).
+- **High limits (> 16384, up to 32704):** `/aepattern limit 20000` does **not** apply the value immediately. It prints a warning (huge packets, client memory/bandwidth) and stores a pending request for 60 seconds; only `/aepattern limit confirm` within that window applies it. The request is cleared by any normal limit change/reset/reload or when it expires. `/aepattern status` shows a pending request and highlights a confirmed high limit. Use `/aepattern confirm` or `/aepattern limit confirm` to confirm.
+- Tab completion suggests common values (128, 256, 512, 1024, 2048, 4096, 8192, 16384, 20480, 24576, 28672, 32704).
 - The new value applies immediately to the next Pattern Access Terminal update and is pushed to every connected modded client (config screen / tooltips update).
 - **Permissions:** permission level 2 (operators, e.g. `/op`, and the server console). The owner of a singleplayer world can also use it even when cheats are disabled. Regular players do not see the command and cannot change the limit.
 
@@ -113,7 +118,7 @@ Both options are reloaded automatically when the file changes on disk; `/aepatte
 `PatternAccessTerminalPacket` builds its slot map codec in its static initializer with `ByteBufCodecs.map(..., 128)`. This mod uses a Mixin `@Redirect` on that `ByteBufCodecs.map(...)` call and returns `DynamicSlotsCodec` instead:
 
 - `encode`: checks `slots.size()` against the live configured limit, then delegates to the standard map codec with the same key codec (`SHORT` → slot index) and value codec (`ItemStack.OPTIONAL_STREAM_CODEC`).
-- `decode`: delegates to the standard map codec with a hard maximum of 16384 — the count comes from the network and is never used unbounded for memory allocation.
+- `decode`: delegates to the standard map codec with a hard maximum of 32704 (the highest multiple of 64 that fits in a SHORT slot index) — the count comes from the network and is never used unbounded for memory allocation. Normal limits stay ≤ 16384; higher values are only set after the server-side two-step confirmation.
 
 The packet format is identical to AE2's; only the maximum entry count changes. No serverbound packet, menu, slot validation or inventory logic is modified.
 
@@ -131,7 +136,7 @@ A tiny optional server → client payload (`patternlimit:sync_limit`) sends the 
 - The modified packet is **clientbound only** (server → client). The mod adds no client → server packet and does not touch AE2's pattern move logic (`doAction`, `quickMovePattern`), which stays server-authoritative and validated by AE2. Raising the entry cap does not create a duplication path.
 - The limit is controlled by the server's own config/command; clients cannot raise the server limit.
 - The command requires permission level 2 and the value is bounded to 128–16384.
-- The decoded entry count is bounded to 16384 (prevents a malicious server from forcing an unbounded allocation on the client).
+- The decoded entry count is bounded to 32704 (prevents a malicious server from forcing an unbounded allocation on the client).
 - Recommended values for servers: **2048–4096**. Very high values (e.g. 16384) sync a very large list to every player who opens the terminal, which can produce large packets and client-side memory/bandwidth usage.
 - If an admin lowers the limit below the number of patterns in a container, opening the terminal on that network disconnects the player with the clear message described above (and logs the details for admins). Alternatively set `hideAbove` to hide huge containers from the terminal while keeping them functional.
 - The optional limit-sync payload is server → client only; it carries a single integer and cannot change anything on the server.
@@ -176,6 +181,7 @@ The Minecraft client automatically picks the translation matching its selected l
 
 ## Compatibility and limitations
 
+- ⚠️ **Testing status — versions 1.3.0 and 1.4.0 are not fully tested in-game.** The dedicated-server commands, config reload and mixin application were verified on NeoForge 21.1.268 / AE2 19.2.20, but the client-side features (config screen on a remote server, item tooltip, Jade integration, server→client limit sync, high-limit confirmation UI) have **not** yet been verified in a live client. Please report any issue on GitHub.
 - Targets AE2 19.2.x's `PatternAccessTerminalPacket` and `PatternAccessTermMenu` (verified with AE2 19.2.20). If a future AE2 or Minecraft version changes those classes, the mod will need an update (non-fatal mixins: see [How it works](#how-it-works)).
 - Verified working with InsaneAE 1.21.1-1.1.2 (Quantum CPU with 190 patterns) on NeoForge 21.1.268. Jade integration tested against Jade 15.10.x API (`Patterns: X (limit: Y)` line on pattern containers).
 - Do not install it together with another mod that patches the same `PatternAccessTerminalPacket` codec.
@@ -224,6 +230,14 @@ icon.png                            project icon (also bundled in the jar / show
 ```
 
 ## Changelog
+
+### 1.4.0
+
+- **High limits above 16384 require confirmation:** `/aepattern limit <value>` accepts up to 32704, but values above the normal maximum (16384) are not applied directly — a warning is shown and the operator must confirm with `/aepattern limit confirm` (or `/aepattern confirm`) within 60 seconds. Pending requests are cleared by any normal change/reset/reload or on expiry; `/aepattern status` reports them.
+- Decode cap raised to 32704 (absolute maximum, highest multiple of 64 that fits a SHORT slot index); normal limits stay 128–16384.
+- Config screen shows a read-only "confirmed high limit" message when the local value is above 16384.
+- 3 new strings translated into all 22 languages.
+- ⚠️ **Testing status:** versions 1.3.0 and 1.4.0 are **not fully tested** — only dedicated-server commands, config reload and mixin application were verified; client-side features have not been verified in a live client yet.
 
 ### 1.3.0
 

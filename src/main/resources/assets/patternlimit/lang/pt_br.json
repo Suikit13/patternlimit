@@ -10,5 +10,8 @@
   "patternlimit.screen.hint": "Em um servidor dedicado, o limite é definido pelo servidor: /aepattern limit <value>",
   "patternlimit.disconnect.too_many": "O contêiner de padrões \"%s\" tem %s padrões, excedendo o limite do servidor de %s. Peça a um administrador para aumentá-lo com /aepattern limit <value>.",
   "patternlimit.tooltip.limit": "Limite do Terminal de Acesso aos Padrões: %s padrões",
-  "patternlimit.tooltip.container": "Padrões: %s (limite: %s)"
+  "patternlimit.tooltip.container": "Padrões: %s (limite: %s)",
+  "commands.patternlimit.confirm.required": "Aviso: %s padrões excede o máximo normal de %s. Listas muito grandes de padrões podem gerar pacotes enormes e alto uso de memória/largura de banda no cliente. Execute /aepattern limit confirm em até 60 segundos para aplicar.",
+  "commands.patternlimit.confirm.none": "Nenhum limite alto pendente para confirmar (execute primeiro /aepattern limit <value>; a solicitação expira após 60 segundos).",
+  "patternlimit.screen.high_limit": "Limite alto confirmado: %s padrões (acima do máximo normal de %s) — use /aepattern limit para alterá-lo"
 }
