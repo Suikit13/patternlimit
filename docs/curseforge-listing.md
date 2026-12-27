@@ -24,8 +24,8 @@ Ce document contient tous les champs prêts à copier/coller.
 | Type de projet | Mods |
 | Version de jeu | 1.21.1 (uniquement) |
 | Mod loader | NeoForge |
-| Catégorie principale (Main Category) | `Addons > Applied Energistics 2` (sous-catégorie dédiée aux addons AE2 sur CurseForge) |
-| Catégories secondaires | Aucune nécessaire (éventuellement `Storage` / `Server Utility` si le formulaire en accepte) |
+| Catégorie principale (Main Category) | `Addons > Applied Energistics 2` (recommandé : sous-catégorie dédiée aux addons AE2, là où les joueurs AE2 la trouvent ; `Utility & QoL` ou `Server Utility` acceptables si une seule catégorie) |
+| Catégories secondaires (Additional) | `Utility & QoL` + `Server Utility` (si le formulaire les accepte) ; éviter le simple `Addon` générique quand `Addons > Applied Energistics 2` est disponible |
 | Type de release (fichier) | Release |
 | Licence (projet) | MIT (Code et documentation) — préciser dans la description que l'icône est sous CC BY-NC-SA 3.0 |
 | Source | https://github.com/Suikit13/patternlimit |
@@ -175,7 +175,7 @@ Not affiliated with or endorsed by Applied Energistics 2, NeoForge or InsaneAE.
 ## Étapes sur CurseForge (résumé)
 
 1. Se connecter sur https://authors.curseforge.com/ (tableau de bord auteur) → **Create Project** (ou « Submit a Mod » depuis CurseForge).
-2. Choisir **Minecraft** → **Mods** → remplir les champs du tableau ci-dessus (nom, slug, résumé, **Main Category : `Addons > Applied Energistics 2`**, licence MIT, liens GitHub).
+2. Choisir **Minecraft** → **Mods** → remplir les champs du tableau ci-dessus (nom, slug, résumé, **Main Category : `Addons > Applied Energistics 2`**, catégories additionnelles `Utility & QoL` / `Server Utility`, licence MIT, liens GitHub).
 3. Dans l'éditeur de description : coller le Markdown de la section « Description » (ou passer l'éditeur en Markdown ; sinon coller en texte).
 4. Uploader l'icône `icon.png` et le fichier `patternlimit-1.4.0.jar` avec les champs de la section « Version du fichier » (1.21.1, NeoForge, Release, changelog 1.4.0).
 5. Ajouter les relations : **Applied Energistics 2** en dépendance requise, **Jade** en dépendance optionnelle.
