@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pattern Access Limit — CurseForge description</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; max-width: 880px; margin: 24px auto; padding: 0 16px; line-height: 1.5; color: #1f2328; }
+  h1 { font-size: 1.9em; margin-bottom: 0.4em; }
+  h2 { font-size: 1.35em; margin-top: 1.5em; border-bottom: 1px solid #e3e6ea; padding-bottom: 4px; }
+  h3 { font-size: 1.1em; margin-top: 1.2em; }
+  code { background: #f2f4f7; padding: 1px 4px; border-radius: 3px; font-family: Consolas, "Courier New", monospace; font-size: 0.95em; }
+  pre { background: #1e222a; color: #e6edf3; padding: 12px 14px; border-radius: 6px; overflow: auto; font-size: 0.9em; }
+  table { border-collapse: collapse; margin: 8px 0; }
+  th, td { border: 1px solid #cfd4da; padding: 4px 10px; text-align: left; }
+  th { background: #f2f4f7; }
+  li { margin: 2px 0; }
+  .note { background: #fff7e0; border-left: 4px solid #e0a800; padding: 8px 12px; margin: 10px 0; }
+</style>
+</head>
+<body>
+
+<h1>Pattern Access Limit</h1>
+
+<p><strong>Raises Applied Energistics 2's Pattern Access Terminal slot limit from the hard-coded 128 to a configurable value (128–16384, default 2048 — or up to 32704 with admin confirmation).</strong></p>
+
+<p>A small NeoForge 1.21.1 utility mod for AE2 networks where a single pattern container holds more than 128 patterns — for example the <strong>InsaneAE Quantum CPU</strong> (1620 slots) or <strong>Insane Pattern Provider</strong>, or any other addon that exposes a large pattern inventory to the ME Pattern Access Terminal.</p>
+
+<h2>The problem</h2>
+
+<p>AE2 19.2.x caps the Pattern Access Terminal update packet at <strong>128 entries</strong>. Opening the <strong>ME Pattern Access Terminal</strong> makes the server send every non-empty pattern slot of each visible pattern container in one packet. If one container holds more than 128 patterns, encoding fails and you are disconnected:</p>
+
+<pre>Failed to encode packet 'clientbound/minecraft:custom_payload'
+Caused by: java.lang.RuntimeException: Failed encoding custom payload ae2:pattern_access_terminal:
+io.netty.handler.codec.EncoderException: 184 elements exceeded max size of: 128</pre>
+
+<p>There is no AE2 config option for this limit and it is still hard-coded upstream. The error does <strong>not</strong> happen at world load and your world is not corrupted — it only happens when the Pattern Access Terminal is opened.</p>
+
+<h2>Features</h2>
+
+<ul>
+  <li><strong>Configurable limit</strong> — default <strong>2048</strong>, normal range <strong>128–16384</strong>, read at encode time (applies immediately, no restart).</li>
+  <li><strong>In-game slider</strong> — Mods → Pattern Access Limit → Config (singleplayer / integrated server host). On a remote server the screen shows the server's limit read-only (synced automatically).</li>
+  <li><strong>Config file</strong> — <code>config/patternlimit-common.toml</code>: <code>maxPatterns</code> and optional <code>hideAbove</code> (hide containers with more than N patterns from the terminal; 0 = disabled).</li>
+  <li><strong>Admin commands</strong> (permission level 2 / console / singleplayer owner):
+    <ul>
+      <li><code>/aepattern limit</code> — show the current limit</li>
+      <li><code>/aepattern limit &lt;value&gt;</code> — set &amp; save (128–16384)</li>
+      <li><code>/aepattern limit reset</code> — back to 2048</li>
+      <li><code>/aepattern limit auto</code> — normal maximum (16384)</li>
+      <li><code>/aepattern limit confirm</code> (or <code>/aepattern confirm</code>) — apply a pending high limit (&gt; 16384) within 60 seconds</li>
+      <li><code>/aepattern status</code> — limit, <code>hideAbove</code>, last blocked container, pending high limit</li>
+      <li><code>/aepattern reload</code> — re-read the config file and re-sync clients</li>
+    </ul>
+  </li>
+  <li><strong>High limits (&gt; 16384, up to 32704) require confirmation:</strong> <code>/aepattern limit &lt;value&gt;</code> only stores a pending request (60 s lifetime) with a warning; <code>/aepattern limit confirm</code> (or <code>/aepattern confirm</code>) must be run afterwards to apply it.</li>
+  <li><strong>Clear diagnostics:</strong> a container that is too large triggers a readable message to the player (container name, pattern count, limit) and a server log entry with container, position, count and limit — instead of a cryptic netty error.</li>
+  <li><strong>Tooltips:</strong> current limit on AE2's ME Pattern Access Terminal item; optional <strong>Jade</strong> tooltip on pattern containers (<code>Patterns: X (limit: Y)</code>).</li>
+  <li><strong>22 languages</strong> — English, 简体中文, हिन्दी, Español, Français, العربية, Português (Brasil), Русский, Bahasa Indonesia, Deutsch, 日本語, Türkçe, தமிழ், 繁體中文 (香港), Tiếng Việt, Filipino, 한국어, فارسی, Italiano, ไทย, ಕನ್ನಡ, Polski.</li>
+  <li><strong>No blocks, items, recipes or world data</strong> — safe to add or remove at any time.</li>
+  <li>Works with every AE2 addon: the limit applies to the Pattern Access Terminal itself.</li>
+</ul>
+
+<h2>Requirements</h2>
+
+<table>
+  <tr><th>Component</th><th>Version</th></tr>
+  <tr><td>Minecraft</td><td>1.21.1</td></tr>
+  <tr><td>NeoForge</td><td>21.1.169 or newer (tested on 21.1.268)</td></tr>
+  <tr><td>Applied Energistics 2</td><td>19.2.0 or newer (tested on 19.2.20)</td></tr>
+</table>
+
+<p><strong>The mod is required on both server and clients</strong> when a container exceeds 128 patterns. A client without the mod keeps AE2's original 128-entry decoder and will be disconnected from the terminal (<code>DecoderException</code>). Modded clients accept up to 32704 entries regardless of their own configured value.</p>
+
+<h2>Installation</h2>
+
+<ol>
+  <li>Download the jar from the Files tab.</li>
+  <li>Put it in the <code>mods</code> folder of your game profile and/or server.</li>
+  <li>Restart the game/server.</li>
+</ol>
+
+<h2>Configuration &amp; commands</h2>
+
+<ul>
+  <li><strong>Singleplayer:</strong> Mods → Pattern Access Limit → Config, drag the slider (128–16384), or edit <code>config/patternlimit-common.toml</code>.</li>
+  <li><strong>Dedicated server:</strong> the server's config and commands are authoritative; the client screen is read-only and shows the server's limit.
+    <ul>
+      <li><code>/aepattern limit 4096</code> → set to 4096 and save</li>
+      <li><code>/aepattern limit 20000</code> then <code>/aepattern limit confirm</code> → confirmed high limit (up to 32704) within 60 seconds</li>
+      <li><code>/aepattern status</code> / <code>/aepattern reload</code> → diagnostics / re-read config and re-sync clients</li>
+    </ul>
+  </li>
+  <li>Recommended server values: <strong>2048–4096</strong>. Very high values sync a very large list to every player who opens the terminal.</li>
+  <li><code>hideAbove</code> example: <code>hideAbove = 128</code> hides any container holding more than 128 patterns from the Pattern Access Terminal (its patterns still craft normally).</li>
+</ul>
+
+<h2>Server admins / security notes</h2>
+
+<ul>
+  <li>The modified packet is <strong>clientbound only</strong> (server → client). No serverbound packet, menu or pattern-move logic is touched; AE2 stays server-authoritative, so raising the entry cap does not create a duplication path.</li>
+  <li>The limit is controlled by the server config/commands; clients cannot raise the server limit. The only new network message is an optional server → client integer (displayed limit).</li>
+  <li>Decoding is bounded to 32704 entries; normal limits stay ≤ 16384.</li>
+  <li>If an admin lowers the limit below a container's pattern count, opening the terminal disconnects the player with the clear message (and logs details); or set <code>hideAbove</code> to hide huge containers from the terminal.</li>
+</ul>
+
+<h2>How it works</h2>
+
+<p>A Mixin redirects the <code>ByteBufCodecs.map(..., 128)</code> call in <code>PatternAccessTerminalPacket</code>'s static initializer to a dynamic codec (<code>DynamicSlotsCodec</code>). Encoding checks the live configured limit; decoding uses the same map codec with a hard maximum of 32704. The wire format is identical to AE2's — only the maximum number of entries changes. A second mixin on <code>PatternAccessTermMenu</code> pre-checks full updates (clean disconnect + logs) and implements the optional <code>hideAbove</code> filter. Non-fatal injectors: if AE2 internals change, warnings are logged instead of crashing the game.</p>
+
+<h2>Compatibility and limitations</h2>
+
+<ul>
+  <li>Targets AE2 19.2.x's <code>PatternAccessTerminalPacket</code> and <code>PatternAccessTermMenu</code> (verified with AE2 19.2.20). A future AE2 or Minecraft update that changes these classes will require a mod update.</li>
+  <li>Verified with InsaneAE 1.21.1-1.1.2 (Quantum CPU with 190 patterns) on NeoForge 21.1.268; optional Jade integration against Jade 15.10.x.</li>
+  <li>Do not combine with another mod that patches the same <code>PatternAccessTerminalPacket</code> codec.</li>
+  <li>Forge 1.20.1 is not supported yet.</li>
+</ul>
+
+<div class="note">
+<strong>⚠️ Testing status:</strong> <strong>Versions 1.3.0 and 1.4.0 have not been tested in multiplayer.</strong> Singleplayer works (tested in-game on NeoForge 21.1.268 / AE2 19.2.20); dedicated-server commands, config reload and mixin application were verified on a dedicated server, but multiplayer client-side features (read-only config screen on a remote server, server→client limit sync, multiplayer tooltips / Jade) could not be verified yet because no server was available. Please report any issue on GitHub.
+</div>
+
+<h2>Français (résumé)</h2>
+
+<p><strong>Pattern Access Limit</strong> relève la limite du <strong>Pattern Access Terminal</strong> d'AE2, fixée à 128 dans le code d'AE2, jusqu'à une valeur configurable (128–16384, <strong>2048 par défaut</strong> ; jusqu'à 32704 après confirmation admin en deux étapes). Utile quand un conteneur de patterns dépasse 128 patterns (par ex. le <strong>Quantum CPU</strong> d'InsaneAE, 1620 slots). Slider en jeu, fichier <code>config/patternlimit-common.toml</code> (<code>maxPatterns</code>, <code>hideAbove</code>), commandes admin <code>/aepattern limit [&lt;valeur&gt;|reset|auto|confirm]</code>, <code>/aepattern confirm</code>, <code>/aepattern status</code>, <code>/aepattern reload</code> (niveau de permission 2). En cas de dépassement : message clair au joueur + détails dans les logs serveur. Sync de la limite serveur → client, tooltip sur le terminal, intégration Jade optionnelle. Le mod est requis <strong>côté serveur et côté clients</strong> dès qu'un conteneur dépasse 128 patterns. Aucun bloc/item ajouté. Traduit en 22 langues.</p>
+
+<h2>Links</h2>
+
+<ul>
+  <li>Source &amp; issues: <a href="https://github.com/Suikit13/patternlimit">https://github.com/Suikit13/patternlimit</a></li>
+  <li>Releases: <a href="https://github.com/Suikit13/patternlimit/releases">https://github.com/Suikit13/patternlimit/releases</a></li>
+  <li>Changelog: <a href="https://github.com/Suikit13/patternlimit/blob/main/CHANGELOG.md">https://github.com/Suikit13/patternlimit/blob/main/CHANGELOG.md</a></li>
+</ul>
+
+<h2>Icon and license</h2>
+
+<ul>
+  <li><strong>Code and documentation:</strong> MIT © 2026 Suikit.</li>
+  <li><strong>Icon:</strong> derived from Applied Energistics 2 textures — © 2020 Ridanisaurus Rid, © 2013–2020 AlgorithmX2 et al. — licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>. The icon is distributed under CC BY-NC-SA 3.0 (attribution, non-commercial, share-alike) and is not covered by the MIT license of the rest of the project.</li>
+</ul>
+
+<p>Not affiliated with or endorsed by Applied Energistics 2, NeoForge or InsaneAE.</p>
+
+</body>
+</html>

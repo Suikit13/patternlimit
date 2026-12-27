@@ -49,7 +49,16 @@ Ce document contient tous les champs prêts à copier/coller.
 | Mod loader | NeoForge |
 | Dépendance de fichier | Applied Energistics 2 (required), Jade (optional) |
 
-## Description (Markdown — EN + résumé FR)
+## Description (à coller dans CurseForge)
+
+> ⚠️ **L'éditeur de description CurseForge n'interprète pas le Markdown** (les `#`, `##`, ``` et `**` s'affichent tels quels).
+> Utilise l'un des deux fichiers prévus pour CurseForge :
+> - **`docs/curseforge-description.html`** : ouvre-le dans un navigateur (double-clic), `Ctrl+A` puis `Ctrl+C`, et colle dans l'éditeur CurseForge → le texte arrive formaté (titres, listes, tableau, bloc de code).
+> - **`docs/curseforge-description.txt`** : version texte brut sans symboles Markdown (titres, puces « • »), à coller si le copier-coller riche ne passe pas.
+>
+> La version Markdown ci-dessous reste la source pour Modrinth (qui, lui, rend le Markdown).
+
+### Source Markdown (pour Modrinth / référence)
 
 ```markdown
 # Pattern Access Limit
