@@ -181,7 +181,7 @@ Le client Minecraft choisit automatiquement la traduction correspondant à la la
 
 ## Compatibilité et limites
 
-- ⚠️ **État des tests — les versions 1.3.0 et 1.4.0 ne sont pas entièrement testées en jeu.** Les commandes du serveur dédié, le rechargement de config et l'application des mixins ont été vérifiés sur NeoForge 21.1.268 / AE2 19.2.20, mais les fonctionnalités côté client (écran de config sur un serveur distant, tooltip d'item, intégration Jade, synchronisation serveur → client, UI de confirmation des limites hautes) n'ont **pas** encore été vérifiées dans un vrai client. Merci de signaler tout problème sur GitHub.
+- ⚠️ **État des tests — les versions 1.3.0 et 1.4.0 n'ont pas été testées en multijoueur.** Le solo fonctionne (testé en jeu sur NeoForge 21.1.268 / AE2 19.2.20) et les commandes du serveur dédié, le rechargement de config et l'application des mixins ont été vérifiés sur un serveur dédié, mais les fonctionnalités côté client en multijoueur (écran de config en lecture seule sur un serveur distant, synchronisation serveur → client, tooltips / Jade en multijoueur) n'ont pas encore pu être vérifiées faute de serveur disponible. Merci de signaler tout problème sur GitHub.
 - Cible `PatternAccessTerminalPacket` et `PatternAccessTermMenu` d'AE2 19.2.x (vérifié avec AE2 19.2.20). Si une future version d'AE2 ou de Minecraft modifie ces classes, le mod devra être mis à jour (mixins non fatals : voir [Fonctionnement](#fonctionnement)).
 - Vérifié avec InsaneAE 1.21.1-1.1.2 (Quantum CPU avec 190 patterns) sur NeoForge 21.1.268. Intégration Jade testée contre l'API Jade 15.10.x (ligne `Patterns : X (limite : Y)` sur les conteneurs).
 - Ne pas installer avec un autre mod qui patche le même codec de `PatternAccessTerminalPacket`.

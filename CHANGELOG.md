@@ -14,7 +14,7 @@
 - Tab completion adds 20480, 24576, 28672, 32704.
 
 ### Testing status
-- ⚠️ **Versions 1.3.0 and 1.4.0 are not fully tested in-game.** Dedicated-server commands, config reload and mixin application were verified on NeoForge 21.1.268 / AE2 19.2.20; client-side features (remote-server config screen, item tooltip, Jade integration, server→client limit sync, high-limit confirmation UI) have not been verified in a live client yet.
+- ⚠️ **Versions 1.3.0 and 1.4.0 have not been tested in multiplayer.** Singleplayer works (tested in-game on NeoForge 21.1.268 / AE2 19.2.20); dedicated-server commands, config reload and mixin application were verified on a dedicated server, but multiplayer client-side features (read-only config screen on a remote server, server→client limit sync, multiplayer tooltips / Jade) could not be verified yet because no server was available.
 
 ## 1.3.0 — 2026-12-27
 
