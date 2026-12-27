@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "Reset to default (2048)",
   "commands.patternlimit.show": "Pattern Access Terminal limit is currently %s patterns.",
   "commands.patternlimit.set": "Pattern Access Terminal limit set to %s patterns.",
-  "commands.patternlimit.set.snapped": "Pattern Access Terminal limit set to %s patterns (requested %s, rounded to a multiple of 64)."
+  "commands.patternlimit.set.snapped": "Pattern Access Terminal limit set to %s patterns (requested %s, rounded to a multiple of 64).",
+  "patternlimit.screen.server_managed": "Managed by the server: %s patterns",
+  "patternlimit.screen.hint": "On a dedicated server, the limit is set by the server: /aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "Pattern container \"%s\" has %s patterns, exceeding the server limit of %s. Ask an admin to raise it with /aepattern limit <value>.",
+  "patternlimit.tooltip.limit": "Pattern Access Terminal limit: %s patterns",
+  "patternlimit.tooltip.container": "Patterns: %s (limit: %s)"
 }

@@ -1,0 +1,68 @@
+name: Bug report
+description: Report a crash, disconnect or other problem with Pattern Access Limit
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please attach your `latest.log` and, if the game crashed, the crash report.
+  - type: input
+    id: mod-version
+    attributes:
+      label: Pattern Access Limit version
+      placeholder: "1.3.0"
+    validations:
+      required: true
+  - type: input
+    id: mc-neoforge
+    attributes:
+      label: Minecraft / NeoForge version
+      placeholder: "1.21.1 / 21.1.268"
+    validations:
+      required: true
+  - type: input
+    id: ae2
+    attributes:
+      label: AE2 version and pattern addons
+      placeholder: "Applied Energistics 2 19.2.20, InsaneAE 1.1.5, ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: side
+    attributes:
+      label: Where does it happen?
+      options:
+        - Singleplayer
+        - Dedicated server (client + server both have the mod)
+        - Dedicated server (server only)
+        - Dedicated server (client only)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the exact error message if any (e.g. "exceeded max size of: 128" or "Pattern container ... has ... patterns").
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: "1.\n2.\n3."
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Config (optional)
+      description: Contents of `config/patternlimit-common.toml` and `/aepattern status` output.
+      render: toml
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / crash report
+      description: Paste or drag-and-drop `latest.log` and the crash report here.
+    validations:
+      required: false

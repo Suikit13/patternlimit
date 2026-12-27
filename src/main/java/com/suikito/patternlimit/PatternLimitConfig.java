@@ -13,6 +13,7 @@ public final class PatternLimitConfig {
 
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.IntValue MAX_PATTERNS;
+    public static final ModConfigSpec.IntValue HIDE_ABOVE;
 
     private static volatile int current = DEFAULT;
     private static volatile boolean syncedFromConfig = false;
@@ -27,6 +28,13 @@ public final class PatternLimitConfig {
                         "En multijoueur, le client et le serveur doivent utiliser la meme valeur."
                 )
                 .defineInRange("maxPatterns", DEFAULT, MIN, MAX);
+        HIDE_ABOVE = builder
+                .comment(
+                        "Masque du Pattern Access Terminal les conteneurs qui contiennent plus de N patterns.",
+                        "0 = desactive (par defaut). Plage : 0 a 16384.",
+                        "Utile pour les serveurs qui veulent garder le terminal utilisable sans augmenter la limite."
+                )
+                .defineInRange("hideAbove", 0, 0, MAX);
         SPEC = builder.build();
     }
 
@@ -41,7 +49,34 @@ public final class PatternLimitConfig {
         if (event.getConfig().getSpec() == SPEC) {
             current = MAX_PATTERNS.getAsInt();
             syncedFromConfig = true;
+            PatternLimitNetwork.broadcast();
         }
+    }
+
+    /**
+     * Re-reads the config values (used by /aepattern reload). NeoForge also reloads the file
+     * automatically when it changes on disk; this just clears the cached values and notifies clients.
+     */
+    public static int reload() {
+        if (SPEC.isLoaded()) {
+            MAX_PATTERNS.clearCache();
+            HIDE_ABOVE.clearCache();
+            current = MAX_PATTERNS.getAsInt();
+            syncedFromConfig = true;
+        }
+        PatternLimitNetwork.broadcast();
+        return current;
+    }
+
+    public static int getHideAbove() {
+        if (SPEC.isLoaded()) {
+            try {
+                return HIDE_ABOVE.getAsInt();
+            } catch (RuntimeException ignored) {
+                // Config not available, treat as disabled.
+            }
+        }
+        return 0;
     }
 
     public static int get() {

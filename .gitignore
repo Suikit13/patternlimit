@@ -2,6 +2,9 @@
 build/
 out/
 *.class
+.gradle/
+run/
+runs/
 
 # IDE / editor
 .idea/

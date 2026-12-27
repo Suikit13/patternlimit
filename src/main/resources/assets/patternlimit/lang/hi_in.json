@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "डिफ़ॉल्ट पर रीसेट करें (2048)",
   "commands.patternlimit.show": "पैटर्न एक्सेस टर्मिनल की वर्तमान सीमा %s पैटर्न है।",
   "commands.patternlimit.set": "पैटर्न एक्सेस टर्मिनल की सीमा %s पैटर्न पर सेट कर दी गई है।",
-  "commands.patternlimit.set.snapped": "पैटर्न एक्सेस टर्मिनल की सीमा %s पैटर्न पर सेट कर दी गई है (अनुरोधित %s, 64 के गुणज में पूर्णांकित)।"
+  "commands.patternlimit.set.snapped": "पैटर्न एक्सेस टर्मिनल की सीमा %s पैटर्न पर सेट कर दी गई है (अनुरोधित %s, 64 के गुणज में पूर्णांकित)।",
+  "patternlimit.screen.server_managed": "सर्वर द्वारा प्रबंधित: %s पैटर्न",
+  "patternlimit.screen.hint": "समर्पित सर्वर पर सीमा सर्वर द्वारा निर्धारित होती है: /aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "पैटर्न कंटेनर \"%s\" में %s पैटर्न हैं, जो सर्वर की सीमा %s से अधिक है। किसी एडमिन से /aepattern limit <value> से सीमा बढ़ाने को कहें।",
+  "patternlimit.tooltip.limit": "पैटर्न एक्सेस टर्मिनल सीमा: %s पैटर्न",
+  "patternlimit.tooltip.container": "पैटर्न: %s (सीमा: %s)"
 }

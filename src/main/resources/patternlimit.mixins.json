@@ -1,12 +1,13 @@
 {
-  "required": true,
+  "required": false,
   "minVersion": "0.8.3",
   "package": "com.suikito.patternlimit.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "PatternAccessTerminalPacketMixin"
+    "PatternAccessTerminalPacketMixin",
+    "PatternAccessTermMenuMixin"
   ],
   "injectors": {
-    "defaultRequire": 1
+    "defaultRequire": 0
   }
 }

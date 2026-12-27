@@ -1,6 +1,7 @@
 package com.suikito.patternlimit.client;
 
 import com.suikito.patternlimit.PatternLimitConfig;
+import com.suikito.patternlimit.PatternLimitNetwork;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
@@ -8,14 +9,19 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 
+import java.util.List;
+
 public final class PatternLimitConfigScreen extends Screen {
     private static final int TEXT_COLOR = 0xFFFFFF;
     private static final int HINT_COLOR = 0xA0A0A0;
+    private static final int MANAGED_COLOR = 0x9FE6FF;
     private static final int MAX_TEXT_WIDTH = 320;
     private static final int SLIDER_WIDTH = 200;
 
     private final Screen parent;
     private MaxPatternsSlider slider;
+    private boolean serverManaged;
+    private int serverLimit;
 
     public PatternLimitConfigScreen(Screen parent) {
         super(Component.translatable("patternlimit.screen.title"));
@@ -27,13 +33,23 @@ public final class PatternLimitConfigScreen extends Screen {
         int centerX = this.width / 2;
         int centerY = this.height / 2;
 
-        this.slider = new MaxPatternsSlider(centerX - SLIDER_WIDTH / 2, centerY - 10, SLIDER_WIDTH, 20);
-        addRenderableWidget(this.slider);
+        this.serverManaged = this.minecraft != null
+                && this.minecraft.level != null
+                && this.minecraft.getConnection() != null
+                && !this.minecraft.hasSingleplayerServer()
+                && ClientLimitState.hasServerLimit();
 
-        addRenderableWidget(Button.builder(Component.translatable("patternlimit.screen.reset"), button -> {
-            PatternLimitConfig.set(PatternLimitConfig.DEFAULT);
-            this.slider.syncFromConfig();
-        }).bounds(centerX - 100, centerY + 20, 200, 20).build());
+        if (this.serverManaged) {
+            this.serverLimit = ClientLimitState.getServerLimit();
+        } else {
+            this.slider = new MaxPatternsSlider(centerX - SLIDER_WIDTH / 2, centerY - 10, SLIDER_WIDTH, 20);
+            addRenderableWidget(this.slider);
+
+            addRenderableWidget(Button.builder(Component.translatable("patternlimit.screen.reset"), button -> {
+                PatternLimitConfig.set(PatternLimitConfig.DEFAULT);
+                this.slider.syncFromConfig();
+            }).bounds(centerX - 100, centerY + 20, 200, 20).build());
+        }
 
         addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> onClose())
                 .bounds(centerX - 50, centerY + 48, 100, 20).build());
@@ -54,17 +70,34 @@ public final class PatternLimitConfigScreen extends Screen {
             y += 11;
         }
 
-        int sliderX = centerX - SLIDER_WIDTH / 2;
-        int sliderY = this.height / 2 - 10;
-        guiGraphics.drawString(this.font, Integer.toString(PatternLimitConfig.MIN),
-                sliderX - 32, sliderY + 6, HINT_COLOR, false);
-        guiGraphics.drawString(this.font, Integer.toString(PatternLimitConfig.MAX),
-                sliderX + SLIDER_WIDTH + 6, sliderY + 6, HINT_COLOR, false);
+        int centerY = this.height / 2;
+        if (this.serverManaged) {
+            guiGraphics.drawCenteredString(this.font,
+                    Component.translatable("patternlimit.screen.server_managed", this.serverLimit),
+                    centerX, centerY - 4, MANAGED_COLOR);
+        } else if (this.slider != null) {
+            int sliderX = centerX - SLIDER_WIDTH / 2;
+            int sliderY = centerY - 10;
+            guiGraphics.drawString(this.font, Integer.toString(PatternLimitConfig.MIN),
+                    sliderX - 32, sliderY + 6, HINT_COLOR, false);
+            guiGraphics.drawString(this.font, Integer.toString(PatternLimitConfig.MAX),
+                    sliderX + SLIDER_WIDTH + 6, sliderY + 6, HINT_COLOR, false);
+        }
+
+        List<FormattedCharSequence> hint = this.font.split(
+                Component.translatable("patternlimit.screen.hint"), MAX_TEXT_WIDTH);
+        int hintY = this.height - 10 - hint.size() * 10;
+        for (FormattedCharSequence line : hint) {
+            guiGraphics.drawCenteredString(this.font, line, centerX, hintY, HINT_COLOR);
+            hintY += 10;
+        }
     }
 
     @Override
     public void onClose() {
-        PatternLimitConfig.save();
+        if (!this.serverManaged) {
+            PatternLimitConfig.save();
+        }
         if (this.minecraft != null) {
             this.minecraft.setScreen(this.parent);
         }
@@ -100,6 +133,7 @@ public final class PatternLimitConfigScreen extends Screen {
         @Override
         protected void applyValue() {
             PatternLimitConfig.set(currentValue());
+            PatternLimitNetwork.broadcast();
         }
     }
 }

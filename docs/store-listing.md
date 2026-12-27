@@ -1,6 +1,6 @@
 # Store listing — Pattern Access Limit (`patternlimit`)
 
-Textes prêts à coller pour Modrinth et CurseForge (v1.2.0). Le README du dépôt reste la référence complète.
+Textes prêts à coller pour Modrinth et CurseForge (v1.3.0). Le README du dépôt reste la référence complète.
 
 ## Métadonnées
 
@@ -9,7 +9,7 @@ Textes prêts à coller pour Modrinth et CurseForge (v1.2.0). Le README du dép�
 | Nom (EN) | Pattern Access Limit |
 | Nom (FR) | Pattern Access Limit (limite du terminal d'accès aux patterns AE2) |
 | Slug | `patternlimit` |
-| Version | 1.2.0 |
+| Version | 1.3.0 |
 | Licence | MIT (code et documentation) · CC BY-NC-SA 3.0 (icône, dérivée des textures d'AE2 — © 2020 Ridanisaurus Rid, © 2013–2020 AlgorithmX2 et al.) |
 | Minecraft | 1.21.1 |
 | Loader | NeoForge 21.1.169+ |
@@ -49,9 +49,12 @@ Pattern Access Limit replaces the fixed 128 with a configurable limit (default 2
 
 ### Features
 
-- In-game config screen with a slider: Mods → Pattern Access Limit → Config (singleplayer / integrated server).
-- Config file: `config/patternlimit-common.toml` (`maxPatterns`).
-- Admin command on dedicated servers: `/aepattern limit` shows the limit, `/aepattern limit <value>` sets and saves it (permission level 2 / console / singleplayer owner; tab completion; values rounded to a multiple of 64).
+- In-game config screen with a slider: Mods → Pattern Access Limit → Config (singleplayer / integrated server); on a remote server it shows the server's limit read-only (synced automatically).
+- Config file: `config/patternlimit-common.toml` (`maxPatterns`, optional `hideAbove` to hide huge containers from the terminal).
+- Admin commands on dedicated servers: `/aepattern limit` (show), `/aepattern limit <value>` (set & save), `/aepattern limit reset`, `/aepattern limit auto` (16384), `/aepattern status` (limit, hideAbove, last blocked container), `/aepattern reload` — permission level 2 / console / singleplayer owner, tab completion, values rounded to a multiple of 64.
+- Clear diagnostics: instead of a cryptic netty error, an overflowing container shows a readable translated message to the player and logs the container name, position, pattern count and limit for admins.
+- Tooltip line on AE2's ME Pattern Access Terminal item with the current limit; optional Jade tooltip on pattern containers (`Patterns: X (limit: Y)`).
+- Project icon shown in the NeoForge Mods list.
 - Translated into 22 languages: English, 简体中文, हिन्दी, Español, Français, العربية, Português (Brasil), Русский, Bahasa Indonesia, Deutsch, 日本語, Türkçe, தமிழ், 繁體中文 (香港), Tiếng Việt, Filipino, 한국어, فارسی, Italiano, ไทย, ಕನ್ನಡ, Polski (config screen, slider and `/aepattern limit` feedback).
 - No blocks, items, recipes or world data; safe to add or remove at any time.
 - Works with every AE2 addon: the limit applies to the Pattern Access Terminal itself.
@@ -65,10 +68,12 @@ Pattern Access Limit replaces the fixed 128 with a configurable limit (default 2
 
 ### Configuration
 
-- Singleplayer: Mods → Pattern Access Limit → Config, drag the slider (128–16384), or edit `config/patternlimit-common.toml`.
-- Dedicated server: the server's own config / command is authoritative. The client slider only edits the local config file.
+- Singleplayer: Mods → Pattern Access Limit → Config, drag the slider (128–16384), or edit `config/patternlimit-common.toml` (`maxPatterns`, `hideAbove`).
+- Dedicated server: the server's own config / commands are authoritative; the client screen displays the server's limit read-only.
   - `/aepattern limit` → show current limit
   - `/aepattern limit 4096` → set to 4096 and save
+  - `/aepattern limit reset` / `/aepattern limit auto` → default (2048) / maximum (16384)
+  - `/aepattern status` / `/aepattern reload` → diagnostics / re-read config and re-sync clients
   - Permissions: permission level 2 (ops and console).
 - Recommended server values: 2048–4096. Very high values sync a very large list to every player who opens the terminal.
 
@@ -110,9 +115,12 @@ Pattern Access Limit remplace le 128 fixe par une limite configurable (2048 par 
 
 ### Fonctionnalités
 
-- Écran de configuration en jeu avec un slider : Mods → Pattern Access Limit → Config (solo / serveur intégré).
-- Fichier de config : `config/patternlimit-common.toml` (`maxPatterns`).
-- Commande admin pour serveurs dédiés : `/aepattern limit` affiche la limite, `/aepattern limit <valeur>` la règle et l'enregistre (permission niveau 2 / console / propriétaire solo ; complétion tab ; arrondi au multiple de 64).
+- Écran de configuration en jeu avec un slider : Mods → Pattern Access Limit → Config (solo / serveur intégré) ; sur un serveur distant il affiche la limite du serveur en lecture seule (synchronisée automatiquement).
+- Fichier de config : `config/patternlimit-common.toml` (`maxPatterns`, option `hideAbove` pour masquer les très gros conteneurs du terminal).
+- Commandes admin pour serveurs dédiés : `/aepattern limit` (afficher), `/aepattern limit <valeur>` (régler et enregistrer), `/aepattern limit reset`, `/aepattern limit auto` (16384), `/aepattern status` (limite, hideAbove, dernier conteneur bloqué), `/aepattern reload` — permission niveau 2 / console / propriétaire solo, complétion tab, arrondi au multiple de 64.
+- Diagnostic clair : au lieu d'une erreur netty cryptique, un conteneur en dépassement affiche un message lisible et traduit au joueur et logge nom, position, nombre de patterns et limite côté serveur pour les admins.
+- Ligne de tooltip sur l'item ME Pattern Access Terminal d'AE2 avec la limite actuelle ; tooltip Jade optionnel sur les conteneurs (`Patterns : X (limite : Y)`).
+- Icône du projet affichée dans la liste des mods de NeoForge.
 - Traduit en 22 langues : English, 简体中文, हिन्दी, Español, Français, العربية, Português (Brasil), Русский, Bahasa Indonesia, Deutsch, 日本語, Türkçe, தமிழ், 繁體中文 (香港), Tiếng Việt, Filipino, 한국어, فارسی, Italiano, ไทย, ಕನ್ನಡ, Polski (écran de config, slider et retours de `/aepattern limit`).
 - Aucun bloc, item, recette ou donnée de monde ; ajout/retrait sans risque à tout moment.
 - Compatible avec tous les addons AE2 : la limite s'applique au Pattern Access Terminal lui-même.
@@ -126,10 +134,12 @@ Pattern Access Limit remplace le 128 fixe par une limite configurable (2048 par 
 
 ### Configuration
 
-- Solo : Mods → Pattern Access Limit → Config, déplace le slider (128–16384), ou édite `config/patternlimit-common.toml`.
-- Serveur dédié : la config/commande du serveur fait foi. Le slider côté client ne modifie que le fichier local.
+- Solo : Mods → Pattern Access Limit → Config, déplace le slider (128–16384), ou édite `config/patternlimit-common.toml` (`maxPatterns`, `hideAbove`).
+- Serveur dédié : la config / les commandes du serveur font foi ; l'écran client affiche la limite du serveur en lecture seule.
   - `/aepattern limit` → afficher la limite actuelle
   - `/aepattern limit 4096` → régler sur 4096 et sauvegarder
+  - `/aepattern limit reset` / `/aepattern limit auto` → défaut (2048) / maximum (16384)
+  - `/aepattern status` / `/aepattern reload` → diagnostics / relire la config et resynchroniser les clients
   - Permissions : niveau 2 (opérateurs et console).
 - Valeurs conseillées pour un serveur : 2048–4096. Les valeurs très élevées synchronisent une très grande liste à chaque joueur ouvrant le terminal.
 
@@ -149,7 +159,15 @@ Un Mixin redirige l'appel `ByteBufCodecs.map(..., 128)` de l'initialiseur statiq
 - Code et documentation : MIT © 2026 Suikit.
 - Icône : dérivée des textures d'Applied Energistics 2 — © 2020 Ridanisaurus Rid, © 2013–2020 AlgorithmX2 et al. — sous licence CC BY-NC-SA 3.0 (https://creativecommons.org/licenses/by-nc-sa/3.0/). L'icône est distribuée sous CC BY-NC-SA 3.0 et n'est pas couverte par la licence MIT du reste du projet.
 
-## Changelog v1.2.0 (pour la release)
+## Changelog v1.3.0 (pour la release)
+
+- New admin tools: `/aepattern limit reset`, `/aepattern limit auto`, `/aepattern status`, `/aepattern reload`; clearer diagnostics on overflow (readable player message + server log with container name, position, count and limit) instead of a cryptic netty disconnect.
+- Server → client limit sync (config screen read-only on remote servers, tooltips updated live).
+- Optional `hideAbove` config option to hide containers with more than N patterns from the Pattern Access Terminal.
+- Limit tooltip on the ME Pattern Access Terminal item; optional Jade tooltip on pattern containers (`Patterns: X (limit: Y)`).
+- Icon in the NeoForge Mods list, non-fatal mixin injectors, Gradle build + GitHub Actions, new translations for all new strings in the 22 supported languages.
+
+## Changelog v1.2.0
 
 Added translations for 20 additional languages (22 in total): config screen, slider, reset button and `/aepattern limit` feedback are now available in English, 简体中文, हिन्दी, Español, Français, العربية, Português (Brasil), Русский, Bahasa Indonesia, Deutsch, 日本語, Türkçe, தமிழ், 繁體中文 (香港), Tiếng Việt, Filipino, 한국어, فارسی, Italiano, ไทย, ಕನ್ನಡ and Polski. No code changes.
 

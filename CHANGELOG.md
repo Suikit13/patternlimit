@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.3.0 — 2026-12-27
+
+### Added
+- **Admin commands:** `/aepattern limit reset` (back to 2048), `/aepattern limit auto` (maximum 16384), `/aepattern status` (limit, `hideAbove`, last container blocked by the limit), `/aepattern reload` (re-read config and re-sync clients).
+- **Readable overflow diagnosis:** `PatternAccessTermMenu.sendFullUpdate` is pre-checked; instead of a cryptic netty `EncoderException`, the player is disconnected with a clear translated message (container name, pattern count, limit) and the server log records the container name, dimension/position, count and limit.
+- **Server → client limit sync:** optional `patternlimit:sync_limit` play payload; modded clients see the server limit read-only in the config screen and in tooltips; `/aepattern limit` changes are broadcast immediately. Clients without the mod are unaffected (optional channel).
+- **`hideAbove` config option** (`config/patternlimit-common.toml`, default `0` = disabled): containers holding more than N patterns are hidden from the Pattern Access Terminal via a `PatternAccessTermMenu.isVisible` hook.
+- **Tooltips:** current limit on AE2's `ME Pattern Access Terminal` item (`ItemTooltipEvent`) and an optional **Jade** block component on pattern containers (`Patterns: X (limit: Y)`).
+- **Mod list metadata:** `logoFile = icon.png`, `authors`, `displayURL`, `issueTrackerURL` in `neoforge.mods.toml`; `icon.png` bundled in the jar.
+- **Build & distribution:** Gradle build (`build.gradle`, `settings.gradle`, Gradle 8.14 wrapper) using ModDevGradle 2.0.152, NeoForge 21.1.268, AE2 19.2.20 (Maven Central) and Jade (Modrinth Maven, compile-only); GitHub Actions workflows for CI builds (`build.yml`) and tag-driven GitHub releases (`release.yml`); GitHub issue templates.
+- **Docs:** Troubleshooting section and updated README/README.fr/store listing.
+- **Translations:** 5 new strings translated into all 22 languages (server-managed screen label, config-screen hint, overflow disconnect message, item tooltip, container tooltip).
+
+### Changed
+- Mixin config now uses non-fatal injectors (`"required": false`, `"injectors.defaultRequire": 0`): if AE2 internals change, warnings are logged and the game keeps running instead of crashing.
+- Config screen shows a read-only message when connected to a remote server, and a hint about the server command; in singleplayer the slider still edits the local config and broadcasts the change.
+
 ## 1.2.0 — 2026-12-27
 
 ### Added

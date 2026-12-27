@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "기본값으로 재설정 (2048)",
   "commands.patternlimit.show": "패턴 접근 터미널 한도는 현재 %s개 패턴입니다.",
   "commands.patternlimit.set": "패턴 접근 터미널 한도를 %s개 패턴으로 설정했습니다.",
-  "commands.patternlimit.set.snapped": "패턴 접근 터미널 한도를 %s개 패턴으로 설정했습니다 (요청 값: %s, 64의 배수로 반올림됨)."
+  "commands.patternlimit.set.snapped": "패턴 접근 터미널 한도를 %s개 패턴으로 설정했습니다 (요청 값: %s, 64의 배수로 반올림됨).",
+  "patternlimit.screen.server_managed": "서버에서 관리됨: %s개 패턴",
+  "patternlimit.screen.hint": "전용 서버에서는 한도가 서버에서 설정됩니다: /aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "패턴 컨테이너 \"%s\"에 %s개 패턴이 있어 서버 한도 %s을(를) 초과했습니다. 관리자에게 /aepattern limit <value>로 한도를 높여 달라고 요청하세요.",
+  "patternlimit.tooltip.limit": "패턴 접근 터미널 한도: %s개 패턴",
+  "patternlimit.tooltip.container": "패턴: %s (한도: %s)"
 }

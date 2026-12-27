@@ -30,7 +30,8 @@ $jars = @(
     (Get-ChildItem "$libs\com\google\code\findbugs\jsr305" -Recurse -Filter "jsr305-*.jar" | Select-Object -First 1).FullName,
     (Get-ChildItem "$libs\org\slf4j\slf4j-api" -Recurse -Filter "slf4j-api-*.jar" | Where-Object { $_.Name -notmatch "sources" } | Sort-Object FullName -Descending | Select-Object -First 1).FullName,
     (Get-ChildItem "$libs\org\apache\logging\log4j\log4j-api" -Recurse -Filter "log4j-api-*.jar" | Where-Object { $_.Name -notmatch "sources" } | Sort-Object FullName -Descending | Select-Object -First 1).FullName,
-    "$profile\mods\appliedenergistics2-19.2.20.jar"
+    "$profile\mods\appliedenergistics2-19.2.20.jar",
+    (Get-ChildItem "$profile\mods" -Filter "Jade-*.jar" | Select-Object -First 1 -ExpandProperty FullName)
 )
 $jars = $jars | Where-Object { $_ -and (Test-Path $_) }
 $cp = $jars -join ";"
@@ -40,8 +41,11 @@ if (Test-Path $classes) { Remove-Item $classes -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $classes | Out-Null
 
 $src = Get-ChildItem (Join-Path $proj "src\main\java") -Recurse -Filter *.java | ForEach-Object { $_.FullName }
-$javacArgs = @("-encoding", "UTF-8", "--release", "21", "-Xlint:all,-processing", "-cp", $cp, "-d", $classes) + $src
+$javacArgs = @("-encoding", "UTF-8", "--release", "21", "-nowarn", "-cp", $cp, "-d", $classes) + $src
+$prevEap = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
 $output = & $javac @javacArgs 2>&1
+$ErrorActionPreference = $prevEap
 if ($LASTEXITCODE -ne 0) {
     $output | ForEach-Object { "$_" }
     throw "javac failed with exit code $LASTEXITCODE"
@@ -52,10 +56,14 @@ if ($output) { $output | ForEach-Object { "javac: $_" } }
 $res = Join-Path $proj "src\main\resources"
 Copy-Item (Join-Path $res "*") $classes -Recurse -Force
 
+# Include the project icon in the jar (referenced by logoFile in neoforge.mods.toml)
+$icon = Join-Path $proj "icon.png"
+if (Test-Path $icon) { Copy-Item $icon (Join-Path $classes "icon.png") -Force }
+
 # Package jar
 $jarDir = Join-Path $proj "build\libs"
 New-Item -ItemType Directory -Force -Path $jarDir | Out-Null
-$jarPath = Join-Path $jarDir "patternlimit-1.2.0.jar"
+$jarPath = Join-Path $jarDir "patternlimit-1.3.0.jar"
 if (Test-Path $jarPath) { Remove-Item $jarPath -Force }
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem

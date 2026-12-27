@@ -3,6 +3,7 @@ package com.suikito.patternlimit;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -14,6 +15,10 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * Server-side admin command:
  *   /aepattern limit            -> shows the current limit
  *   /aepattern limit &lt;value&gt;    -> sets the limit (128..16384, rounded to a multiple of 64) and saves the config
+ *   /aepattern limit reset      -> resets to the default (2048)
+ *   /aepattern limit auto       -> uses the maximum supported limit (16384)
+ *   /aepattern status           -> limit, hideAbove setting and last blocked terminal
+ *   /aepattern reload           -> re-reads the config file and re-syncs connected clients
  *
  * Requires permission level 2 (ops / console). The owner of a singleplayer world can also use it
  * even when cheats are disabled.
@@ -33,11 +38,19 @@ public final class PatternLimitCommand {
                 .requires(PatternLimitCommand::canUse)
                 .then(Commands.literal("limit")
                         .executes(context -> show(context.getSource()))
+                        .then(Commands.literal("reset")
+                                .executes(context -> set(context.getSource(), PatternLimitConfig.DEFAULT, false)))
+                        .then(Commands.literal("auto")
+                                .executes(context -> set(context.getSource(), PatternLimitConfig.MAX, true)))
                         .then(Commands.argument("value",
                                         IntegerArgumentType.integer(PatternLimitConfig.MIN, PatternLimitConfig.MAX))
                                 .suggests(VALUE_SUGGESTIONS)
                                 .executes(context -> set(context.getSource(),
-                                        IntegerArgumentType.getInteger(context, "value"))))));
+                                        IntegerArgumentType.getInteger(context, "value"), false))))
+                .then(Commands.literal("status")
+                        .executes(context -> status(context.getSource())))
+                .then(Commands.literal("reload")
+                        .executes(context -> reload(context.getSource()))));
     }
 
     private static boolean canUse(CommandSourceStack source) {
@@ -54,15 +67,50 @@ public final class PatternLimitCommand {
         return limit;
     }
 
-    private static int set(CommandSourceStack source, int requested) {
+    private static int set(CommandSourceStack source, int requested, boolean auto) {
         int snapped = PatternLimitConfig.snap(requested);
         PatternLimitConfig.set(snapped);
         PatternLimitConfig.save();
+        PatternLimitState.clearOverflow();
+        PatternLimitNetwork.broadcast();
         if (snapped != requested) {
             source.sendSuccess(() -> Component.translatable("commands.patternlimit.set.snapped", snapped, requested), true);
         } else {
             source.sendSuccess(() -> Component.translatable("commands.patternlimit.set", snapped), true);
         }
+        if (auto) {
+            source.sendSuccess(() -> Component.literal("Auto mode: using the maximum supported limit (" + snapped + " patterns).")
+                    .withStyle(ChatFormatting.GRAY), false);
+        }
         return snapped;
+    }
+
+    private static int reload(CommandSourceStack source) {
+        int limit = PatternLimitConfig.reload();
+        PatternLimitState.clearOverflow();
+        source.sendSuccess(() -> Component.literal("Config reloaded.").withStyle(ChatFormatting.GRAY), false);
+        source.sendSuccess(() -> Component.translatable("commands.patternlimit.show", limit), false);
+        return limit;
+    }
+
+    private static int status(CommandSourceStack source) {
+        int limit = PatternLimitConfig.get();
+        source.sendSuccess(() -> Component.translatable("commands.patternlimit.show", limit), false);
+        int hide = PatternLimitConfig.getHideAbove();
+        source.sendSuccess(() -> Component.literal("hideAbove: " + (hide > 0
+                ? hide + " patterns (larger containers are hidden from the Pattern Access Terminal)"
+                : "disabled (0)")).withStyle(ChatFormatting.GRAY), false);
+        PatternLimitState.Overflow last = PatternLimitState.getLastOverflow();
+        if (last == null) {
+            source.sendSuccess(() -> Component.literal("No container has been blocked since the last limit change.")
+                    .withStyle(ChatFormatting.GRAY), false);
+        } else {
+            String time = java.time.Instant.ofEpochMilli(last.time()).atZone(java.time.ZoneId.systemDefault())
+                    .toLocalTime().withNano(0).toString();
+            source.sendSuccess(() -> Component.literal("Last blocked terminal: '" + last.container() + "' at "
+                    + last.location() + " - " + last.count() + " patterns (limit was " + last.limit() + ") at " + time)
+                    .withStyle(ChatFormatting.GRAY), false);
+        }
+        return limit;
     }
 }

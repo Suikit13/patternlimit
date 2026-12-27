@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "Kembalikan ke bawaan (2048)",
   "commands.patternlimit.show": "Batas Terminal Akses Pola saat ini adalah %s pola.",
   "commands.patternlimit.set": "Batas Terminal Akses Pola telah diatur ke %s pola.",
-  "commands.patternlimit.set.snapped": "Batas Terminal Akses Pola telah diatur ke %s pola (diminta %s, dibulatkan ke kelipatan 64)."
+  "commands.patternlimit.set.snapped": "Batas Terminal Akses Pola telah diatur ke %s pola (diminta %s, dibulatkan ke kelipatan 64).",
+  "patternlimit.screen.server_managed": "Dikelola oleh server: %s pola",
+  "patternlimit.screen.hint": "Di server khusus, batas ditetapkan oleh server: /aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "Kontainer pola \"%s\" berisi %s pola, melebihi batas server %s. Minta admin untuk menaikkannya dengan /aepattern limit <value>.",
+  "patternlimit.tooltip.limit": "Batas Terminal Akses Pola: %s pola",
+  "patternlimit.tooltip.container": "Pola: %s (batas: %s)"
 }

@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "إعادة التعيين إلى الافتراضي (2048)",
   "commands.patternlimit.show": "حدّ طرفية الوصول إلى الأنماط حاليًا %s نمطًا.",
   "commands.patternlimit.set": "تم تعيين حدّ طرفية الوصول إلى الأنماط على %s نمطًا.",
-  "commands.patternlimit.set.snapped": "تم تعيين حدّ طرفية الوصول إلى الأنماط على %s نمطًا (المطلوب %s، وتم التقريب إلى مضاعف 64)."
+  "commands.patternlimit.set.snapped": "تم تعيين حدّ طرفية الوصول إلى الأنماط على %s نمطًا (المطلوب %s، وتم التقريب إلى مضاعف 64).",
+  "patternlimit.screen.server_managed": "تتم الإدارة بواسطة الخادم: %s نمطًا",
+  "patternlimit.screen.hint": "على الخادم المخصص، يتم تعيين الحد من قبل الخادم: /aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "حاوية الأنماط \"%s\" تحتوي على %s نمطًا، وهو ما يتجاوز حد الخادم %s. اطلب من أحد المشرفين رفعه باستخدام /aepattern limit <value>.",
+  "patternlimit.tooltip.limit": "حدّ طرفية الوصول إلى الأنماط: %s نمطًا",
+  "patternlimit.tooltip.container": "الأنماط: %s (الحد: %s)"
 }

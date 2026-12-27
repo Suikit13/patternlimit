@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "恢复默认（2048）",
   "commands.patternlimit.show": "样板管理终端的当前上限为 %s 个样板。",
   "commands.patternlimit.set": "样板管理终端上限已设为 %s 个样板。",
-  "commands.patternlimit.set.snapped": "样板管理终端上限已设为 %s 个样板（请求值 %s，已四舍五入为 64 的倍数）。"
+  "commands.patternlimit.set.snapped": "样板管理终端上限已设为 %s 个样板（请求值 %s，已四舍五入为 64 的倍数）。",
+  "patternlimit.screen.server_managed": "由服务器管理：%s 个样板",
+  "patternlimit.screen.hint": "在专用服务器上，上限由服务器设置：/aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "样板容器“%s”包含 %s 个样板，超过了服务器的上限 %s。请让管理员使用 /aepattern limit <value> 提高上限。",
+  "patternlimit.tooltip.limit": "样板管理终端上限：%s 个样板",
+  "patternlimit.tooltip.container": "样板：%s（上限：%s）"
 }

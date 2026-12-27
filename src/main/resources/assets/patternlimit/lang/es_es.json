@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "Restablecer al valor predeterminado (2048)",
   "commands.patternlimit.show": "El límite del Terminal de Acceso a los Patrones es actualmente de %s patrones.",
   "commands.patternlimit.set": "El límite del Terminal de Acceso a los Patrones se ha establecido en %s patrones.",
-  "commands.patternlimit.set.snapped": "El límite del Terminal de Acceso a los Patrones se ha establecido en %s patrones (solicitado: %s, redondeado a un múltiplo de 64)."
+  "commands.patternlimit.set.snapped": "El límite del Terminal de Acceso a los Patrones se ha establecido en %s patrones (solicitado: %s, redondeado a un múltiplo de 64).",
+  "patternlimit.screen.server_managed": "Gestionado por el servidor: %s patrones",
+  "patternlimit.screen.hint": "En un servidor dedicado, el límite lo establece el servidor: /aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "El contenedor de patrones \"%s\" tiene %s patrones, superando el límite del servidor de %s. Pide a un administrador que lo aumente con /aepattern limit <value>.",
+  "patternlimit.tooltip.limit": "Límite del Terminal de Acceso a los Patrones: %s patrones",
+  "patternlimit.tooltip.container": "Patrones: %s (límite: %s)"
 }

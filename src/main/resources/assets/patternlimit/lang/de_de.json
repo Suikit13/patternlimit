@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "Auf Standard zurücksetzen (2048)",
   "commands.patternlimit.show": "Das Limit der Schablonen-Zugriffs-Konsole liegt derzeit bei %s Schablonen.",
   "commands.patternlimit.set": "Das Limit der Schablonen-Zugriffs-Konsole wurde auf %s Schablonen festgelegt.",
-  "commands.patternlimit.set.snapped": "Das Limit der Schablonen-Zugriffs-Konsole wurde auf %s Schablonen festgelegt (angefragt: %s, auf ein Vielfaches von 64 gerundet)."
+  "commands.patternlimit.set.snapped": "Das Limit der Schablonen-Zugriffs-Konsole wurde auf %s Schablonen festgelegt (angefragt: %s, auf ein Vielfaches von 64 gerundet).",
+  "patternlimit.screen.server_managed": "Vom Server verwaltet: %s Schablonen",
+  "patternlimit.screen.hint": "Auf einem dedizierten Server wird das Limit vom Server festgelegt: /aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "Der Schablonen-Container \"%s\" enthält %s Schablonen und überschreitet damit das Server-Limit von %s. Bitte einen Admin, es mit /aepattern limit <value> zu erhöhen.",
+  "patternlimit.tooltip.limit": "Limit der Schablonen-Zugriffs-Konsole: %s Schablonen",
+  "patternlimit.tooltip.container": "Schablonen: %s (Limit: %s)"
 }

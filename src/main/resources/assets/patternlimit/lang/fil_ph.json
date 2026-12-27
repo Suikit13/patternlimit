@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "I-reset sa default (2048)",
   "commands.patternlimit.show": "Kasalukuyang %s pattern ang limitasyon ng Pattern Access Terminal.",
   "commands.patternlimit.set": "Itinakda ang limitasyon ng Pattern Access Terminal sa %s pattern.",
-  "commands.patternlimit.set.snapped": "Itinakda ang limitasyon ng Pattern Access Terminal sa %s pattern (hiniling: %s, ni-round sa multiple ng 64)."
+  "commands.patternlimit.set.snapped": "Itinakda ang limitasyon ng Pattern Access Terminal sa %s pattern (hiniling: %s, ni-round sa multiple ng 64).",
+  "patternlimit.screen.server_managed": "Pinamamahalaan ng server: %s pattern",
+  "patternlimit.screen.hint": "Sa dedicated server, ang limitasyon ay itinatakda ng server: /aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "Ang pattern container na \"%s\" ay may %s pattern, na lumalampas sa limitasyon ng server na %s. Hilingin sa isang admin na taasan ito gamit ang /aepattern limit <value>.",
+  "patternlimit.tooltip.limit": "Limitasyon ng Pattern Access Terminal: %s pattern",
+  "patternlimit.tooltip.container": "Mga pattern: %s (limitasyon: %s)"
 }

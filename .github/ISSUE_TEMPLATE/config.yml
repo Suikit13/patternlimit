@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Modrinth page
+    url: https://modrinth.com/mod/patternlimit
+    about: Downloads, versions and changelog
+  - name: Applied Energistics 2 issues
+    url: https://github.com/AppliedEnergistics/Applied-Energistics-2/issues
+    about: Bugs that are not caused by this mod (AE2 itself still has the 128 limit upstream)

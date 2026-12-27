@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "Đặt lại về mặc định (2048)",
   "commands.patternlimit.show": "Giới hạn Terminal Truy cập Mẫu hiện tại là %s mẫu.",
   "commands.patternlimit.set": "Đã đặt giới hạn Terminal Truy cập Mẫu thành %s mẫu.",
-  "commands.patternlimit.set.snapped": "Đã đặt giới hạn Terminal Truy cập Mẫu thành %s mẫu (yêu cầu: %s, đã làm tròn đến bội số của 64)."
+  "commands.patternlimit.set.snapped": "Đã đặt giới hạn Terminal Truy cập Mẫu thành %s mẫu (yêu cầu: %s, đã làm tròn đến bội số của 64).",
+  "patternlimit.screen.server_managed": "Được quản lý bởi máy chủ: %s mẫu",
+  "patternlimit.screen.hint": "Trên máy chủ chuyên dụng, giới hạn do máy chủ đặt: /aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "Vật chứa mẫu \"%s\" có %s mẫu, vượt quá giới hạn của máy chủ là %s. Hãy nhờ quản trị viên tăng lên bằng /aepattern limit <value>.",
+  "patternlimit.tooltip.limit": "Giới hạn Terminal Truy cập Mẫu: %s mẫu",
+  "patternlimit.tooltip.container": "Mẫu: %s (giới hạn: %s)"
 }

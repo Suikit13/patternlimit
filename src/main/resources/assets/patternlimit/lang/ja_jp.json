@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "デフォルトに戻す (2048)",
   "commands.patternlimit.show": "パターンアクセスターミナルの上限は現在 %s パターンです。",
   "commands.patternlimit.set": "パターンアクセスターミナルの上限を %s パターンに設定しました。",
-  "commands.patternlimit.set.snapped": "パターンアクセスターミナルの上限を %s パターンに設定しました（要求値: %s、64 の倍数に丸められました）。"
+  "commands.patternlimit.set.snapped": "パターンアクセスターミナルの上限を %s パターンに設定しました（要求値: %s、64 の倍数に丸められました）。",
+  "patternlimit.screen.server_managed": "サーバーによって管理されています: %s パターン",
+  "patternlimit.screen.hint": "専用サーバーでは、上限はサーバー側で設定されます: /aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "パターンコンテナ「%s」には %s パターンが含まれており、サーバーの上限 %s を超えています。管理者に /aepattern limit <value> で上限を上げてもらってください。",
+  "patternlimit.tooltip.limit": "パターンアクセスターミナルの上限: %s パターン",
+  "patternlimit.tooltip.container": "パターン: %s (上限: %s)"
 }

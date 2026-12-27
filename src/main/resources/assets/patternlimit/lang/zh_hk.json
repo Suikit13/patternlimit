@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "恢復預設（2048）",
   "commands.patternlimit.show": "樣板存取終端機的目前上限為 %s 個樣板。",
   "commands.patternlimit.set": "樣板存取終端機上限已設為 %s 個樣板。",
-  "commands.patternlimit.set.snapped": "樣板存取終端機上限已設為 %s 個樣板（要求值 %s，已四捨五入至 64 的倍數）。"
+  "commands.patternlimit.set.snapped": "樣板存取終端機上限已設為 %s 個樣板（要求值 %s，已四捨五入至 64 的倍數）。",
+  "patternlimit.screen.server_managed": "由伺服器管理：%s 個樣板",
+  "patternlimit.screen.hint": "在專用伺服器上，上限由伺服器設定：/aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "樣板容器「%s」包含 %s 個樣板，超過伺服器的上限 %s。請讓管理員使用 /aepattern limit <value> 提高上限。",
+  "patternlimit.tooltip.limit": "樣板存取終端機上限：%s 個樣板",
+  "patternlimit.tooltip.container": "樣板：%s（上限：%s）"
 }

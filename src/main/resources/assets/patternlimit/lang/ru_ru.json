@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "Сбросить по умолчанию (2048)",
   "commands.patternlimit.show": "Текущий лимит МЭ терминала доступа к шаблонам: %s шаблонов.",
   "commands.patternlimit.set": "Лимит МЭ терминала доступа к шаблонам установлен: %s шаблонов.",
-  "commands.patternlimit.set.snapped": "Лимит МЭ терминала доступа к шаблонам установлен: %s шаблонов (запрошено %s, округлено до кратного 64)."
+  "commands.patternlimit.set.snapped": "Лимит МЭ терминала доступа к шаблонам установлен: %s шаблонов (запрошено %s, округлено до кратного 64).",
+  "patternlimit.screen.server_managed": "Управляется сервером: %s шаблонов",
+  "patternlimit.screen.hint": "На выделенном сервере лимит задаётся сервером: /aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "Контейнер шаблонов «%s» содержит %s шаблонов, что превышает лимит сервера %s. Попросите администратора увеличить его командой /aepattern limit <value>.",
+  "patternlimit.tooltip.limit": "Лимит МЭ терминала доступа к шаблонам: %s шаблонов",
+  "patternlimit.tooltip.container": "Шаблоны: %s (лимит: %s)"
 }

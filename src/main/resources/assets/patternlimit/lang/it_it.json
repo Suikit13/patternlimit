@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "Ripristina predefinito (2048)",
   "commands.patternlimit.show": "Il limite del Terminale di Accesso Modelli è attualmente di %s modelli.",
   "commands.patternlimit.set": "Il limite del Terminale di Accesso Modelli è stato impostato a %s modelli.",
-  "commands.patternlimit.set.snapped": "Il limite del Terminale di Accesso Modelli è stato impostato a %s modelli (richiesti %s, arrotondato a un multiplo di 64)."
+  "commands.patternlimit.set.snapped": "Il limite del Terminale di Accesso Modelli è stato impostato a %s modelli (richiesti %s, arrotondato a un multiplo di 64).",
+  "patternlimit.screen.server_managed": "Gestito dal server: %s modelli",
+  "patternlimit.screen.hint": "Su un server dedicato, il limite è impostato dal server: /aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "Il contenitore di modelli \"%s\" contiene %s modelli, superando il limite del server di %s. Chiedi a un admin di aumentarlo con /aepattern limit <value>.",
+  "patternlimit.tooltip.limit": "Limite del Terminale di Accesso Modelli: %s modelli",
+  "patternlimit.tooltip.container": "Modelli: %s (limite: %s)"
 }

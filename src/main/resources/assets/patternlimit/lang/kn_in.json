@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "ಡೀಫಾಲ್ಟ್‌ಗೆ ಮರುಹೊಂದಿಸಿ (2048)",
   "commands.patternlimit.show": "ಪ್ಯಾಟರ್ನ್ ಪ್ರವೇಶ ಟರ್ಮಿನಲ್‌ನ ಪ್ರಸ್ತುತ ಮಿತಿ %s ಪ್ಯಾಟರ್ನ್‌ಗಳು.",
   "commands.patternlimit.set": "ಪ್ಯಾಟರ್ನ್ ಪ್ರವೇಶ ಟರ್ಮಿನಲ್ ಮಿತಿಯನ್ನು %s ಪ್ಯಾಟರ್ನ್‌ಗಳಿಗೆ ಹೊಂದಿಸಲಾಗಿದೆ.",
-  "commands.patternlimit.set.snapped": "ಪ್ಯಾಟರ್ನ್ ಪ್ರವೇಶ ಟರ್ಮಿನಲ್ ಮಿತಿಯನ್ನು %s ಪ್ಯಾಟರ್ನ್‌ಗಳಿಗೆ ಹೊಂದಿಸಲಾಗಿದೆ (ವಿನಂತಿಸಿದ್ದು %s, 64ರ ಗುಣಕಕ್ಕೆ ದುಂಡಾಗಿಸಲಾಗಿದೆ)."
+  "commands.patternlimit.set.snapped": "ಪ್ಯಾಟರ್ನ್ ಪ್ರವೇಶ ಟರ್ಮಿನಲ್ ಮಿತಿಯನ್ನು %s ಪ್ಯಾಟರ್ನ್‌ಗಳಿಗೆ ಹೊಂದಿಸಲಾಗಿದೆ (ವಿನಂತಿಸಿದ್ದು %s, 64ರ ಗುಣಕಕ್ಕೆ ದುಂಡಾಗಿಸಲಾಗಿದೆ).",
+  "patternlimit.screen.server_managed": "ಸರ್ವರ್‌ನಿಂದ ನಿರ್ವಹಿಸಲಾಗುತ್ತಿದೆ: %s ಪ್ಯಾಟರ್ನ್‌ಗಳು",
+  "patternlimit.screen.hint": "ಡೆಡಿಕೇಟೆಡ್ ಸರ್ವರ್‌ನಲ್ಲಿ ಮಿತಿಯನ್ನು ಸರ್ವರ್ ನಿಗದಿಪಡಿಸುತ್ತದೆ: /aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "ಪ್ಯಾಟರ್ನ್ ಕಂಟೇನರ್ \"%s\" ನಲ್ಲಿ %s ಪ್ಯಾಟರ್ನ್‌ಗಳಿವೆ, ಇದು ಸರ್ವರ್ ಮಿತಿ %s ಮೀರಿದೆ. /aepattern limit <value> ಬಳಸಿ ಮಿತಿ ಹೆಚ್ಚಿಸಲು ಅಡ್ಮಿನ್ ಅನ್ನು ಕೇಳಿ.",
+  "patternlimit.tooltip.limit": "ಪ್ಯಾಟರ್ನ್ ಪ್ರವೇಶ ಟರ್ಮಿನಲ್ ಮಿತಿ: %s ಪ್ಯಾಟರ್ನ್‌ಗಳು",
+  "patternlimit.tooltip.container": "ಪ್ಯಾಟರ್ನ್‌ಗಳು: %s (ಮಿತಿ: %s)"
 }

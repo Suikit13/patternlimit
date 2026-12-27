@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "รีเซ็ตเป็นค่าเริ่มต้น (2048)",
   "commands.patternlimit.show": "ขีดจำกัดของเทอร์มินัลเข้าถึงแพตเทิร์นปัจจุบันคือ %s แพตเทิร์น",
   "commands.patternlimit.set": "ตั้งค่าขีดจำกัดของเทอร์มินัลเข้าถึงแพตเทิร์นเป็น %s แพตเทิร์นแล้ว",
-  "commands.patternlimit.set.snapped": "ตั้งค่าขีดจำกัดของเทอร์มินัลเข้าถึงแพตเทิร์นเป็น %s แพตเทิร์นแล้ว (ร้องขอ: %s, ปัดเป็นจำนวนเท่าของ 64)"
+  "commands.patternlimit.set.snapped": "ตั้งค่าขีดจำกัดของเทอร์มินัลเข้าถึงแพตเทิร์นเป็น %s แพตเทิร์นแล้ว (ร้องขอ: %s, ปัดเป็นจำนวนเท่าของ 64)",
+  "patternlimit.screen.server_managed": "จัดการโดยเซิร์ฟเวอร์: %s แพตเทิร์น",
+  "patternlimit.screen.hint": "บนเซิร์ฟเวอร์เฉพาะ ขีดจำกัดถูกกำหนดโดยเซิร์ฟเวอร์: /aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "คอนเทนเนอร์แพตเทิร์น \"%s\" มี %s แพตเทิร์น เกินขีดจำกัดของเซิร์ฟเวอร์ที่ %s โปรดขอให้ผู้ดูแลเพิ่มขีดจำกัดด้วย /aepattern limit <value>",
+  "patternlimit.tooltip.limit": "ขีดจำกัดของเทอร์มินัลเข้าถึงแพตเทิร์น: %s แพตเทิร์น",
+  "patternlimit.tooltip.container": "แพตเทิร์น: %s (ขีดจำกัด: %s)"
 }

@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "Restaurar padrão (2048)",
   "commands.patternlimit.show": "O limite do Terminal de Acesso aos Padrões está atualmente em %s padrões.",
   "commands.patternlimit.set": "O limite do Terminal de Acesso aos Padrões foi definido como %s padrões.",
-  "commands.patternlimit.set.snapped": "O limite do Terminal de Acesso aos Padrões foi definido como %s padrões (solicitado: %s, arredondado para um múltiplo de 64)."
+  "commands.patternlimit.set.snapped": "O limite do Terminal de Acesso aos Padrões foi definido como %s padrões (solicitado: %s, arredondado para um múltiplo de 64).",
+  "patternlimit.screen.server_managed": "Gerenciado pelo servidor: %s padrões",
+  "patternlimit.screen.hint": "Em um servidor dedicado, o limite é definido pelo servidor: /aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "O contêiner de padrões \"%s\" tem %s padrões, excedendo o limite do servidor de %s. Peça a um administrador para aumentá-lo com /aepattern limit <value>.",
+  "patternlimit.tooltip.limit": "Limite do Terminal de Acesso aos Padrões: %s padrões",
+  "patternlimit.tooltip.container": "Padrões: %s (limite: %s)"
 }

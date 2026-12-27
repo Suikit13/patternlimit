@@ -17,6 +17,7 @@ public final class PatternLimitMod {
         PatternLimitConfig.register(modContainer);
         modEventBus.addListener(ModConfigEvent.Loading.class, PatternLimitConfig::onConfigChanged);
         modEventBus.addListener(ModConfigEvent.Reloading.class, PatternLimitConfig::onConfigChanged);
+        PatternLimitNetwork.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(PatternLimitCommand::onRegisterCommands);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {

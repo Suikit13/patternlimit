@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "Varsayılana sıfırla (2048)",
   "commands.patternlimit.show": "Şablon Erişim Terminali sınırı şu anda %s şablon.",
   "commands.patternlimit.set": "Şablon Erişim Terminali sınırı %s şablon olarak ayarlandı.",
-  "commands.patternlimit.set.snapped": "Şablon Erişim Terminali sınırı %s şablon olarak ayarlandı (istenen: %s, 64'ün katına yuvarlandı)."
+  "commands.patternlimit.set.snapped": "Şablon Erişim Terminali sınırı %s şablon olarak ayarlandı (istenen: %s, 64'ün katına yuvarlandı).",
+  "patternlimit.screen.server_managed": "Sunucu tarafından yönetiliyor: %s şablon",
+  "patternlimit.screen.hint": "Özel bir sunucuda sınırı sunucu belirler: /aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "\"%s\" şablon kapsayıcısında %s şablon var ve bu, sunucu sınırı olan %s değerini aşıyor. Bir yöneticiden /aepattern limit <value> ile sınırı yükseltmesini isteyin.",
+  "patternlimit.tooltip.limit": "Şablon Erişim Terminali sınırı: %s şablon",
+  "patternlimit.tooltip.container": "Şablonlar: %s (sınır: %s)"
 }

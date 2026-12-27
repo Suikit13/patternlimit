@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "Przywróć domyślne (2048)",
   "commands.patternlimit.show": "Limit terminala dostępu do wzorców wynosi obecnie %s wzorców.",
   "commands.patternlimit.set": "Ustawiono limit terminala dostępu do wzorców na %s wzorców.",
-  "commands.patternlimit.set.snapped": "Ustawiono limit terminala dostępu do wzorców na %s wzorców (żądano %s, zaokrąglono do wielokrotności 64)."
+  "commands.patternlimit.set.snapped": "Ustawiono limit terminala dostępu do wzorców na %s wzorców (żądano %s, zaokrąglono do wielokrotności 64).",
+  "patternlimit.screen.server_managed": "Zarządzane przez serwer: %s wzorców",
+  "patternlimit.screen.hint": "Na serwerze dedykowanym limit ustawia serwer: /aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "Kontener wzorców \"%s\" zawiera %s wzorców, przekraczając limit serwera wynoszący %s. Poproś administratora o zwiększenie go za pomocą /aepattern limit <value>.",
+  "patternlimit.tooltip.limit": "Limit terminala dostępu do wzorców: %s wzorców",
+  "patternlimit.tooltip.container": "Wzorce: %s (limit: %s)"
 }

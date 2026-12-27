@@ -5,5 +5,10 @@
   "patternlimit.screen.reset": "بازنشانی به پیش‌فرض (2048)",
   "commands.patternlimit.show": "محدودیت ترمینال دسترسی به الگوها در حال حاضر %s الگو است.",
   "commands.patternlimit.set": "محدودیت ترمینال دسترسی به الگوها روی %s الگو تنظیم شد.",
-  "commands.patternlimit.set.snapped": "محدودیت ترمینال دسترسی به الگوها روی %s الگو تنظیم شد (درخواستی: %s، گرد شده به مضربی از 64)."
+  "commands.patternlimit.set.snapped": "محدودیت ترمینال دسترسی به الگوها روی %s الگو تنظیم شد (درخواستی: %s، گرد شده به مضربی از 64).",
+  "patternlimit.screen.server_managed": "مدیریت‌شده توسط سرور: %s الگو",
+  "patternlimit.screen.hint": "در سرور اختصاصی، محدودیت توسط سرور تعیین می‌شود: /aepattern limit <value>",
+  "patternlimit.disconnect.too_many": "ظرف الگو «%s» دارای %s الگو است که از محدودیت سرور %s فراتر می‌رود. از یک ادمین بخواهید آن را با /aepattern limit <value> افزایش دهد.",
+  "patternlimit.tooltip.limit": "محدودیت ترمینال دسترسی به الگوها: %s الگو",
+  "patternlimit.tooltip.container": "الگوها: %s (محدودیت: %s)"
 }
