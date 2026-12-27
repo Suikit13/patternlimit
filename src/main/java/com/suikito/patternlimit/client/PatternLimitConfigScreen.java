@@ -1,0 +1,105 @@
+package com.suikito.patternlimit.client;
+
+import com.suikito.patternlimit.PatternLimitConfig;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractSliderButton;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
+
+public final class PatternLimitConfigScreen extends Screen {
+    private static final int TEXT_COLOR = 0xFFFFFF;
+    private static final int HINT_COLOR = 0xA0A0A0;
+    private static final int MAX_TEXT_WIDTH = 320;
+    private static final int SLIDER_WIDTH = 200;
+
+    private final Screen parent;
+    private MaxPatternsSlider slider;
+
+    public PatternLimitConfigScreen(Screen parent) {
+        super(Component.translatable("patternlimit.screen.title"));
+        this.parent = parent;
+    }
+
+    @Override
+    protected void init() {
+        int centerX = this.width / 2;
+        int centerY = this.height / 2;
+
+        this.slider = new MaxPatternsSlider(centerX - SLIDER_WIDTH / 2, centerY - 10, SLIDER_WIDTH, 20);
+        addRenderableWidget(this.slider);
+
+        addRenderableWidget(Button.builder(Component.translatable("patternlimit.screen.reset"), button -> {
+            PatternLimitConfig.set(PatternLimitConfig.DEFAULT);
+            this.slider.syncFromConfig();
+        }).bounds(centerX - 100, centerY + 20, 200, 20).build());
+
+        addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> onClose())
+                .bounds(centerX - 50, centerY + 48, 100, 20).build());
+    }
+
+    @Override
+    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        super.render(guiGraphics, mouseX, mouseY, partialTick);
+
+        int centerX = this.width / 2;
+        int y = 30;
+        guiGraphics.drawCenteredString(this.font, this.title, centerX, y, TEXT_COLOR);
+        y += 22;
+
+        for (FormattedCharSequence line : this.font.split(
+                Component.translatable("patternlimit.screen.description"), MAX_TEXT_WIDTH)) {
+            guiGraphics.drawCenteredString(this.font, line, centerX, y, HINT_COLOR);
+            y += 11;
+        }
+
+        int sliderX = centerX - SLIDER_WIDTH / 2;
+        int sliderY = this.height / 2 - 10;
+        guiGraphics.drawString(this.font, Integer.toString(PatternLimitConfig.MIN),
+                sliderX - 32, sliderY + 6, HINT_COLOR, false);
+        guiGraphics.drawString(this.font, Integer.toString(PatternLimitConfig.MAX),
+                sliderX + SLIDER_WIDTH + 6, sliderY + 6, HINT_COLOR, false);
+    }
+
+    @Override
+    public void onClose() {
+        PatternLimitConfig.save();
+        if (this.minecraft != null) {
+            this.minecraft.setScreen(this.parent);
+        }
+    }
+
+    private static final class MaxPatternsSlider extends AbstractSliderButton {
+        MaxPatternsSlider(int x, int y, int width, int height) {
+            super(x, y, width, height, Component.empty(), fractionFromValue(PatternLimitConfig.get()));
+            updateMessage();
+        }
+
+        private static double fractionFromValue(int value) {
+            return (double) (PatternLimitConfig.snap(value) - PatternLimitConfig.MIN)
+                    / (double) (PatternLimitConfig.MAX - PatternLimitConfig.MIN);
+        }
+
+        private int currentValue() {
+            double raw = PatternLimitConfig.MIN
+                    + this.value * (double) (PatternLimitConfig.MAX - PatternLimitConfig.MIN);
+            return PatternLimitConfig.snap((int) Math.round(raw));
+        }
+
+        void syncFromConfig() {
+            this.value = fractionFromValue(PatternLimitConfig.get());
+            updateMessage();
+        }
+
+        @Override
+        protected void updateMessage() {
+            setMessage(Component.translatable("patternlimit.slider.value", currentValue()));
+        }
+
+        @Override
+        protected void applyValue() {
+            PatternLimitConfig.set(currentValue());
+        }
+    }
+}

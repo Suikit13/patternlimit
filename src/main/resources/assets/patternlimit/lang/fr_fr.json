@@ -1,0 +1,9 @@
+{
+  "patternlimit.screen.title": "Limite du terminal d'accès aux patterns",
+  "patternlimit.screen.description": "Nombre maximum de patterns par conteneur envoyés au Terminal d'accès aux patterns d'AE2. La modification s'applique immédiatement.",
+  "patternlimit.slider.value": "Limite : %s patterns",
+  "patternlimit.screen.reset": "Valeur par défaut (2048)",
+  "commands.patternlimit.show": "La limite du terminal d'accès aux patterns est actuellement de %s patterns.",
+  "commands.patternlimit.set": "Limite du terminal d'accès aux patterns réglée sur %s patterns.",
+  "commands.patternlimit.set.snapped": "Limite du terminal d'accès aux patterns réglée sur %s patterns (demandé : %s, arrondi au multiple de 64)."
+}

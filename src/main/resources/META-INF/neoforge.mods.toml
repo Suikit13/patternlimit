@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="patternlimit"
+version="1.1.0"
+displayName="Pattern Access Limit"
+description="Raises AE2's Pattern Access Terminal slot limit from the hard-coded 128 to a configurable value (128-16384) adjustable with an in-game slider."
+
+[[mixins]]
+config="patternlimit.mixins.json"
+
+[[dependencies.patternlimit]]
+    modId="neoforge"
+    type="REQUIRED"
+    versionRange="[21.1.169,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.patternlimit]]
+    modId="minecraft"
+    type="REQUIRED"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.patternlimit]]
+    modId="ae2"
+    type="REQUIRED"
+    versionRange="[19.2.0,)"
+    ordering="AFTER"
+    side="BOTH"
