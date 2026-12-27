@@ -17,3 +17,6 @@ Thumbs.db
 
 # Logs / local files
 *.log
+
+# Local reference assets (e.g. extracted AE2 textures) - not part of the mod or its license
+logo/
