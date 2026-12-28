@@ -4,6 +4,8 @@ Raises Applied Energistics 2's Pattern Access Terminal slot limit from the hard-
 
 A small NeoForge 1.21.1 utility mod for AE2 networks where a single pattern container holds more than 128 patterns — for example the InsaneAE Quantum CPU (1620 slots) or Insane Pattern Provider, or any other addon that exposes a large pattern inventory to the ME Pattern Access Terminal.
 
+Other Minecraft versions: the main release targets NeoForge 1.21.1. Beta ports for Minecraft 1.20.5, 1.20.6, 1.21 and 26.1.2-26.4.1 are published as separate files (jars named patternlimit-1.5.0-mc<version>.jar; the 1.21.1 file is patternlimit-1.5.0.jar). Minecraft 1.20.1-1.20.4 are not affected by the 128-entry cap. On 1.20.5, use NeoForge 20.5.0-beta to 20.5.13-beta (AE2 18.0.1-alpha crashes on newer builds).
+
 The problem
 
 AE2 19.2.x caps the Pattern Access Terminal update packet at 128 entries. Opening the ME Pattern Access Terminal makes the server send every non-empty pattern slot of each visible pattern container in one packet. If one container holds more than 128 patterns, encoding fails and you are disconnected:

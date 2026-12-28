@@ -8,6 +8,7 @@ Ce document contient tous les champs prêts à copier/coller.
 | Élément | Fichier (dans le dépôt) | Notes |
 |---|---|---|
 | Le mod | `build/libs/patternlimit-1.5.0.jar` (244 050 octets) | Même contenu que la release GitHub v1.5.0 |
+| Portages NeoForge (beta) | `versions/<mc>/build/libs/patternlimit-1.5.0-mc<mc>.jar` pour `1.20.5`, `1.20.6`, `1.21`, `26.1.2`, `26.2`, `26.3`, `26.4.1` | Uploader un fichier séparé par version de jeu (Release type : Beta) ; mêmes fonctionnalités, testés serveur + client en dev le 2026-12-28 |
 | Captures (galerie) | `docs/gallery/*.png` (7 captures 1280×720) | À uploader dans l'onglet Gallery / Images de CurseForge |
 | L'icône | `icon.png` (512×512, PNG transparent) | Dérivée des textures AE2 → CC BY-NC-SA 3.0 (voir section Licence) |
 | Description | ce document, sections « Description » ci-dessous | Markdown ou texte |
@@ -22,7 +23,7 @@ Ce document contient tous les champs prêts à copier/coller.
 | Résumé (EN, court) | `Raises AE2's Pattern Access Terminal slot limit from 128 to a configurable value (128-16384, or up to 32704 with admin confirmation). Config screen (limit + hideAbove sliders), config file, /aepattern commands (limit, hideabove, scan, status, reload), 22 languages.` |
 | Jeu | Minecraft |
 | Type de projet | Mods |
-| Version de jeu | 1.21.1 (uniquement) |
+| Version de jeu | 1.21.1 (release principal) + 1.20.5, 1.20.6, 1.21, 26.1.2, 26.2, 26.3, 26.4.1 (portages beta, si CurseForge propose ces versions dans le formulaire) |
 | Mod loader | NeoForge |
 | Catégorie principale (Main Category) | `Addons > Applied Energistics 2` (recommandé : sous-catégorie dédiée aux addons AE2, là où les joueurs AE2 la trouvent ; `Utility & QoL` ou `Server Utility` acceptables si une seule catégorie) |
 | Catégories secondaires (Additional) | `Utility & QoL` + `Server Utility` (si le formulaire les accepte) ; éviter le simple `Addon` générique quand `Addons > Applied Energistics 2` est disponible |
@@ -215,6 +216,8 @@ Not affiliated with or endorsed by Applied Energistics 2, NeoForge or InsaneAE.
 2. Choisir **Minecraft** → **Mods** → remplir les champs du tableau ci-dessus (nom, slug, résumé, **Main Category : `Addons > Applied Energistics 2`**, catégories additionnelles `Utility & QoL` / `Server Utility`, licence MIT, liens GitHub).
 3. Dans l'éditeur de description : coller le Markdown de la section « Description » (ou passer l'éditeur en Markdown ; sinon coller en texte).
 4. Uploader l'icône `icon.png` et le fichier `patternlimit-1.5.0.jar` avec les champs de la section « Version du fichier » (1.21.1, NeoForge, Release, changelog 1.5.0). Ajouter aussi les 7 captures de `docs/gallery/` dans la galerie CurseForge.
+   - **Portages (optionnel mais recommandé)** : uploader chaque `versions/<mc>/build/libs/patternlimit-1.5.0-mc<mc>.jar` comme fichier séparé avec la version de jeu correspondante (`1.20.5`, `1.20.6`, `1.21`, `26.1.2`, `26.2`, `26.3`, `26.4.1`), loader **NeoForge**, release type **Beta**, dépendance requise **Applied Energistics 2** (et **Jade** en optionnel). Préciser pour 1.20.5 : NeoForge 20.5.0-beta à 20.5.13-beta (testé sur 20.5.10-beta), car AE2 18.0.1-alpha plante sur 20.5.14+.
+   - Les jars portent des noms distincts (`patternlimit-1.5.0-mc<mc>.jar`) pour éviter les collisions de noms sur GitHub et dans le dossier `mods`.
 5. Ajouter les relations : **Applied Energistics 2** en dépendance requise, **Jade** en dépendance optionnelle.
 6. Publier / soumettre à validation CurseForge (la review peut prendre quelques heures à quelques jours pour un nouveau projet).
 7. Une fois la page en ligne, me communiquer l'URL CurseForge pour l'ajouter au README et à la page Modrinth.
