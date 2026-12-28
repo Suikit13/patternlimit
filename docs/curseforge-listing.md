@@ -1,4 +1,4 @@
-# CurseForge — fiche de publication (Pattern Access Limit 1.4.0)
+# CurseForge — fiche de publication (Pattern Access Limit 1.4.1)
 
 CurseForge n'a **pas d'API publique** pour créer un projet ou uploader un fichier : tout se fait manuellement dans le navigateur avec ton compte CurseForge.
 Ce document contient tous les champs prêts à copier/coller.
@@ -7,10 +7,10 @@ Ce document contient tous les champs prêts à copier/coller.
 
 | Élément | Fichier (dans le dépôt) | Notes |
 |---|---|---|
-| Le mod | `build/libs/patternlimit-1.4.0.jar` (227 527 octets) | Même contenu que la release GitHub v1.4.0 |
+| Le mod | `build/libs/patternlimit-1.4.1.jar` (228 265 octets) | Même contenu que la release GitHub v1.4.1 |
 | L'icône | `icon.png` (512×512, PNG transparent) | Dérivée des textures AE2 → CC BY-NC-SA 3.0 (voir section Licence) |
 | Description | ce document, sections « Description » ci-dessous | Markdown ou texte |
-| Changelog | section « Changelog 1.4.0 » ci-dessous | À coller dans le champ changelog du fichier |
+| Changelog | section « Changelog 1.4.1 » ci-dessous | À coller dans le champ changelog du fichier |
 
 ## Champs du projet
 
@@ -42,8 +42,8 @@ Ce document contient tous les champs prêts à copier/coller.
 
 | Champ | Valeur |
 |---|---|
-| Nom du fichier (display name) | `Pattern Access Limit 1.4.0` |
-| Version | `1.4.0` |
+| Nom du fichier (display name) | `Pattern Access Limit 1.4.1` |
+| Version | `1.4.1` |
 | Release type | Release |
 | Game version | 1.21.1 |
 | Mod loader | NeoForge |
@@ -145,7 +145,7 @@ A Mixin redirects the `ByteBufCodecs.map(..., 128)` call in `PatternAccessTermin
 
 ## ⚠️ Testing status
 
-**Versions 1.3.0 and 1.4.0 have not been tested in multiplayer.** Singleplayer works (tested in-game on NeoForge 21.1.268 / AE2 19.2.20); dedicated-server commands, config reload and mixin application were verified on a dedicated server, but multiplayer client-side features (read-only config screen on a remote server, server→client limit sync, multiplayer tooltips / Jade) could not be verified yet because no server was available. Please report any issue on GitHub.
+**Version 1.4.1 was tested in multiplayer** on a local dedicated server (NeoForge 21.1.268 + AE2 19.2.20) with a client running Jade 15.10.6: admin commands (`limit`, `status`, high-limit confirmation, out-of-range rejection), server-to-client limit sync (item tooltip, Jade overlay) and the two-step high-limit confirmation all work. Singleplayer works as well. Versions 1.3.0 and 1.4.0 were only verified on a dedicated server (commands, config reload, mixin application) and not in multiplayer on those builds. Please report any issue on GitHub.
 
 ## Français (résumé)
 
@@ -165,7 +165,17 @@ A Mixin redirects the `ByteBufCodecs.map(..., 128)` call in `PatternAccessTermin
 Not affiliated with or endorsed by Applied Energistics 2, NeoForge or InsaneAE.
 ```
 
-## Changelog 1.4.0 (à coller dans le champ changelog du fichier)
+## Changelog 1.4.1 (à coller dans le champ changelog du fichier)
+
+```markdown
+### Fixed
+- Jade integration config translation: added the missing `config.jade.plugin_patternlimit.container_patterns` translation in all 22 supported languages. Fixes the dev-environment assertion when the title screen opens with Jade installed and shows a proper label in Jade's plugin configuration screen.
+
+### Testing status
+- Tested in multiplayer on a local dedicated server (NeoForge 21.1.268 + AE2 19.2.20) with Jade 15.10.6: admin commands, server-to-client limit sync, item tooltip, Jade overlay and the two-step high-limit confirmation all work.
+```
+
+## Changelog 1.4.0 (archive)
 
 ```markdown
 ### Added
@@ -186,7 +196,7 @@ Not affiliated with or endorsed by Applied Energistics 2, NeoForge or InsaneAE.
 1. Se connecter sur https://authors.curseforge.com/ (tableau de bord auteur) → **Create Project** (ou « Submit a Mod » depuis CurseForge).
 2. Choisir **Minecraft** → **Mods** → remplir les champs du tableau ci-dessus (nom, slug, résumé, **Main Category : `Addons > Applied Energistics 2`**, catégories additionnelles `Utility & QoL` / `Server Utility`, licence MIT, liens GitHub).
 3. Dans l'éditeur de description : coller le Markdown de la section « Description » (ou passer l'éditeur en Markdown ; sinon coller en texte).
-4. Uploader l'icône `icon.png` et le fichier `patternlimit-1.4.0.jar` avec les champs de la section « Version du fichier » (1.21.1, NeoForge, Release, changelog 1.4.0).
+4. Uploader l'icône `icon.png` et le fichier `patternlimit-1.4.1.jar` avec les champs de la section « Version du fichier » (1.21.1, NeoForge, Release, changelog 1.4.1).
 5. Ajouter les relations : **Applied Energistics 2** en dépendance requise, **Jade** en dépendance optionnelle.
 6. Publier / soumettre à validation CurseForge (la review peut prendre quelques heures à quelques jours pour un nouveau projet).
 7. Une fois la page en ligne, me communiquer l'URL CurseForge pour l'ajouter au README et à la page Modrinth.
