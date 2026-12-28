@@ -1,0 +1,44 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="patternlimit"
+version="1.5.0"
+displayName="Pattern Access Limit"
+authors="Suikit"
+displayURL="https://github.com/Suikit13/patternlimit"
+issueTrackerURL="https://github.com/Suikit13/patternlimit/issues"
+logoFile="icon.png"
+description="Raises AE2's Pattern Access Terminal slot limit from the hard-coded 128 to a configurable value (128-16384, up to 32704 with confirmation) with an in-game slider, config file and /aepattern commands (limit, hideabove, scan, status, reload). 22 languages."
+
+[[mixins]]
+config="patternlimit.mixins.json"
+
+[[dependencies.patternlimit]]
+    modId="neoforge"
+    type="REQUIRED"
+    versionRange="[26.4.1.3-beta,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.patternlimit]]
+    modId="minecraft"
+    type="REQUIRED"
+    versionRange="[26.4.1]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.patternlimit]]
+    modId="ae2"
+    type="REQUIRED"
+    versionRange="[26.4.0,26.5.0)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.patternlimit]]
+    modId="jade"
+    type="OPTIONAL"
+    versionRange="[26.0.0,)"
+    ordering="AFTER"
+    side="CLIENT"
