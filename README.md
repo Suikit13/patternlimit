@@ -8,6 +8,8 @@
 
 A small NeoForge 1.21.1 utility mod for AE2 networks that contain a single pattern container with more than 128 patterns — for example the **Quantum CPU** (1620 pattern slots) or **Insane Pattern Provider** from InsaneAE, or any other addon that exposes a large pattern inventory to the ME Pattern Access Terminal.
 
+> **Other Minecraft versions:** the main jar targets **NeoForge 1.21.1**. Separate jars for **1.20.5, 1.20.6, 1.21, 26.1.2, 26.2, 26.3 and 26.4.1** (the other versions whose AE2 builds have the same 128-entry cap) are in [`versions/`](versions/README.md) — see [Supported versions](#supported-versions).
+
 ---
 
 ## The problem
@@ -54,6 +56,26 @@ There is no AE2 config option for this limit, and it is still hard-coded to `128
 - No blocks, items, recipes or world data are added; the mod can be added or removed at any time without affecting your saves.
 - Works with any AE2 addon — the limit applies to the Pattern Access Terminal itself, not to a specific addon.
 
+## Supported versions
+
+Pick the jar matching your Minecraft version (the main jar is the 1.21.1 release):
+
+| Minecraft | NeoForge | AE2 (NeoForge) | Jar | Status |
+|---|---|---|---|---|
+| 1.20.5 | 20.5.0-beta – 20.5.13-beta (tested 20.5.10-beta) | 18.0.1-alpha | `patternlimit-1.5.0-mc1.20.5.jar` | beta — server + client tested |
+| 1.20.6 | 20.6.144+ | 18.1.3-alpha | `patternlimit-1.5.0-mc1.20.6.jar` | beta — server + client tested |
+| 1.21 | 21.0.167+ | 19.0.19-beta | `patternlimit-1.5.0-mc1.21.jar` | beta — server + client tested |
+| 1.21.1 | 21.1.169+ (tested 21.1.268) | 19.2.0+ (tested 19.2.20) | `patternlimit-1.5.0.jar` | release — fully tested (incl. live >128 transfer, AE2WTLib, Jade) |
+| 26.1.2 | 26.1.2.130+ | 26.1.16-beta | `patternlimit-1.5.0-mc26.1.2.jar` | beta — server + client tested |
+| 26.2 | 26.2.0.95+ | 26.2.1-alpha | `patternlimit-1.5.0-mc26.2.jar` | beta — server + client tested |
+| 26.3 | 26.3.0.119+ | 26.3.3-alpha | `patternlimit-1.5.0-mc26.3.jar` | beta — server + client tested |
+| 26.4.1 | 26.4.1.3-beta+ (tested 26.4.1.7-beta) | 26.4.1-alpha | `patternlimit-1.5.0-mc26.4.1.jar` | beta — server + client tested |
+
+- **Minecraft 1.20.1–1.20.4** (AE2 15.x–17.x on Forge/NeoForge) are **not affected** by the 128-entry cap (those AE2 versions use an uncapped VarInt count), so no port is needed. Forge 1.21.1 has no AE2 build; AE2 19.x for 1.21.1 is NeoForge only.
+- **1.20.5 caveat:** AE2 18.0.1-alpha still references `TickEvent.ServerTickEvent`, which NeoForge removed in 20.5.14-beta; use a NeoForge 20.5.0-beta to 20.5.13-beta build (tested on 20.5.10-beta). This port is built with NeoGradle 7.1.39 because the 20.5 line has no ModDevGradle metadata; all other ports and the root project use ModDevGradle.
+- **Port testing status:** each port was run on 2026-12-28 in a dev dedicated server (mod + AE2 loaded, both mixins applied, `/aepattern status|limit|hideabove|scan|reload` and high-limit confirmation exercised) and a dev client (config screen rendered, Jade plugin loaded) against the AE2 build listed above. The live >128-pattern terminal transfer was validated on 1.21.1 (190 patterns with AE2WTLib); the ports share the same mixin/codec code and are marked **beta** while their AE2 builds are alpha/beta.
+- Ports are built from [`versions/<mc>`](versions/README.md); see [Building](#building).
+
 ## Gallery
 
 | | |
@@ -63,7 +85,7 @@ There is no AE2 config option for this limit, and it is still hard-coded to `128
 | <img src="docs/gallery/commands-scan.png" width="420" alt="Admin commands: status, scan and hideabove"><br>**Admin commands** — `status`, `scan` and `hideabove`. | <img src="docs/gallery/commands-pending.png" width="420" alt="Pending high limit in chat"><br>**High limit confirmation** — `/aepattern limit 25000` waits for `/aepattern limit confirm`. |
 | <img src="docs/gallery/commands-confirmed.png" width="420" alt="High limit confirmed in chat"><br>**High limit confirmed** — the new limit is applied and synced to clients. | |
 
-## Requirements
+## Requirements (1.21.1 release jar)
 
 | Component | Version |
 |---|---|
@@ -200,26 +222,31 @@ The Minecraft client automatically picks the translation matching its selected l
 
 ## Compatibility and limitations
 
-- ✅ **Testing status — version 1.5.0 was tested in multiplayer** on a local dedicated server (NeoForge 21.1.268 + AE2 19.2.20) with a client running Jade 15.10.6: commands (`limit`, `hideabove`, `scan`, `status`, high-limit confirmation, out-of-range rejection), server→client sync (limit + `hideAbove`, item tooltip, Jade overlay), the config screen (two sliders in singleplayer, read-only server values) and the two-step high-limit confirmation all work. Singleplayer works too. Versions 1.3.0 and 1.4.0 were only verified on a dedicated server (commands, config reload, mixin application) and not in multiplayer on those builds. Please report any issue on GitHub.
+- ✅ **Testing status — version 1.5.0 was tested in multiplayer** on a local dedicated server (NeoForge 21.1.268 + AE2 19.2.20) with a client running Jade 15.10.6: commands (`limit`, `hideabove`, `scan`, `status`, high-limit confirmation, out-of-range rejection), server→client sync (limit + `hideAbove`, item tooltip, Jade overlay), the config screen (two sliders in singleplayer, read-only server values) and the two-step high-limit confirmation all work. Singleplayer works too. Versions 1.3.0 and 1.4.0 were only verified on a dedicated server (commands, config reload, mixin application) and not in multiplayer on those builds. Please report any issue on GitHub. All seven NeoForge ports (1.20.5, 1.20.6, 1.21, 26.1.2–26.4.1) were runtime-tested in dev on 2026-12-28: dedicated-server boot with both mixins applied, every `/aepattern` command (including confirmation and reload), and client startup with the config screen rendered; the live >128-pattern terminal transfer was not repeated on the ports (only on 1.21.1).
 - Targets AE2 19.2.x's `PatternAccessTerminalPacket` and `PatternAccessTermMenu` (verified with AE2 19.2.20). If a future AE2 or Minecraft version changes those classes, the mod will need an update (non-fatal mixins: see [How it works](#how-it-works)).
 - Verified working with InsaneAE 1.21.1-1.1.2 (Quantum CPU with 190 patterns) on NeoForge 21.1.268. Jade integration tested against Jade 15.10.x API (`Patterns: X (limit: Y)` line on pattern containers).
 - Do not install it together with another mod that patches the same `PatternAccessTerminalPacket` codec.
-- Forge 1.20.1 is not supported yet (separate port required).
+- Minecraft 1.20.1–1.20.4 (AE2 15.x–17.x) have no 128-entry cap and need no port; Forge 1.21.1 has no AE2 build (AE2 19.x for 1.21.1 is NeoForge only).
 - The in-game slider modifies only the local config; on dedicated servers the screen is read-only and the `/aepattern` commands / server config are used.
 
 ## Building
 
-Requirements: JDK 21 (Gradle wrapper included; NeoForge ModDevGradle handles Minecraft/AE2 dependencies).
+Requirements: JDK 21 for the root project and the 1.20.5–1.21 ports; the 26.x ports also need a JDK 25 toolchain detected by Gradle (Gradle wrapper included; NeoForge ModDevGradle handles Minecraft/AE2 dependencies, NeoGradle is used for 1.20.5).
 
 ```bash
-./gradlew build        # jar in build/libs/patternlimit-<version>.jar
-./gradlew runServer    # optional: test server
-./gradlew runClient    # optional: test client
+./gradlew build                        # root 1.21.1 jar: build/libs/patternlimit-<version>.jar
+./gradlew runServer                    # optional: test server
+./gradlew runClient                    # optional: test client
+
+# Ports (same wrapper, separate Gradle projects in versions/<mc>)
+./gradlew -p versions/1.20.6 build     # -> versions/1.20.6/build/libs/patternlimit-<version>-mc1.20.6.jar
+./gradlew -p versions/26.4.1 build     # -> versions/26.4.1/build/libs/patternlimit-<version>-mc26.4.1.jar
 ```
 
 - `./gradlew build` resolves NeoForge 21.1.268, Minecraft 1.21.1 and Applied Energistics 2 19.2.20 (Maven Central) automatically.
+- For 26.x ports, install JDK 25 and make it detectable by Gradle (`org.gradle.java.installations.paths=...` in `~/.gradle/gradle.properties`, or `org.gradle.java.installations.fromEnv`); see [versions/README.md](versions/README.md).
 - `build.ps1` is kept as a lightweight Windows/PowerShell alternative that compiles with `javac` against a local Modrinth App installation (adjust the paths at the top of the script).
-- GitHub Actions workflows (`.github/workflows/build.yml` and `release.yml`) build the jar on pushes/PRs and attach it to GitHub releases when a `v*` tag is pushed.
+- GitHub Actions workflows (`.github/workflows/build.yml` and `release.yml`) build the root jar and all ports on pushes/PRs, and attach all jars to GitHub releases when a `v*` tag is pushed.
 
 Project layout:
 
@@ -248,6 +275,8 @@ src/main/resources/
   assets/patternlimit/lang/*.json   (22 languages)
 docs/gallery/                       gallery screenshots (README / Modrinth / CurseForge)
 icon.png                            project icon (also bundled in the jar / shown in the Mods list)
+versions/README.md                  port matrix, build commands, API differences
+versions/<mc>/                      standalone Gradle projects for 1.20.5, 1.20.6, 1.21, 26.1.2–26.4.1
 ```
 
 ## Changelog
@@ -259,6 +288,7 @@ icon.png                            project icon (also bundled in the jar / show
 - **Lowering warning:** `/aepattern limit` (and `reset`/`auto`/`confirm`) now warns when visible containers within 32 blocks hold more patterns than the new limit, naming the largest one.
 - Server → client sync payload extended to `limit` + `hideAbove` (channel version 2, optional: mismatched client versions simply skip the sync).
 - 10 new strings translated into all 22 languages; gallery screenshots added to the README and docs.
+- **NeoForge ports** for Minecraft 1.20.5, 1.20.6, 1.21 and 26.1.2–26.4.1 in [`versions/`](versions/README.md) (beta, same 1.5.0 features adapted to each API): 1.20.5 uses NeoGradle, the others ModDevGradle; jars are named `patternlimit-1.5.0-mc<version>.jar`.
 
 ### 1.4.1
 

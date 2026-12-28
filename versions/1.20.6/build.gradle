@@ -65,3 +65,8 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = 21
 }
+
+// Distinct file name per Minecraft version (root jar stays patternlimit-<version>.jar)
+tasks.named('jar') {
+    archiveFileName = "patternlimit-${version}-mc1.20.6.jar"
+}

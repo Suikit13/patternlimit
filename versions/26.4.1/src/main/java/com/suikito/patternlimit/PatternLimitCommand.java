@@ -1,8 +1,9 @@
 package com.suikito.patternlimit;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -33,17 +34,17 @@ public final class PatternLimitCommand {
     private static final int MAX_SCAN_RADIUS = 128;
     private static final int SCAN_DISPLAY_LIMIT = 10;
 
-    private static final SuggestionProvider<CommandSourceStack> VALUE_SUGGESTIONS = (context, builder) ->
-            suggestStrings(
+    private static final SuggestionProvider<CommandSourceStack> VALUE_SUGGESTIONS =
+            SuggestionProviders.serverOnly((server, context, builder) -> suggestStrings(
                     new String[]{"128", "256", "512", "1024", "2048", "4096", "8192", "16384",
                             "20480", "24576", "28672", "32704"},
-                    builder);
+                    builder));
 
-    private static final SuggestionProvider<CommandSourceStack> HIDE_SUGGESTIONS = (context, builder) ->
-            suggestStrings(
+    private static final SuggestionProvider<CommandSourceStack> HIDE_SUGGESTIONS =
+            SuggestionProviders.serverOnly((server, context, builder) -> suggestStrings(
                     new String[]{"0", "128", "256", "512", "1024", "2048", "4096", "8192", "16384",
                             "24576", "32704"},
-                    builder);
+                    builder));
 
     private PatternLimitCommand() {
     }
@@ -51,7 +52,7 @@ public final class PatternLimitCommand {
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
         dispatcher.register(Commands.literal("aepattern")
-                .requires(PatternLimitCommand::canUse)
+                .requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("limit")
                         .executes(context -> show(context.getSource()))
                         .then(Commands.literal("reset")
@@ -61,10 +62,10 @@ public final class PatternLimitCommand {
                         .then(Commands.literal("confirm")
                                 .executes(context -> confirm(context.getSource())))
                         .then(Commands.argument("value",
-                                        IntegerArgumentType.integer(PatternLimitConfig.MIN, PatternLimitConfig.ABSOLUTE_MAX))
+                                        IntegerArgument.integer(PatternLimitConfig.MIN, PatternLimitConfig.ABSOLUTE_MAX))
                                 .suggests(VALUE_SUGGESTIONS)
                                 .executes(context -> request(context.getSource(),
-                                        IntegerArgumentType.getInteger(context, "value")))))
+                                        IntegerArgument.getInteger(context, "value")))))
                 .then(Commands.literal("confirm")
                         .executes(context -> confirm(context.getSource())))
                 .then(Commands.literal("hideabove")
@@ -72,17 +73,17 @@ public final class PatternLimitCommand {
                         .then(Commands.literal("off")
                                 .executes(context -> setHideAbove(context.getSource(), 0)))
                         .then(Commands.argument("value",
-                                        IntegerArgumentType.integer(0, PatternLimitConfig.ABSOLUTE_MAX))
+                                        IntegerArgument.integer(0, PatternLimitConfig.ABSOLUTE_MAX))
                                 .suggests(HIDE_SUGGESTIONS)
                                 .executes(context -> setHideAbove(context.getSource(),
-                                        IntegerArgumentType.getInteger(context, "value")))))
+                                        IntegerArgument.getInteger(context, "value")))))
                 .then(Commands.literal("scan")
                         .executes(context -> scan(context.getSource(), DEFAULT_SCAN_RADIUS))
-                        .then(Commands.argument("radius", IntegerArgumentType.integer(1, MAX_SCAN_RADIUS))
-                                .suggests((context, builder) -> suggestStrings(
-                                        new String[]{"16", "32", "64", "128"}, builder))
+                        .then(Commands.argument("radius", IntegerArgument.integer(1, MAX_SCAN_RADIUS))
+                                .suggests(SuggestionProviders.serverOnly((server, context, builder) -> suggestStrings(
+                                        new String[]{"16", "32", "64", "128"}, builder)))
                                 .executes(context -> scan(context.getSource(),
-                                        IntegerArgumentType.getInteger(context, "radius")))))
+                                        IntegerArgument.getInteger(context, "radius")))))
                 .then(Commands.literal("status")
                         .executes(context -> status(context.getSource())))
                 .then(Commands.literal("reload")

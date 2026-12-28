@@ -51,6 +51,7 @@ repositories {
 dependencies {
     // implementation (not compileOnly) so AE2 and Jade are also on the runtime classpath of the dev runs (runClient / runServer)
     implementation 'maven.modrinth:ae2:26.1.16-beta'
+    implementation 'maven.modrinth:guideme:26.1.17-beta'
     implementation('maven.modrinth:jade:26.1.12+neoforge') {
         transitive = false
     }
@@ -64,4 +65,9 @@ processResources {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = 25
+}
+
+// Distinct file name per Minecraft version (root jar stays patternlimit-<version>.jar)
+tasks.named('jar') {
+    archiveFileName = "patternlimit-${version}-mc26.1.2.jar"
 }

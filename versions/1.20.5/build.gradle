@@ -1,0 +1,59 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.gradle.userdev' version '7.1.39'
+}
+
+version = '1.5.0'
+group = 'com.suikito.patternlimit'
+
+base {
+    archivesName = 'patternlimit'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+runs {
+    client { }
+    server { }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'NeoForged'
+        url = uri('https://maven.neoforged.net/releases')
+    }
+    maven {
+        name = 'Modrinth'
+        url = uri('https://api.modrinth.com/maven')
+        content {
+            includeGroup 'maven.modrinth'
+        }
+    }
+}
+
+dependencies {
+    implementation 'net.neoforged:neoforge:20.5.10-beta'
+    implementation 'maven.modrinth:ae2:18.0.1-alpha'
+    implementation('maven.modrinth:jade:14.2.2+neoforge') {
+        transitive = false
+    }
+}
+
+processResources {
+    from('icon.png')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+// Distinct file name per Minecraft version (root jar stays patternlimit-<version>.jar)
+tasks.named('jar') {
+    archiveFileName = "patternlimit-${version}-mc1.20.5.jar"
+}

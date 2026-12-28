@@ -12,9 +12,9 @@ import net.minecraft.util.FormattedCharSequence;
 import java.util.List;
 
 public final class PatternLimitConfigScreen extends Screen {
-    private static final int TEXT_COLOR = 0xFFFFFF;
-    private static final int HINT_COLOR = 0xA0A0A0;
-    private static final int MANAGED_COLOR = 0x9FE6FF;
+    private static final int TEXT_COLOR = 0xFFFFFFFF;
+    private static final int HINT_COLOR = 0xFFA0A0A0;
+    private static final int MANAGED_COLOR = 0xFF9FE6FF;
     private static final int MAX_TEXT_WIDTH = 320;
     private static final int SLIDER_WIDTH = 200;
 
