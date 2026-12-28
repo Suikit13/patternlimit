@@ -121,6 +121,22 @@ public final class PatternLimitConfig {
         return Math.max(MIN, Math.min(ABSOLUTE_MAX, snapped));
     }
 
+    /** Snaps a hideAbove value to 0 (disabled) or a multiple of STEP up to ABSOLUTE_MAX. */
+    public static int snapHideAbove(int value) {
+        int clamped = Math.max(0, Math.min(ABSOLUTE_MAX, value));
+        if (clamped < STEP / 2) {
+            return 0;
+        }
+        int steps = (int) Math.round(clamped / (double) STEP);
+        return Math.min(ABSOLUTE_MAX, steps * STEP);
+    }
+
+    /** Sets hideAbove (0 disables hiding, anything else is clamped to [0, ABSOLUTE_MAX]). */
+    public static void setHideAbove(int value) {
+        int clamped = Math.max(0, Math.min(ABSOLUTE_MAX, value));
+        HIDE_ABOVE.set(clamped);
+    }
+
     /** Normal setter: always stays within [MIN, MAX] (values above MAX are clamped down to MAX). */
     public static void set(int value) {
         setRaw(snap(value));
@@ -142,6 +158,7 @@ public final class PatternLimitConfig {
     public static void save() {
         if (SPEC.isLoaded()) {
             MAX_PATTERNS.save();
+            HIDE_ABOVE.save();
         }
     }
 }

@@ -63,7 +63,7 @@ if (Test-Path $icon) { Copy-Item $icon (Join-Path $classes "icon.png") -Force }
 # Package jar
 $jarDir = Join-Path $proj "build\libs"
 New-Item -ItemType Directory -Force -Path $jarDir | Out-Null
-$jarPath = Join-Path $jarDir "patternlimit-1.4.1.jar"
+$jarPath = Join-Path $jarDir "patternlimit-1.5.0.jar"
 if (Test-Path $jarPath) { Remove-Item $jarPath -Force }
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem

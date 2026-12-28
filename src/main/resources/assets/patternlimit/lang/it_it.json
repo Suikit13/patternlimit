@@ -14,5 +14,15 @@
   "commands.patternlimit.confirm.required": "Avviso: %s modelli supera il massimo normale di %s. Elenchi molto grandi di modelli possono generare pacchetti enormi e un alto uso di memoria/banda del client. Esegui /aepattern limit confirm entro 60 secondi per applicarlo.",
   "commands.patternlimit.confirm.none": "Nessun limite alto in attesa di conferma (esegui prima /aepattern limit <value>; la richiesta scade dopo 60 secondi).",
   "patternlimit.screen.high_limit": "Limite alto confermato: %s modelli (oltre il massimo normale di %s) — usa /aepattern limit per modificarlo",
-  "config.jade.plugin_patternlimit.container_patterns": "Contenitori di modelli: numero di modelli"
+  "config.jade.plugin_patternlimit.container_patterns": "Contenitori di modelli: numero di modelli",
+  "patternlimit.screen.hide_slider.value": "Nascondi oltre: %s modelli",
+  "patternlimit.screen.hide_slider.off": "Nascondi oltre: disattivato",
+  "patternlimit.screen.hide_server": "Nascosti oltre: %s modelli (server)",
+  "patternlimit.screen.hide_server.off": "hideAbove: disattivato (0)",
+  "commands.patternlimit.hideabove.show": "hideAbove è attualmente a %s modelli (0 = disattivato).",
+  "commands.patternlimit.hideabove.set": "hideAbove impostato a %s modelli: i contenitori con più modelli vengono nascosti dal Terminale di Accesso Modelli.",
+  "commands.patternlimit.hideabove.off": "hideAbove disattivato: tutti i contenitori di modelli sono visibili nel Terminale di Accesso Modelli.",
+  "commands.patternlimit.warn.overflow": "Attenzione: %s contenitore/i entro %s blocchi contengono più di %s modelli (il più grande: %s con %s modelli). Aprire il Terminale di Accesso Modelli su di essi disconnetterà i giocatori; aumenta il limite o nascondili con /aepattern hideabove <valore>.",
+  "commands.patternlimit.scan.header": "Contenitori di modelli entro %s blocchi: %s trovati (%s con modelli). Limite: %s, hideAbove: %s.",
+  "commands.patternlimit.scan.none": "Nessun contenitore di modelli contiene modelli entro %s blocchi."
 }

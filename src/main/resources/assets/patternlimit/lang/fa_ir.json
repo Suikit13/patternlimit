@@ -14,5 +14,15 @@
   "commands.patternlimit.confirm.required": "هشدار: %s الگو بیشتر از حداکثر عادی %s است. فهرست‌های بزرگ الگو می‌توانند بسته‌های عظیم و مصرف زیاد حافظه/پهنای باند کلاینت ایجاد کنند. برای اعمال، ظرف ۶۰ ثانیه /aepattern limit confirm را اجرا کنید.",
   "commands.patternlimit.confirm.none": "هیچ محدودیت بالای در انتظار تأییدی وجود ندارد (ابتدا /aepattern limit <value> را اجرا کنید؛ درخواست پس از ۶۰ ثانیه منقضی می‌شود).",
   "patternlimit.screen.high_limit": "محدودیت بالای تأییدشده: %s الگو (بالاتر از حداکثر عادی %s) — برای تغییر از /aepattern limit استفاده کنید",
-  "config.jade.plugin_patternlimit.container_patterns": "ظرف‌های الگو: تعداد الگو"
+  "config.jade.plugin_patternlimit.container_patterns": "ظرف‌های الگو: تعداد الگو",
+  "patternlimit.screen.hide_slider.value": "مخفی کردن بیش از: %s الگو",
+  "patternlimit.screen.hide_slider.off": "مخفی کردن بیش از: غیرفعال",
+  "patternlimit.screen.hide_server": "مخفی‌شده بیش از: %s الگو (سرور)",
+  "patternlimit.screen.hide_server.off": "hideAbove: غیرفعال (0)",
+  "commands.patternlimit.hideabove.show": "مقدار hideAbove در حال حاضر %s الگو است (0 = غیرفعال).",
+  "commands.patternlimit.hideabove.set": "hideAbove روی %s الگو تنظیم شد: ظرف‌های دارای الگوهای بیشتر از ترمینال دسترسی به الگوها مخفی می‌شوند.",
+  "commands.patternlimit.hideabove.off": "hideAbove غیرفعال شد: همه ظرف‌های الگو در ترمینال دسترسی به الگوها قابل مشاهده هستند.",
+  "commands.patternlimit.warn.overflow": "هشدار: %s ظرف در شعاع %s بلوکی بیش از %s الگو دارند (بزرگ‌ترین: %s با %s الگو). باز کردن ترمینال دسترسی به الگوها روی آن‌ها بازیکنان را قطع می‌کند؛ محدودیت را افزایش دهید یا با /aepattern hideabove <مقدار> مخفی‌شان کنید.",
+  "commands.patternlimit.scan.header": "ظرف‌های الگو در شعاع %s بلوکی: %s یافت شد (%s دارای الگو). محدودیت: %s، hideAbove: %s.",
+  "commands.patternlimit.scan.none": "هیچ ظرف الگویی در شعاع %s بلوکی الگو ندارد."
 }

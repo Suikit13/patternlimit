@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.5.0 — 2026-12-28
+
+### Added
+- **`hideAbove` in game:** new `/aepattern hideabove [<value> | off]` command (permission 2, saved and synced to clients), plus a second **Hide above** slider (0–32704, 0 = disabled) on the config screen. On remote servers the config screen now also shows the server's `hideAbove`.
+- **`/aepattern scan [radius]`:** lists pattern containers around the command source (default radius 32, max 128 blocks) with their pattern count and flags `[exceeds limit]` / `[hidden by hideAbove]`.
+- **Lowering warning:** `/aepattern limit` (and `reset`/`auto`/`confirm`) warns when visible containers within 32 blocks hold more patterns than the new limit, naming the largest one.
+
+### Changed
+- Server → client sync payload extended to `limit` + `hideAbove` (channel version 2, optional: mismatched client versions simply skip the sync).
+- 10 new strings translated into all 22 languages; gallery screenshots added to the README and docs.
+
+### Testing status
+- Version 1.5.0 was tested in multiplayer on a local dedicated server (NeoForge 21.1.268 + AE2 19.2.20) with a client running Jade 15.10.6: `limit`, `hideabove`, `scan`, `status`, high-limit confirmation, limit + `hideAbove` sync, config screen (two sliders / server-managed values), tooltips and Jade overlay all work.
+
 ## 1.4.1 — 2026-12-28
 
 ### Fixed

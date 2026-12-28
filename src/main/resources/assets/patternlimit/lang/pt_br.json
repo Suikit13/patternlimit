@@ -14,5 +14,15 @@
   "commands.patternlimit.confirm.required": "Aviso: %s padrões excede o máximo normal de %s. Listas muito grandes de padrões podem gerar pacotes enormes e alto uso de memória/largura de banda no cliente. Execute /aepattern limit confirm em até 60 segundos para aplicar.",
   "commands.patternlimit.confirm.none": "Nenhum limite alto pendente para confirmar (execute primeiro /aepattern limit <value>; a solicitação expira após 60 segundos).",
   "patternlimit.screen.high_limit": "Limite alto confirmado: %s padrões (acima do máximo normal de %s) — use /aepattern limit para alterá-lo",
-  "config.jade.plugin_patternlimit.container_patterns": "Contêineres de padrões: contagem de padrões"
+  "config.jade.plugin_patternlimit.container_patterns": "Contêineres de padrões: contagem de padrões",
+  "patternlimit.screen.hide_slider.value": "Ocultar acima de: %s padrões",
+  "patternlimit.screen.hide_slider.off": "Ocultar acima de: desativado",
+  "patternlimit.screen.hide_server": "Ocultos acima de: %s padrões (servidor)",
+  "patternlimit.screen.hide_server.off": "hideAbove: desativado (0)",
+  "commands.patternlimit.hideabove.show": "hideAbove está atualmente em %s padrões (0 = desativado).",
+  "commands.patternlimit.hideabove.set": "hideAbove definido como %s padrões: contêineres com mais padrões são ocultados do Terminal de Acesso aos Padrões.",
+  "commands.patternlimit.hideabove.off": "hideAbove desativado: todos os contêineres de padrões estão visíveis no Terminal de Acesso aos Padrões.",
+  "commands.patternlimit.warn.overflow": "Aviso: %s contêiner(es) em um raio de %s blocos contêm mais de %s padrões (o maior: %s com %s padrões). Abrir o Terminal de Acesso aos Padrões neles desconectará os jogadores; aumente o limite ou oculte-os com /aepattern hideabove <valor>.",
+  "commands.patternlimit.scan.header": "Contêineres de padrões em um raio de %s blocos: %s encontrados (%s com padrões). Limite: %s, hideAbove: %s.",
+  "commands.patternlimit.scan.none": "Nenhum contêiner de padrões contém padrões em um raio de %s blocos."
 }

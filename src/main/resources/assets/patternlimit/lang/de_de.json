@@ -14,5 +14,15 @@
   "commands.patternlimit.confirm.required": "Warnung: %s Schablonen überschreitet das normale Maximum von %s. Sehr große Schablonenlisten können riesige Pakete und hohe clientseitige Speicher-/Bandbreitennutzung verursachen. Führe innerhalb von 60 Sekunden /aepattern limit confirm aus, um es anzuwenden.",
   "commands.patternlimit.confirm.none": "Kein ausstehendes hohes Limit zur Bestätigung (führe zuerst /aepattern limit <value> aus; eine Anfrage verfällt nach 60 Sekunden).",
   "patternlimit.screen.high_limit": "Bestätigtes hohes Limit: %s Schablonen (über dem normalen Maximum von %s) — mit /aepattern limit ändern",
-  "config.jade.plugin_patternlimit.container_patterns": "Schablonen-Container: Schablonenanzahl"
+  "config.jade.plugin_patternlimit.container_patterns": "Schablonen-Container: Schablonenanzahl",
+  "patternlimit.screen.hide_slider.value": "Ausblenden ab: %s Schablonen",
+  "patternlimit.screen.hide_slider.off": "Ausblenden ab: deaktiviert",
+  "patternlimit.screen.hide_server": "Ausgeblendet ab: %s Schablonen (Server)",
+  "patternlimit.screen.hide_server.off": "hideAbove: deaktiviert (0)",
+  "commands.patternlimit.hideabove.show": "hideAbove steht derzeit auf %s Schablonen (0 = deaktiviert).",
+  "commands.patternlimit.hideabove.set": "hideAbove auf %s Schablonen gesetzt: Container mit mehr Schablonen werden in der Schablonen-Zugriffs-Konsole ausgeblendet.",
+  "commands.patternlimit.hideabove.off": "hideAbove deaktiviert: Alle Schablonen-Container sind in der Schablonen-Zugriffs-Konsole sichtbar.",
+  "commands.patternlimit.warn.overflow": "Warnung: %s Container im Umkreis von %s Blöcken enthalten mehr als %s Schablonen (größter: %s mit %s Schablonen). Das Öffnen der Schablonen-Zugriffs-Konsole für sie trennt Spieler; erhöhe das Limit oder blende sie mit /aepattern hideabove <Wert> aus.",
+  "commands.patternlimit.scan.header": "Schablonen-Container im Umkreis von %s Blöcken: %s gefunden (%s mit Schablonen). Limit: %s, hideAbove: %s.",
+  "commands.patternlimit.scan.none": "Kein Schablonen-Container enthält im Umkreis von %s Blöcken Schablonen."
 }

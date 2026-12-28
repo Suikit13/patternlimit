@@ -7,27 +7,43 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
+import java.util.List;
+
 /**
- * Server-side admin command:
- *   /aepattern limit            -> shows the current limit
- *   /aepattern limit &lt;value&gt;    -> sets the limit (128..16384, rounded to a multiple of 64) and saves the config
- *   /aepattern limit reset      -> resets to the default (2048)
- *   /aepattern limit auto       -> uses the maximum supported limit (16384)
- *   /aepattern status           -> limit, hideAbove setting and last blocked terminal
- *   /aepattern reload           -> re-reads the config file and re-syncs connected clients
+ * Server-side admin commands:
+ *   /aepattern limit                      -> shows the current limit
+ *   /aepattern limit &lt;value&gt;            -> sets the limit (128..16384, rounded to a multiple of 64) and saves the config
+ *   /aepattern limit reset                -> resets to the default (2048)
+ *   /aepattern limit auto                 -> uses the maximum supported limit (16384)
+ *   /aepattern limit confirm              -> applies a pending high limit (&gt; 16384)
+ *   /aepattern hideabove [&lt;value&gt;|off]    -> shows or changes hideAbove (0/off disables hiding)
+ *   /aepattern scan [radius]              -> lists pattern containers around the command source
+ *   /aepattern status                     -> limit, hideAbove setting and last blocked terminal
+ *   /aepattern reload                     -> re-reads the config file and re-syncs connected clients
  *
  * Requires permission level 2 (ops / console). The owner of a singleplayer world can also use it
  * even when cheats are disabled.
  */
 public final class PatternLimitCommand {
+    private static final int DEFAULT_SCAN_RADIUS = 32;
+    private static final int MAX_SCAN_RADIUS = 128;
+    private static final int SCAN_DISPLAY_LIMIT = 10;
+
     private static final SuggestionProvider<CommandSourceStack> VALUE_SUGGESTIONS = (context, builder) ->
             SharedSuggestionProvider.suggest(
                     new String[]{"128", "256", "512", "1024", "2048", "4096", "8192", "16384",
                             "20480", "24576", "28672", "32704"},
+                    builder);
+
+    private static final SuggestionProvider<CommandSourceStack> HIDE_SUGGESTIONS = (context, builder) ->
+            SharedSuggestionProvider.suggest(
+                    new String[]{"0", "128", "256", "512", "1024", "2048", "4096", "8192", "16384",
+                            "24576", "32704"},
                     builder);
 
     private PatternLimitCommand() {
@@ -52,6 +68,22 @@ public final class PatternLimitCommand {
                                         IntegerArgumentType.getInteger(context, "value")))))
                 .then(Commands.literal("confirm")
                         .executes(context -> confirm(context.getSource())))
+                .then(Commands.literal("hideabove")
+                        .executes(context -> showHideAbove(context.getSource()))
+                        .then(Commands.literal("off")
+                                .executes(context -> setHideAbove(context.getSource(), 0)))
+                        .then(Commands.argument("value",
+                                        IntegerArgumentType.integer(0, PatternLimitConfig.ABSOLUTE_MAX))
+                                .suggests(HIDE_SUGGESTIONS)
+                                .executes(context -> setHideAbove(context.getSource(),
+                                        IntegerArgumentType.getInteger(context, "value")))))
+                .then(Commands.literal("scan")
+                        .executes(context -> scan(context.getSource(), DEFAULT_SCAN_RADIUS))
+                        .then(Commands.argument("radius", IntegerArgumentType.integer(1, MAX_SCAN_RADIUS))
+                                .suggests((context, builder) -> SharedSuggestionProvider.suggest(
+                                        new String[]{"16", "32", "64", "128"}, builder))
+                                .executes(context -> scan(context.getSource(),
+                                        IntegerArgumentType.getInteger(context, "radius")))))
                 .then(Commands.literal("status")
                         .executes(context -> status(context.getSource())))
                 .then(Commands.literal("reload")
@@ -104,6 +136,7 @@ public final class PatternLimitCommand {
                 + " patterns, requested by " + pending.requester()
                 + "). Very large lists can produce huge packets; make sure every client has the mod installed.")
                 .withStyle(ChatFormatting.GRAY), false);
+        warnExceedingContainers(source, value);
         return value;
     }
 
@@ -123,7 +156,101 @@ public final class PatternLimitCommand {
             source.sendSuccess(() -> Component.literal("Auto mode: using the maximum supported limit (" + snapped + " patterns).")
                     .withStyle(ChatFormatting.GRAY), false);
         }
+        warnExceedingContainers(source, snapped);
         return snapped;
+    }
+
+    private static int showHideAbove(CommandSourceStack source) {
+        int hide = PatternLimitConfig.getHideAbove();
+        source.sendSuccess(() -> Component.translatable("commands.patternlimit.hideabove.show", hide), false);
+        return hide;
+    }
+
+    private static int setHideAbove(CommandSourceStack source, int value) {
+        PatternLimitConfig.setHideAbove(value);
+        PatternLimitConfig.save();
+        PatternLimitNetwork.broadcast();
+        int applied = PatternLimitConfig.getHideAbove();
+        if (applied <= 0) {
+            source.sendSuccess(() -> Component.translatable("commands.patternlimit.hideabove.off"), true);
+        } else {
+            source.sendSuccess(() -> Component.translatable("commands.patternlimit.hideabove.set", applied), true);
+        }
+        return applied;
+    }
+
+    private static int scan(CommandSourceStack source, int radius) {
+        var level = source.getLevel();
+        var center = BlockPos.containing(source.getPosition());
+        List<PatternLimitScanner.ContainerInfo> all = PatternLimitScanner.scan(level, center, radius);
+        int limit = PatternLimitConfig.get();
+        int hide = PatternLimitConfig.getHideAbove();
+        long withPatterns = all.stream().filter(info -> info.count() > 0).count();
+        final int total = all.size();
+        final int nonEmpty = (int) withPatterns;
+        source.sendSuccess(() -> Component.translatable("commands.patternlimit.scan.header",
+                radius, total, nonEmpty, limit, hide).withStyle(ChatFormatting.GRAY), false);
+        if (nonEmpty == 0) {
+            source.sendSuccess(() -> Component.translatable("commands.patternlimit.scan.none", radius)
+                    .withStyle(ChatFormatting.GRAY), false);
+            return 0;
+        }
+        int shown = 0;
+        int skipped = 0;
+        for (PatternLimitScanner.ContainerInfo info : all) {
+            if (info.count() <= 0) {
+                continue;
+            }
+            if (shown >= SCAN_DISPLAY_LIMIT) {
+                skipped++;
+                continue;
+            }
+            shown++;
+            boolean exceeds = info.count() > limit;
+            boolean hidden = hide > 0 && info.count() > hide;
+            String flags = (exceeds ? " [exceeds limit]" : "") + (hidden ? " [hidden by hideAbove]" : "");
+            String line = " - " + info.name() + " at " + info.pos().getX() + ", " + info.pos().getY() + ", "
+                    + info.pos().getZ() + ": " + info.count() + " patterns" + flags;
+            ChatFormatting color = exceeds ? ChatFormatting.RED : hidden ? ChatFormatting.GOLD : ChatFormatting.GRAY;
+            source.sendSuccess(() -> Component.literal(line).withStyle(color), false);
+        }
+        if (skipped > 0) {
+            final int more = skipped;
+            source.sendSuccess(() -> Component.literal(" ... and " + more + " more.").withStyle(ChatFormatting.GRAY), false);
+        }
+        return nonEmpty;
+    }
+
+    /**
+     * After changing the limit, warns the player if visible pattern containers near them (within
+     * DEFAULT_SCAN_RADIUS blocks) now hold more patterns than the new limit: opening the terminal
+     * on them would disconnect the player. Containers hidden by hideAbove are ignored.
+     */
+    private static void warnExceedingContainers(CommandSourceStack source, int newLimit) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            return;
+        }
+        int hide = PatternLimitConfig.getHideAbove();
+        List<PatternLimitScanner.ContainerInfo> all = PatternLimitScanner.scan(
+                player.serverLevel(), player.blockPosition(), DEFAULT_SCAN_RADIUS);
+        int count = 0;
+        PatternLimitScanner.ContainerInfo largest = null;
+        for (PatternLimitScanner.ContainerInfo info : all) {
+            if (info.count() > newLimit && (hide <= 0 || info.count() <= hide)) {
+                count++;
+                if (largest == null || info.count() > largest.count()) {
+                    largest = info;
+                }
+            }
+        }
+        if (count > 0 && largest != null) {
+            final int offending = count;
+            final PatternLimitScanner.ContainerInfo worst = largest;
+            source.sendSuccess(() -> Component.translatable("commands.patternlimit.warn.overflow",
+                    offending, DEFAULT_SCAN_RADIUS, newLimit, worst.name(), worst.count())
+                    .withStyle(ChatFormatting.RED), false);
+        }
     }
 
     private static int reload(CommandSourceStack source) {

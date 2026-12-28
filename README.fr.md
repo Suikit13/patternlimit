@@ -41,17 +41,27 @@ Il n'existe pas d'option de configuration AE2 pour cette limite, et elle est tou
 
 ## Fonctionnalités
 
-- Écran de configuration en jeu avec un **slider** (Mods → Pattern Access Limit → Config) — solo et hôte d'un serveur intégré. Sur un serveur distant, l'écran affiche la limite du serveur (lecture seule, synchronisée automatiquement).
+- Écran de configuration en jeu avec **deux sliders** (Mods → Pattern Access Limit → Config) : la limite (128–16384) et **`hideAbove`** (0–32704, 0 = désactivé) — solo et hôte d'un serveur intégré. Sur un serveur distant, l'écran affiche la limite et le `hideAbove` du serveur (lecture seule, synchronisés automatiquement).
 - Fichier de config : `config/patternlimit-common.toml` (`maxPatterns`, `hideAbove`).
-- Commandes admin : **`/aepattern limit [<valeur> | reset | auto | confirm]`**, **`/aepattern confirm`**, **`/aepattern status`**, **`/aepattern reload`**.
+- Commandes admin : **`/aepattern limit [<valeur> | reset | auto | confirm]`**, **`/aepattern hideabove [<valeur> | off]`**, **`/aepattern scan [rayon]`**, **`/aepattern confirm`**, **`/aepattern status`**, **`/aepattern reload`**.
 - **Limite haute confirmée :** les valeurs au-dessus de 16384 (jusqu'à 32704) ne s'appliquent jamais directement — `/aepattern limit <valeur>` enregistre une demande en attente et une seconde commande `/aepattern limit confirm` (ou `/aepattern confirm`) dans les 60 s est obligatoire pour l'appliquer, avec un avertissement clair sur les paquets énormes et la mémoire client.
+- **`hideAbove` en jeu :** `/aepattern hideabove <valeur>` masque du terminal les conteneurs contenant plus de N patterns (sauvegardé immédiatement et synchronisé aux clients) ; `/aepattern hideabove off` le désactive. Utile aux serveurs qui préfèrent masquer les très gros conteneurs plutôt que relever la limite.
+- **Scan des conteneurs et avertissement à la baisse :** `/aepattern scan [rayon]` liste les conteneurs de patterns autour de toi (rayon par défaut 32, max 128) avec leur nombre de patterns, en signalant ceux qui dépassent la limite ou sont masqués par `hideAbove`. Quand tu abaisses la limite sous des conteneurs proches, `/aepattern limit` t'avertit immédiatement (plus gros conteneur, nombre) pour éviter de le découvrir en étant déconnecté.
 - Diagnostic clair : un conteneur trop grand ne produit plus d'erreur netty cryptique — le joueur voit un message lisible et le serveur logge le nom du conteneur, sa position, le nombre de patterns et la limite actuelle.
-- Option **`hideAbove`** : masque du Pattern Access Terminal les conteneurs contenant plus de N patterns au lieu d'augmenter la limite (utile pour les admins).
 - Ligne de tooltip sur l'item **ME Pattern Access Terminal** d'AE2 indiquant la limite actuelle, et tooltip **Jade** optionnel sur les conteneurs (`Patterns : X (limite : Y)`).
 - Icône du projet affichée dans la liste des mods de NeoForge.
 - Traduit en **22 langues** (voir [Langues](#langues)).
 - Aucun bloc, item, recette ou donnée de monde ajouté ; le mod peut être ajouté ou retiré à tout moment sans risque pour tes sauvegardes.
 - Compatible avec tous les addons AE2 — la limite s'applique au Pattern Access Terminal, pas à un addon précis.
+
+## Galerie
+
+| | |
+|---|---|
+| <img src="docs/gallery/config-slider.png" width="420" alt="Écran de config avec les sliders limite et hideAbove"><br>**Config en jeu** — sliders limite et `hideAbove`. | <img src="docs/gallery/config-server.png" width="420" alt="Écran de config géré par le serveur"><br>**Géré par le serveur** — limite et `hideAbove` synchronisés depuis le serveur (lecture seule). |
+| <img src="docs/gallery/jade.png" width="420" alt="Tooltip Jade sur un ME Pattern Provider"><br>**Tooltip Jade** — nombre de patterns et limite actuelle sur les conteneurs. | <img src="docs/gallery/tooltip.png" width="420" alt="Tooltip de l'item ME Pattern Access Terminal"><br>**Tooltip d'item** — limite actuelle sur l'item ME Pattern Access Terminal. |
+| <img src="docs/gallery/commands-scan.png" width="420" alt="Commandes admin : status, scan et hideabove"><br>**Commandes admin** — `status`, `scan` et `hideabove`. | <img src="docs/gallery/commands-pending.png" width="420" alt="Limite haute en attente dans le chat"><br>**Confirmation de limite haute** — `/aepattern limit 25000` attend `/aepattern limit confirm`. |
+| <img src="docs/gallery/commands-confirmed.png" width="420" alt="Limite haute confirmée dans le chat"><br>**Limite haute confirmée** — la nouvelle limite est appliquée et synchronisée aux clients. | |
 
 ## Prérequis
 
@@ -73,11 +83,11 @@ Ajouter ou retirer le mod ne nécessite aucune migration de monde.
 
 ## Configuration
 
-### Slider en jeu (solo / serveur intégré)
+### Sliders en jeu (solo / serveur intégré)
 
-Écran titre → **Mods** → **Pattern Access Limit** → **Config**. Déplace le slider entre 128 et 16384 ; la valeur est sauvegardée à la fermeture de l'écran et s'applique immédiatement. Le bouton **Valeur par défaut (2048)** remet 2048.
+Écran titre → **Mods** → **Pattern Access Limit** → **Config**. Deux sliders : **Limite** (128–16384) et **Masquer au-delà de** (0–32704, 0 = désactivé). Les valeurs sont sauvegardées à la fermeture de l'écran et s'appliquent immédiatement ; le bouton **Valeur par défaut (2048)** remet la limite à 2048 (`hideAbove` est conservé).
 
-Sur un **serveur dédié**, l'écran de config affiche la limite envoyée par le serveur (lecture seule) ; la config du serveur et les commandes `/aepattern` font foi. Le fichier local ne sert qu'en solo et en hôte LAN.
+Sur un **serveur dédié**, l'écran de config affiche la limite et le `hideAbove` envoyés par le serveur (lecture seule) ; la config du serveur et les commandes `/aepattern` font foi. Le fichier local ne sert qu'en solo et en hôte LAN.
 
 ### Fichier de configuration
 
@@ -104,6 +114,10 @@ Les deux options sont rechargées automatiquement quand le fichier change sur le
 /aepattern limit confirm      → alias : applique la limite haute en attente dans les 60 secondes
 /aepattern limit reset        → remet la limite par défaut (2048) et efface toute demande en attente
 /aepattern limit auto         → utilise le maximum normal (16384) et efface toute demande en attente
+/aepattern hideabove          → affiche la valeur actuelle de hideAbove
+/aepattern hideabove <valeur> → masque les conteneurs de plus de <valeur> patterns (0–32704), sauvegarde et synchronise
+/aepattern hideabove off      → désactive le masquage (équivalent à 0)
+/aepattern scan [rayon]       → liste les conteneurs de patterns autour de toi (32 par défaut, max 128 blocs)
 /aepattern status             → limite, réglage hideAbove, dernier conteneur bloqué et demande haute en attente
 /aepattern reload             → relit le fichier de config et resynchronise les clients connectés
 ```
@@ -112,6 +126,9 @@ Les deux options sont rechargées automatiquement quand le fichier change sur le
 - Les valeurs hors plage sont rejetées (`Integer must not be less than 128` / `must not be more than 32704`).
 - **Limites hautes (> 16384, jusqu'à 32704) :** `/aepattern limit 20000` **n'applique pas** la valeur immédiatement. La commande affiche un avertissement (paquets énormes, mémoire/bande passante client) et enregistre une demande en attente pendant 60 secondes ; seule `/aepattern limit confirm` (ou `/aepattern confirm`) dans ce délai l'applique. La demande est effacée par tout changement/réinitialisation/reload ou à l'expiration. `/aepattern status` affiche la demande en attente et signale une limite haute confirmée.
 - La complétion tab propose les valeurs courantes (128, 256, 512, 1024, 2048, 4096, 8192, 16384, 20480, 24576, 28672, 32704).
+- **Commande `hideAbove` :** `/aepattern hideabove <valeur>` règle le seuil (0–32704, valeur exacte, sans arrondi), l'enregistre dans `config/patternlimit-common.toml` et le pousse aux clients connectés ; `/aepattern hideabove off` le désactive. `hideAbove` et la limite sont indépendants.
+- **`/aepattern scan [rayon]` :** parcourt les chunks chargés autour de la source (rayon par défaut 32 blocs, max 128, distance 3D) et liste les conteneurs de patterns (`PatternContainer`) triés par nombre de patterns, avec coordonnées et marqueurs `[exceeds limit]` / `[hidden by hideAbove]`. Lecture seule ; affiche jusqu'à 10 conteneurs contenant des patterns.
+- **Avertissement à la baisse :** quand `/aepattern limit <valeur>` (y compris `reset`, `auto`, `confirm`) est lancée par un joueur, le même scan de 32 blocs est effectué : si des conteneurs visibles contiennent désormais plus de patterns que la nouvelle limite, un avertissement rouge indique combien et lequel est le plus gros — ouvrir le terminal dessus déconnecterait les joueurs.
 - La nouvelle valeur s'applique immédiatement à la prochaine mise à jour du Pattern Access Terminal et est poussée à tous les clients moddés connectés (écran de config / tooltips mis à jour).
 - **Permissions :** niveau de permission 2 (opérateurs, ex. `/op`, et console du serveur). Le propriétaire d'un monde solo peut aussi l'utiliser même sans tricher. Les joueurs normaux ne voient pas la commande et ne peuvent pas changer la limite.
 
@@ -131,28 +148,28 @@ Un second mixin cible le `PatternAccessTermMenu` d'AE2 :
 
 La config mixin utilise des injecteurs non fatals (`defaultRequire: 0`) : si une future mise à jour d'AE2 renomme ou supprime ces internes, le mod logge des avertissements et reste chargé au lieu de faire planter le jeu — une mise à jour du mod rétablira le correctif.
 
-Un petit payload optionnel serveur → client (`patternlimit:sync_limit`) envoie la limite du serveur aux clients moddés pour l'affichage uniquement. Il est enregistré comme canal optionnel : les clients sans le mod ne sont pas affectés.
+Un petit payload optionnel serveur → client (`patternlimit:sync_limit`, canal version 2) envoie aux clients moddés la limite et le `hideAbove` du serveur pour l'affichage uniquement. Enregistré comme canal optionnel : les clients sans le mod (ou avec une autre version du payload) ne reçoivent simplement pas la synchro.
 
 ## Notes sécurité / administration serveur
 
 - Le paquet modifié est **clientbound uniquement** (serveur → client). Le mod n'ajoute aucun paquet client → serveur et ne touche pas à la logique de déplacement des patterns d'AE2 (`doAction`, `quickMovePattern`), qui reste autoritaire et validée côté serveur. Relever le plafond d'entrées ne crée pas de faille de duplication.
 - La limite est contrôlée par la config/commande du serveur ; les clients ne peuvent pas élever la limite du serveur.
-- La commande exige la permission niveau 2 et la valeur est bornée à 128–16384.
+- Les commandes exigent la permission niveau 2 et les valeurs sont bornées (limite 128–32704, hideAbove 0–32704) ; `/aepattern scan` ne fait que lire les block entities chargées autour de la source.
 - Le nombre d'entrées décodées est borné à 32704 (empêche un serveur malveillant de forcer une allocation illimitée côté client).
 - Valeurs conseillées pour un serveur : **2048–4096**. Les valeurs très élevées (ex. 16384) synchronisent une très grande liste à chaque joueur qui ouvre le terminal, avec des paquets volumineux et une consommation mémoire/bande passante accrue.
 - Si un admin baisse la limite sous le nombre de patterns d'un conteneur, ouvrir le terminal sur ce réseau déconnecte le joueur avec le message clair décrit plus haut (et logge les détails pour les admins). Sinon, `hideAbove` permet de masquer les très gros conteneurs du terminal tout en les gardant fonctionnels.
-- Le payload optionnel de synchronisation est uniquement serveur → client ; il transporte un seul entier et ne peut rien modifier côté serveur.
+- Le payload optionnel de synchronisation est uniquement serveur → client ; il transporte deux entiers (limite et hideAbove) et ne peut rien modifier côté serveur. Le canal est versionné (v2) : les versions de client différentes ignorent simplement la synchro.
 
 ## Dépannage
 
 - **« … exceeded max size of: 128 » / `Failed to encode packet 'clientbound/minecraft:custom_payload'`** : le mod n'est pas chargé sur le serveur (ou la limite configurée vaut 128 / est trop basse). Installe le mod sur le serveur et vérifie `/aepattern status`. Les clients qui ouvrent le terminal avec plus de 128 patterns doivent aussi avoir le mod.
-- **« Pattern container 'X' has N patterns, exceeding the server limit of M »** : la limite du serveur est sous le nombre de patterns de ce conteneur. Augmente-la avec `/aepattern limit <valeur>` (ou `/aepattern limit auto`), ou masque le conteneur avec `hideAbove`.
+- **« Pattern container 'X' has N patterns, exceeding the server limit of M »** : la limite du serveur est sous le nombre de patterns de ce conteneur. Augmente-la avec `/aepattern limit <valeur>` (ou `/aepattern limit auto`), ou masque le conteneur avec `/aepattern hideabove <valeur>`.
 - **Les joueurs sont déconnectés à l'ouverture du terminal après une mise à jour d'AE2** : cherche `patternlimit` dans `latest.log` (avertissements mixin) — les injecteurs non fatals gardent le jeu lancé mais le correctif peut nécessiter une mise à jour du mod pour la nouvelle version d'AE2.
 - **L'écran de config est en lecture seule sur un serveur** : c'est normal — il affiche la limite du serveur ; seuls la config serveur / les commandes admin peuvent la changer.
 
 ## Langues
 
-Tous les textes du mod (écran de configuration, slider, bouton de réinitialisation et retours de `/aepattern limit`) sont traduits en 22 langues — les langues les plus parlées parmi celles prises en charge par Minecraft Java :
+Tous les textes du mod (écran de configuration avec sliders limite et `hideAbove`, bouton de réinitialisation et retours de `/aepattern limit` / `hideabove` / `scan`) sont traduits en 22 langues — les langues les plus parlées parmi celles prises en charge par Minecraft Java :
 
 | # | Langue | Locale |
 |---|---|---|
@@ -183,7 +200,7 @@ Le client Minecraft choisit automatiquement la traduction correspondant à la la
 
 ## Compatibilité et limites
 
-- ✅ **État des tests — la version 1.4.1 a été testée en multijoueur** sur un serveur dédié local (NeoForge 21.1.268 + AE2 19.2.20) avec un client sous Jade 15.10.6 : commandes admin (`limit`, `status`, confirmation des limites hautes, rejet des valeurs hors limites), synchronisation serveur → client (tooltip de l'item, overlay Jade) et confirmation en deux étapes des limites hautes fonctionnent. Le solo fonctionne aussi. Les versions 1.3.0 et 1.4.0 n'ont été vérifiées que sur serveur dédié (commandes, rechargement de config, application des mixins) et pas en multijoueur sur ces builds. Merci de signaler tout problème sur GitHub.
+- ✅ **État des tests — la version 1.5.0 a été testée en multijoueur** sur un serveur dédié local (NeoForge 21.1.268 + AE2 19.2.20) avec un client sous Jade 15.10.6 : commandes (`limit`, `hideabove`, `scan`, `status`, confirmation des limites hautes, rejet des valeurs hors limites), synchronisation serveur → client (limite + `hideAbove`, tooltip de l'item, overlay Jade), écran de config (deux sliders en solo, valeurs du serveur en lecture seule) et confirmation en deux étapes fonctionnent. Le solo fonctionne aussi. Les versions 1.3.0 et 1.4.0 n'ont été vérifiées que sur serveur dédié (commandes, rechargement de config, application des mixins) et pas en multijoueur sur ces builds. Merci de signaler tout problème sur GitHub.
 - Cible `PatternAccessTerminalPacket` et `PatternAccessTermMenu` d'AE2 19.2.x (vérifié avec AE2 19.2.20). Si une future version d'AE2 ou de Minecraft modifie ces classes, le mod devra être mis à jour (mixins non fatals : voir [Fonctionnement](#fonctionnement)).
 - Vérifié avec InsaneAE 1.21.1-1.1.2 (Quantum CPU avec 190 patterns) sur NeoForge 21.1.268. Intégration Jade testée contre l'API Jade 15.10.x (ligne `Patterns : X (limite : Y)` sur les conteneurs).
 - Ne pas installer avec un autre mod qui patche le même codec de `PatternAccessTerminalPacket`.
@@ -210,17 +227,18 @@ Arborescence :
 src/main/java/com/suikito/patternlimit/
   PatternLimitMod.java              point d'entrée (config, réseau, commande, setup client)
   PatternLimitConfig.java           ModConfigSpec (maxPatterns, hideAbove), bornes, save/reload
-  PatternLimitCommand.java          /aepattern limit|status|reload
-  PatternLimitNetwork.java          sync serveur -> client de la limite (payload optionnel)
+  PatternLimitCommand.java          /aepattern limit|hideabove|scan|status|reload
+  PatternLimitNetwork.java          sync serveur -> client (limite + hideAbove, payload optionnel)
   SyncLimitPayload.java             payload de sync + codec
+  PatternLimitScanner.java          scan des conteneurs de patterns autour d'une position
   PatternLimitState.java            logger + dernier conteneur bloqué (diagnostic)
   PatternLimitUtil.java             comptage des patterns, filtre hideAbove, description des conteneurs
   DynamicSlotsCodec.java            limite d'encodage dynamique + décodage borné
   mixin/PatternAccessTerminalPacketMixin.java   @Redirect sur ByteBufCodecs.map(...)
   mixin/PatternAccessTermMenuMixin.java         pré-vérification full update + filtre hideAbove
   client/ClientSetup.java           enregistre l'écran de config et le tooltip d'item
-  client/ClientLimitState.java      copie client de la limite du serveur
-  client/PatternLimitConfigScreen.java          écran slider / géré par le serveur
+  client/ClientLimitState.java      copie client de la limite et du hideAbove du serveur
+  client/PatternLimitConfigScreen.java          écran sliders limite + hideAbove / géré par le serveur
   client/PatternLimitTooltip.java               ligne de tooltip sur l'item ME Pattern Access Terminal
   client/PatternLimitJadePlugin.java            plugin Jade optionnel (chargé seulement avec Jade)
   client/PatternContainerProvider.java          composant Jade ("Patterns : X (limite : Y)")
@@ -228,10 +246,19 @@ src/main/resources/
   META-INF/neoforge.mods.toml
   patternlimit.mixins.json
   assets/patternlimit/lang/*.json   (22 langues)
+docs/gallery/                       captures d'écran (README / Modrinth / CurseForge)
 icon.png                            icône du projet (incluse dans le jar / liste des mods)
 ```
 
 ## Changelog
+
+### 1.5.0
+
+- **`hideAbove` en jeu :** nouvelle commande `/aepattern hideabove [<valeur> | off]` (permission 2, sauvegardée et synchronisée aux clients), et second slider **Masquer au-delà de** (0–32704, 0 = désactivé) dans l'écran de config. Sur un serveur distant, l'écran affiche désormais aussi le `hideAbove` du serveur.
+- **`/aepattern scan [rayon]` :** liste les conteneurs de patterns autour de la source (rayon par défaut 32, max 128 blocs) avec leur nombre de patterns et les marqueurs `[exceeds limit]` / `[hidden by hideAbove]`.
+- **Avertissement à la baisse :** `/aepattern limit` (et `reset`/`auto`/`confirm`) prévient désormais quand des conteneurs visibles dans un rayon de 32 blocs contiennent plus de patterns que la nouvelle limite, en nommant le plus gros.
+- Payload de synchronisation serveur → client étendu à `limit` + `hideAbove` (canal version 2, optionnel : les versions de client différentes ignorent simplement la synchro).
+- 10 nouvelles chaînes traduites dans les 22 langues ; captures d'écran ajoutées au README et dans docs.
 
 ### 1.4.1
 

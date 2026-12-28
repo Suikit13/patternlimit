@@ -14,5 +14,15 @@
   "commands.patternlimit.confirm.required": "Ostrzeżenie: %s wzorców przekracza normalne maksimum %s. Bardzo duże listy wzorców mogą powodować ogromne pakiety i duże zużycie pamięci/pasma klienta. Aby zastosować, uruchom /aepattern limit confirm w ciągu 60 sekund.",
   "commands.patternlimit.confirm.none": "Brak oczekującego wysokiego limitu do potwierdzenia (najpierw uruchom /aepattern limit <value>; żądanie wygasa po 60 sekundach).",
   "patternlimit.screen.high_limit": "Potwierdzony wysoki limit: %s wzorców (powyżej normalnego maksimum %s) — użyj /aepattern limit, aby go zmienić",
-  "config.jade.plugin_patternlimit.container_patterns": "Kontenery wzorców: liczba wzorców"
+  "config.jade.plugin_patternlimit.container_patterns": "Kontenery wzorców: liczba wzorców",
+  "patternlimit.screen.hide_slider.value": "Ukrywaj powyżej: %s wzorców",
+  "patternlimit.screen.hide_slider.off": "Ukrywaj powyżej: wyłączone",
+  "patternlimit.screen.hide_server": "Ukryte powyżej: %s wzorców (serwer)",
+  "patternlimit.screen.hide_server.off": "hideAbove: wyłączone (0)",
+  "commands.patternlimit.hideabove.show": "hideAbove wynosi obecnie %s wzorców (0 = wyłączone).",
+  "commands.patternlimit.hideabove.set": "hideAbove ustawiono na %s wzorców: kontenery z większą liczbą wzorców są ukrywane w terminalu dostępu do wzorców.",
+  "commands.patternlimit.hideabove.off": "hideAbove wyłączone: wszystkie kontenery wzorców są widoczne w terminalu dostępu do wzorców.",
+  "commands.patternlimit.warn.overflow": "Uwaga: %s kontener(ów) w promieniu %s bloków zawiera więcej niż %s wzorców (największy: %s z %s wzorcami). Otwarcie na nich terminala dostępu do wzorców rozłączy graczy; zwiększ limit lub ukryj je poleceniem /aepattern hideabove <wartość>.",
+  "commands.patternlimit.scan.header": "Kontenery wzorców w promieniu %s bloków: znaleziono %s (%s ze wzorcami). Limit: %s, hideAbove: %s.",
+  "commands.patternlimit.scan.none": "Żaden kontener wzorców nie zawiera wzorców w promieniu %s bloków."
 }

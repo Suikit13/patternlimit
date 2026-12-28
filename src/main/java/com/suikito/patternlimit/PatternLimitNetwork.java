@@ -28,13 +28,15 @@ public final class PatternLimitNetwork {
     }
 
     private static void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("1").optional();
+        // Version 2: payload now also carries hideAbove. Optional channel: older/newer mismatched
+        // clients simply do not receive the sync instead of failing to decode it.
+        PayloadRegistrar registrar = event.registrar("2").optional();
         registrar.playToClient(SyncLimitPayload.TYPE, SyncLimitPayload.STREAM_CODEC, PatternLimitNetwork::onSync);
     }
 
     private static void onSync(SyncLimitPayload payload, IPayloadContext context) {
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            ClientLimitState.setServerLimit(payload.limit());
+            ClientLimitState.setServerLimit(payload.limit(), payload.hideAbove());
         }
     }
 
@@ -51,7 +53,8 @@ public final class PatternLimitNetwork {
         try {
             if (((net.neoforged.neoforge.common.extensions.IServerCommonPacketListenerExtension) player.connection)
                     .hasChannel(SyncLimitPayload.TYPE)) {
-                PacketDistributor.sendToPlayer(player, new SyncLimitPayload(PatternLimitConfig.get()));
+                PacketDistributor.sendToPlayer(player,
+                        new SyncLimitPayload(PatternLimitConfig.get(), PatternLimitConfig.getHideAbove()));
             }
         } catch (RuntimeException e) {
             PatternLimitState.LOGGER.debug("Could not send limit sync to {}: {}", player.getName().getString(), e.toString());

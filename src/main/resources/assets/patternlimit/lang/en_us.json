@@ -14,5 +14,15 @@
   "commands.patternlimit.confirm.required": "Warning: %s patterns is above the normal maximum of %s. Large pattern lists can cause huge packets and high client memory/bandwidth usage. Run /aepattern limit confirm within 60 seconds to apply it.",
   "commands.patternlimit.confirm.none": "No pending high limit to confirm (run /aepattern limit <value> first; a request expires after 60 seconds).",
   "patternlimit.screen.high_limit": "Confirmed high limit: %s patterns (above the normal maximum of %s) — use /aepattern limit to change it",
-  "config.jade.plugin_patternlimit.container_patterns": "Pattern containers: pattern count"
+  "config.jade.plugin_patternlimit.container_patterns": "Pattern containers: pattern count",
+  "patternlimit.screen.hide_slider.value": "Hide above: %s patterns",
+  "patternlimit.screen.hide_slider.off": "Hide above: disabled",
+  "patternlimit.screen.hide_server": "Hidden above: %s patterns (server)",
+  "patternlimit.screen.hide_server.off": "hideAbove: disabled (0)",
+  "commands.patternlimit.hideabove.show": "hideAbove is currently %s patterns (0 = disabled).",
+  "commands.patternlimit.hideabove.set": "hideAbove set to %s patterns: containers holding more patterns are hidden from the Pattern Access Terminal.",
+  "commands.patternlimit.hideabove.off": "hideAbove disabled: all pattern containers are visible in the Pattern Access Terminal.",
+  "commands.patternlimit.warn.overflow": "Warning: %s container(s) within %s blocks hold more than %s patterns (largest: %s with %s patterns). Opening the Pattern Access Terminal on them will disconnect players; raise the limit or hide them with /aepattern hideabove <value>.",
+  "commands.patternlimit.scan.header": "Pattern containers within %s blocks: %s found (%s with patterns). Limit: %s, hideAbove: %s.",
+  "commands.patternlimit.scan.none": "No pattern container holds any pattern within %s blocks."
 }

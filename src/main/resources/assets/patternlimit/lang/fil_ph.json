@@ -14,5 +14,15 @@
   "commands.patternlimit.confirm.required": "Babala: ang %s pattern ay lumalampas sa normal na maximum na %s. Ang napakalaking listahan ng pattern ay maaaring magdulot ng malalaking packet at mataas na paggamit ng memory/bandwidth ng client. Patakbuhin ang /aepattern limit confirm sa loob ng 60 segundo para ilapat ito.",
   "commands.patternlimit.confirm.none": "Walang nakabinbing mataas na limitasyon na kukumpirmahin (patakbuhin muna ang /aepattern limit <value>; mag-e-expire ang kahilingan pagkatapos ng 60 segundo).",
   "patternlimit.screen.high_limit": "Kumpirmadong mataas na limitasyon: %s pattern (lampas sa normal na maximum na %s) — gamitin ang /aepattern limit para baguhin ito",
-  "config.jade.plugin_patternlimit.container_patterns": "Mga container ng pattern: bilang ng pattern"
+  "config.jade.plugin_patternlimit.container_patterns": "Mga container ng pattern: bilang ng pattern",
+  "patternlimit.screen.hide_slider.value": "Itago sa itaas ng: %s pattern",
+  "patternlimit.screen.hide_slider.off": "Itago sa itaas ng: hindi pinagana",
+  "patternlimit.screen.hide_server": "Nakatago sa itaas ng: %s pattern (server)",
+  "patternlimit.screen.hide_server.off": "hideAbove: hindi pinagana (0)",
+  "commands.patternlimit.hideabove.show": "Ang hideAbove ay kasalukuyang %s pattern (0 = hindi pinagana).",
+  "commands.patternlimit.hideabove.set": "Itinakda ang hideAbove sa %s pattern: ang mga container na may mas maraming pattern ay itinatago mula sa Pattern Access Terminal.",
+  "commands.patternlimit.hideabove.off": "Hindi pinagana ang hideAbove: lahat ng pattern container ay nakikita sa Pattern Access Terminal.",
+  "commands.patternlimit.warn.overflow": "Babala: %s container sa loob ng %s block ang may higit sa %s pattern (pinakamalaki: %s na may %s pattern). Ang pagbubukas ng Pattern Access Terminal sa mga ito ay magtatanggal sa mga manlalaro; taasan ang limitasyon o itago ang mga ito gamit ang /aepattern hideabove <halaga>.",
+  "commands.patternlimit.scan.header": "Mga pattern container sa loob ng %s block: %s natagpuan (%s may pattern). Limitasyon: %s, hideAbove: %s.",
+  "commands.patternlimit.scan.none": "Walang pattern container na may pattern sa loob ng %s block."
 }

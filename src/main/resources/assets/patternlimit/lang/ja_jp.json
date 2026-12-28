@@ -14,5 +14,15 @@
   "commands.patternlimit.confirm.required": "警告: %s パターンは通常の上限 %s を超えています。大量のパターンは巨大なパケットとクライアントのメモリ/帯域消費を引き起こす可能性があります。適用するには 60 秒以内に /aepattern limit confirm を実行してください。",
   "commands.patternlimit.confirm.none": "確認待ちの上限値はありません（先に /aepattern limit <value> を実行してください。リクエストは 60 秒で期限切れになります）。",
   "patternlimit.screen.high_limit": "確認済みの高上限: %s パターン（通常の上限 %s を超過）— 変更するには /aepattern limit を使用",
-  "config.jade.plugin_patternlimit.container_patterns": "パターンコンテナ: パターン数"
+  "config.jade.plugin_patternlimit.container_patterns": "パターンコンテナ: パターン数",
+  "patternlimit.screen.hide_slider.value": "次を超えたら隠す: %s パターン",
+  "patternlimit.screen.hide_slider.off": "次を超えたら隠す: 無効",
+  "patternlimit.screen.hide_server": "次を超えたら非表示: %s パターン（サーバー）",
+  "patternlimit.screen.hide_server.off": "hideAbove: 無効 (0)",
+  "commands.patternlimit.hideabove.show": "hideAbove は現在 %s パターンです（0 = 無効）。",
+  "commands.patternlimit.hideabove.set": "hideAbove を %s パターンに設定: より多くのパターンを持つコンテナはパターンアクセスターミナルから非表示になります。",
+  "commands.patternlimit.hideabove.off": "hideAbove を無効にしました: すべてのパターンコンテナがパターンアクセスターミナルに表示されます。",
+  "commands.patternlimit.warn.overflow": "警告: %s 個のコンテナが %s ブロック以内で %s パターンを超えています（最大: %s、%s パターン）。それらでパターンアクセスターミナルを開くとプレイヤーが切断されます。上限を上げるか /aepattern hideabove <値> で非表示にしてください。",
+  "commands.patternlimit.scan.header": "%s ブロック以内のパターンコンテナ: %s 個見つかりました（%s 個にパターンあり）。上限: %s、hideAbove: %s。",
+  "commands.patternlimit.scan.none": "%s ブロック以内にパターンを持つパターンコンテナはありません。"
 }

@@ -14,5 +14,15 @@
   "commands.patternlimit.confirm.required": "警告：%s 个样板超过了正常最大值 %s。大量样板可能导致巨大的数据包并占用大量客户端内存/带宽。请在 60 秒内运行 /aepattern limit confirm 以应用。",
   "commands.patternlimit.confirm.none": "没有待确认的高上限（请先运行 /aepattern limit <value>；请求会在 60 秒后过期）。",
   "patternlimit.screen.high_limit": "已确认的高上限：%s 个样板（超过正常最大值 %s）— 使用 /aepattern limit 修改",
-  "config.jade.plugin_patternlimit.container_patterns": "样板容器：样板数量"
+  "config.jade.plugin_patternlimit.container_patterns": "样板容器：样板数量",
+  "patternlimit.screen.hide_slider.value": "隐藏超过：%s 个样板",
+  "patternlimit.screen.hide_slider.off": "隐藏超过：已禁用",
+  "patternlimit.screen.hide_server": "隐藏超过：%s 个样板（服务器）",
+  "patternlimit.screen.hide_server.off": "hideAbove：已禁用（0）",
+  "commands.patternlimit.hideabove.show": "hideAbove 当前为 %s 个样板（0 = 禁用）。",
+  "commands.patternlimit.hideabove.set": "hideAbove 已设为 %s 个样板：拥有更多样板的容器会在样板管理终端中隐藏。",
+  "commands.patternlimit.hideabove.off": "hideAbove 已禁用：所有样板容器在样板管理终端中可见。",
+  "commands.patternlimit.warn.overflow": "警告：%s 个容器在 %s 格范围内拥有超过 %s 个样板（最大：%s，%s 个样板）。在这些容器上打开样板管理终端会导致玩家断开连接；请提高上限或用 /aepattern hideabove <值> 隐藏它们。",
+  "commands.patternlimit.scan.header": "%s 格范围内的样板容器：找到 %s 个（%s 个有样板）。上限：%s，hideAbove：%s。",
+  "commands.patternlimit.scan.none": "%s 格范围内没有任何样板容器包含样板。"
 }

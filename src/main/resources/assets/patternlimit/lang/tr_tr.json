@@ -14,5 +14,15 @@
   "commands.patternlimit.confirm.required": "Uyarı: %s şablon, normal üst sınır olan %s değerini aşıyor. Çok büyük şablon listeleri devasa paketlere ve yüksek istemci bellek/bant genişliği kullanımına yol açabilir. Uygulamak için 60 saniye içinde /aepattern limit confirm komutunu çalıştırın.",
   "commands.patternlimit.confirm.none": "Onaylanacak bekleyen yüksek sınır yok (önce /aepattern limit <value> komutunu çalıştırın; istek 60 saniye sonra sona erer).",
   "patternlimit.screen.high_limit": "Onaylanmış yüksek sınır: %s şablon (normal üst sınır %s üzerinde) — değiştirmek için /aepattern limit kullanın",
-  "config.jade.plugin_patternlimit.container_patterns": "Şablon kapsayıcıları: şablon sayısı"
+  "config.jade.plugin_patternlimit.container_patterns": "Şablon kapsayıcıları: şablon sayısı",
+  "patternlimit.screen.hide_slider.value": "Şu değerden fazlasını gizle: %s şablon",
+  "patternlimit.screen.hide_slider.off": "Şu değerden fazlasını gizle: devre dışı",
+  "patternlimit.screen.hide_server": "Gizlenen üst sınır: %s şablon (sunucu)",
+  "patternlimit.screen.hide_server.off": "hideAbove: devre dışı (0)",
+  "commands.patternlimit.hideabove.show": "hideAbove şu anda %s şablon (0 = devre dışı).",
+  "commands.patternlimit.hideabove.set": "hideAbove %s şablon olarak ayarlandı: daha fazla şablon içeren kapsayıcılar Şablon Erişim Terminali'nde gizlenir.",
+  "commands.patternlimit.hideabove.off": "hideAbove devre dışı: tüm şablon kapsayıcıları Şablon Erişim Terminali'nde görünür.",
+  "commands.patternlimit.warn.overflow": "Uyarı: %s kapsayıcı, %s blok yarıçapında %s şablondan fazla içeriyor (en büyüğü: %s, %s şablon). Bunlarda Şablon Erişim Terminali'ni açmak oyuncuların bağlantısını keser; sınırı yükseltin veya /aepattern hideabove <değer> ile gizleyin.",
+  "commands.patternlimit.scan.header": "%s blok yarıçapındaki şablon kapsayıcıları: %s bulundu (%s tanesinde şablon var). Sınır: %s, hideAbove: %s.",
+  "commands.patternlimit.scan.none": "%s blok yarıçapında şablon içeren hiçbir şablon kapsayıcısı yok."
 }

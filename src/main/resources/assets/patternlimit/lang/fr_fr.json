@@ -14,5 +14,15 @@
   "commands.patternlimit.confirm.required": "Attention : %s patterns dépasse le maximum normal de %s. De très grandes listes de patterns peuvent produire des paquets énormes et une forte consommation mémoire/bande passante côté client. Lance /aepattern limit confirm dans les 60 secondes pour l'appliquer.",
   "commands.patternlimit.confirm.none": "Aucune limite haute en attente de confirmation (lance d'abord /aepattern limit <valeur> ; une demande expire après 60 secondes).",
   "patternlimit.screen.high_limit": "Limite haute confirmée : %s patterns (au-dessus du maximum normal de %s) — utilise /aepattern limit pour la modifier",
-  "config.jade.plugin_patternlimit.container_patterns": "Conteneurs de patterns : nombre de patterns"
+  "config.jade.plugin_patternlimit.container_patterns": "Conteneurs de patterns : nombre de patterns",
+  "patternlimit.screen.hide_slider.value": "Masquer au-delà de : %s patterns",
+  "patternlimit.screen.hide_slider.off": "Masquer au-delà de : désactivé",
+  "patternlimit.screen.hide_server": "Masqué au-delà de : %s patterns (serveur)",
+  "patternlimit.screen.hide_server.off": "hideAbove : désactivé (0)",
+  "commands.patternlimit.hideabove.show": "hideAbove est actuellement à %s patterns (0 = désactivé).",
+  "commands.patternlimit.hideabove.set": "hideAbove réglé sur %s patterns : les conteneurs contenant plus de patterns sont masqués du terminal d'accès aux patterns.",
+  "commands.patternlimit.hideabove.off": "hideAbove désactivé : tous les conteneurs de patterns sont visibles dans le terminal d'accès aux patterns.",
+  "commands.patternlimit.warn.overflow": "Attention : %s conteneur(s) dans un rayon de %s blocs contiennent plus de %s patterns (le plus grand : %s avec %s patterns). Ouvrir le terminal d'accès aux patterns sur ces conteneurs déconnectera les joueurs ; augmente la limite ou masque-les avec /aepattern hideabove <valeur>.",
+  "commands.patternlimit.scan.header": "Conteneurs de patterns dans un rayon de %s blocs : %s trouvé(s) (%s avec des patterns). Limite : %s, hideAbove : %s.",
+  "commands.patternlimit.scan.none": "Aucun conteneur de patterns ne contient de pattern dans un rayon de %s blocs."
 }
