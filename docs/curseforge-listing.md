@@ -19,7 +19,6 @@ Ce document contient tous les champs prêts à copier/coller.
 | Nom du projet | `Pattern Access Limit` |
 | Slug souhaité | `pattern-access-limit` (ou `patternlimit` s'il est libre) |
 | Résumé (EN, court) | `Raises AE2's Pattern Access Terminal slot limit from 128 to a configurable value (128-16384, or up to 32704 with admin confirmation). Slider, config file, admin commands, 22 languages.` |
-| Résumé (FR, court) | `Relève la limite du Pattern Access Terminal d'AE2 de 128 à une valeur configurable (128-16384, ou jusqu'à 32704 avec confirmation admin). Slider, fichier de config, commandes admin, 22 langues.` |
 | Jeu | Minecraft |
 | Type de projet | Mods |
 | Version de jeu | 1.21.1 (uniquement) |
@@ -146,10 +145,6 @@ A Mixin redirects the `ByteBufCodecs.map(..., 128)` call in `PatternAccessTermin
 ## ⚠️ Testing status
 
 **Version 1.4.1 was tested in multiplayer** on a local dedicated server (NeoForge 21.1.268 + AE2 19.2.20) with a client running Jade 15.10.6: admin commands (`limit`, `status`, high-limit confirmation, out-of-range rejection), server-to-client limit sync (item tooltip, Jade overlay) and the two-step high-limit confirmation all work. Singleplayer works as well. Versions 1.3.0 and 1.4.0 were only verified on a dedicated server (commands, config reload, mixin application) and not in multiplayer on those builds. Please report any issue on GitHub.
-
-## Français (résumé)
-
-**Pattern Access Limit** relève la limite du **Pattern Access Terminal** d'AE2, fixée à 128 dans le code d'AE2, jusqu'à une valeur configurable (128–16384, **2048 par défaut** ; jusqu'à 32704 après confirmation admin en deux étapes). Utile quand un conteneur de patterns dépasse 128 patterns (par ex. le **Quantum CPU** d'InsaneAE, 1620 slots). Slider en jeu, fichier `config/patternlimit-common.toml` (`maxPatterns`, `hideAbove`), commandes admin `/aepattern limit [<valeur>|reset|auto|confirm]`, `/aepattern confirm`, `/aepattern status`, `/aepattern reload` (niveau de permission 2). En cas de dépassement : message clair au joueur + détails dans les logs serveur. Sync de la limite serveur → client, tooltip sur le terminal, intégration Jade optionnelle. Le mod est requis **côté serveur et côté clients** dès qu'un conteneur dépasse 128 patterns. Aucun bloc/item ajouté. Traduit en 22 langues.
 
 ## Links
 

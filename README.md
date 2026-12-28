@@ -1,5 +1,7 @@
 # Pattern Access Limit
 
+[![Modrinth](https://img.shields.io/badge/Modrinth-Pattern%20Access%20Limit-00AF5C)](https://modrinth.com/mod/patternlimit) [![CurseForge](https://img.shields.io/badge/CurseForge-Pattern%20Access%20Limit-F16436)](https://www.curseforge.com/minecraft/mc-mods/pattern-access-limit)
+
 <img src="icon.png" width="140" alt="Pattern Access Limit icon">
 
 **Raises Applied Energistics 2's Pattern Access Terminal limit from the hard-coded 128 to a configurable value (128–16384, default 2048).**
@@ -270,6 +272,12 @@ icon.png                            project icon (also bundled in the jar / show
 
 - Mixin raising AE2's Pattern Access Terminal limit to a configurable value (default 2048, range 128–16384).
 - Config file `config/patternlimit-common.toml`, in-game slider screen, `en_us` / `fr_fr` translations.
+
+## Links
+
+- **Modrinth:** https://modrinth.com/mod/patternlimit
+- **CurseForge:** https://www.curseforge.com/minecraft/mc-mods/pattern-access-limit
+- **GitHub:** https://github.com/Suikit13/patternlimit
 
 ## License
 
