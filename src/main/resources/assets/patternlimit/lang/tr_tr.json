@@ -13,5 +13,6 @@
   "patternlimit.tooltip.container": "Şablonlar: %s (sınır: %s)",
   "commands.patternlimit.confirm.required": "Uyarı: %s şablon, normal üst sınır olan %s değerini aşıyor. Çok büyük şablon listeleri devasa paketlere ve yüksek istemci bellek/bant genişliği kullanımına yol açabilir. Uygulamak için 60 saniye içinde /aepattern limit confirm komutunu çalıştırın.",
   "commands.patternlimit.confirm.none": "Onaylanacak bekleyen yüksek sınır yok (önce /aepattern limit <value> komutunu çalıştırın; istek 60 saniye sonra sona erer).",
-  "patternlimit.screen.high_limit": "Onaylanmış yüksek sınır: %s şablon (normal üst sınır %s üzerinde) — değiştirmek için /aepattern limit kullanın"
+  "patternlimit.screen.high_limit": "Onaylanmış yüksek sınır: %s şablon (normal üst sınır %s üzerinde) — değiştirmek için /aepattern limit kullanın",
+  "config.jade.plugin_patternlimit.container_patterns": "Şablon kapsayıcıları: şablon sayısı"
 }

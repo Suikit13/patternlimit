@@ -13,5 +13,6 @@
   "patternlimit.tooltip.container": "पैटर्न: %s (सीमा: %s)",
   "commands.patternlimit.confirm.required": "चेतावनी: %s पैटर्न सामान्य अधिकतम %s से अधिक है। बहुत अधिक पैटर्न बड़े पैकेट और क्लाइंट की अधिक मेमोरी/बैंडविड्थ खपत का कारण बन सकते हैं। लागू करने के लिए 60 सेकंड के भीतर /aepattern limit confirm चलाएँ।",
   "commands.patternlimit.confirm.none": "पुष्टि के लिए कोई लंबित उच्च सीमा नहीं (पहले /aepattern limit <value> चलाएँ; अनुरोध 60 सेकंड बाद समाप्त हो जाता है)।",
-  "patternlimit.screen.high_limit": "पुष्टि की गई उच्च सीमा: %s पैटर्न (सामान्य अधिकतम %s से अधिक) — बदलने के लिए /aepattern limit का उपयोग करें"
+  "patternlimit.screen.high_limit": "पुष्टि की गई उच्च सीमा: %s पैटर्न (सामान्य अधिकतम %s से अधिक) — बदलने के लिए /aepattern limit का उपयोग करें",
+  "config.jade.plugin_patternlimit.container_patterns": "पैटर्न कंटेनर: पैटर्न संख्या"
 }

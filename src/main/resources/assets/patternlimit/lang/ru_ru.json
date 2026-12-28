@@ -13,5 +13,6 @@
   "patternlimit.tooltip.container": "Шаблоны: %s (лимит: %s)",
   "commands.patternlimit.confirm.required": "Внимание: %s шаблонов превышает обычный максимум %s. Очень большие списки шаблонов могут создавать огромные пакеты и высокую нагрузку на память/трафик клиента. Чтобы применить, выполните /aepattern limit confirm в течение 60 секунд.",
   "commands.patternlimit.confirm.none": "Нет ожидающего подтверждения высокого лимита (сначала выполните /aepattern limit <value>; запрос истекает через 60 секунд).",
-  "patternlimit.screen.high_limit": "Подтверждён высокий лимит: %s шаблонов (выше обычного максимума %s) — для изменения используйте /aepattern limit"
+  "patternlimit.screen.high_limit": "Подтверждён высокий лимит: %s шаблонов (выше обычного максимума %s) — для изменения используйте /aepattern limit",
+  "config.jade.plugin_patternlimit.container_patterns": "Контейнеры шаблонов: количество шаблонов"
 }

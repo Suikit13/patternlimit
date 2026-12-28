@@ -13,5 +13,6 @@
   "patternlimit.tooltip.container": "Schablonen: %s (Limit: %s)",
   "commands.patternlimit.confirm.required": "Warnung: %s Schablonen überschreitet das normale Maximum von %s. Sehr große Schablonenlisten können riesige Pakete und hohe clientseitige Speicher-/Bandbreitennutzung verursachen. Führe innerhalb von 60 Sekunden /aepattern limit confirm aus, um es anzuwenden.",
   "commands.patternlimit.confirm.none": "Kein ausstehendes hohes Limit zur Bestätigung (führe zuerst /aepattern limit <value> aus; eine Anfrage verfällt nach 60 Sekunden).",
-  "patternlimit.screen.high_limit": "Bestätigtes hohes Limit: %s Schablonen (über dem normalen Maximum von %s) — mit /aepattern limit ändern"
+  "patternlimit.screen.high_limit": "Bestätigtes hohes Limit: %s Schablonen (über dem normalen Maximum von %s) — mit /aepattern limit ändern",
+  "config.jade.plugin_patternlimit.container_patterns": "Schablonen-Container: Schablonenanzahl"
 }

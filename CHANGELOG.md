@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1 — 2026-12-28
+
+### Fixed
+- **Jade integration config translation:** added the missing `config.jade.plugin_patternlimit.container_patterns` translation in all 22 languages. Fixes the dev-environment assertion `Missing config translation: config.jade.plugin_patternlimit.container_patterns` when the title screen opens with Jade installed, and shows a proper label in Jade's plugin configuration screen.
+
 ## 1.4.0 — 2026-12-27
 
 ### Added

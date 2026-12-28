@@ -13,5 +13,6 @@
   "patternlimit.tooltip.container": "Patterns : %s (limite : %s)",
   "commands.patternlimit.confirm.required": "Attention : %s patterns dépasse le maximum normal de %s. De très grandes listes de patterns peuvent produire des paquets énormes et une forte consommation mémoire/bande passante côté client. Lance /aepattern limit confirm dans les 60 secondes pour l'appliquer.",
   "commands.patternlimit.confirm.none": "Aucune limite haute en attente de confirmation (lance d'abord /aepattern limit <valeur> ; une demande expire après 60 secondes).",
-  "patternlimit.screen.high_limit": "Limite haute confirmée : %s patterns (au-dessus du maximum normal de %s) — utilise /aepattern limit pour la modifier"
+  "patternlimit.screen.high_limit": "Limite haute confirmée : %s patterns (au-dessus du maximum normal de %s) — utilise /aepattern limit pour la modifier",
+  "config.jade.plugin_patternlimit.container_patterns": "Conteneurs de patterns : nombre de patterns"
 }

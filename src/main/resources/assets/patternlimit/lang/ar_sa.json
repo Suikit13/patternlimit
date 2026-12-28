@@ -13,5 +13,6 @@
   "patternlimit.tooltip.container": "الأنماط: %s (الحد: %s)",
   "commands.patternlimit.confirm.required": "تحذير: %s نمطًا يتجاوز الحد الأقصى العادي %s. قد تتسبب قوائم الأنماط الكبيرة في حزم ضخمة واستهلاك كبير لذاكرة/نطاق العميل. شغّل /aepattern limit confirm خلال 60 ثانية لتطبيقه.",
   "commands.patternlimit.confirm.none": "لا يوجد حد أعلى معلّق للتأكيد (شغّل أولاً /aepattern limit <value>؛ تنتهي صلاحية الطلب بعد 60 ثانية).",
-  "patternlimit.screen.high_limit": "الحد الأعلى المؤكَّد: %s نمطًا (فوق الحد الأقصى العادي %s) — استخدم /aepattern limit لتغييره"
+  "patternlimit.screen.high_limit": "الحد الأعلى المؤكَّد: %s نمطًا (فوق الحد الأقصى العادي %s) — استخدم /aepattern limit لتغييره",
+  "config.jade.plugin_patternlimit.container_patterns": "حاويات الأنماط: عدد الأنماط"
 }

@@ -13,5 +13,6 @@
   "patternlimit.tooltip.container": "Modelli: %s (limite: %s)",
   "commands.patternlimit.confirm.required": "Avviso: %s modelli supera il massimo normale di %s. Elenchi molto grandi di modelli possono generare pacchetti enormi e un alto uso di memoria/banda del client. Esegui /aepattern limit confirm entro 60 secondi per applicarlo.",
   "commands.patternlimit.confirm.none": "Nessun limite alto in attesa di conferma (esegui prima /aepattern limit <value>; la richiesta scade dopo 60 secondi).",
-  "patternlimit.screen.high_limit": "Limite alto confermato: %s modelli (oltre il massimo normale di %s) — usa /aepattern limit per modificarlo"
+  "patternlimit.screen.high_limit": "Limite alto confermato: %s modelli (oltre il massimo normale di %s) — usa /aepattern limit per modificarlo",
+  "config.jade.plugin_patternlimit.container_patterns": "Contenitori di modelli: numero di modelli"
 }

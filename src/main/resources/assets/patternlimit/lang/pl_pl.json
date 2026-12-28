@@ -13,5 +13,6 @@
   "patternlimit.tooltip.container": "Wzorce: %s (limit: %s)",
   "commands.patternlimit.confirm.required": "Ostrzeżenie: %s wzorców przekracza normalne maksimum %s. Bardzo duże listy wzorców mogą powodować ogromne pakiety i duże zużycie pamięci/pasma klienta. Aby zastosować, uruchom /aepattern limit confirm w ciągu 60 sekund.",
   "commands.patternlimit.confirm.none": "Brak oczekującego wysokiego limitu do potwierdzenia (najpierw uruchom /aepattern limit <value>; żądanie wygasa po 60 sekundach).",
-  "patternlimit.screen.high_limit": "Potwierdzony wysoki limit: %s wzorców (powyżej normalnego maksimum %s) — użyj /aepattern limit, aby go zmienić"
+  "patternlimit.screen.high_limit": "Potwierdzony wysoki limit: %s wzorców (powyżej normalnego maksimum %s) — użyj /aepattern limit, aby go zmienić",
+  "config.jade.plugin_patternlimit.container_patterns": "Kontenery wzorców: liczba wzorców"
 }

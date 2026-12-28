@@ -13,5 +13,6 @@
   "patternlimit.tooltip.container": "Pola: %s (batas: %s)",
   "commands.patternlimit.confirm.required": "Peringatan: %s pola melebihi maksimum normal %s. Daftar pola yang sangat besar dapat menghasilkan paket raksasa dan penggunaan memori/bandwidth klien yang tinggi. Jalankan /aepattern limit confirm dalam 60 detik untuk menerapkannya.",
   "commands.patternlimit.confirm.none": "Tidak ada batas tinggi yang menunggu konfirmasi (jalankan dulu /aepattern limit <value>; permintaan kedaluwarsa setelah 60 detik).",
-  "patternlimit.screen.high_limit": "Batas tinggi terkonfirmasi: %s pola (di atas maksimum normal %s) — gunakan /aepattern limit untuk mengubahnya"
+  "patternlimit.screen.high_limit": "Batas tinggi terkonfirmasi: %s pola (di atas maksimum normal %s) — gunakan /aepattern limit untuk mengubahnya",
+  "config.jade.plugin_patternlimit.container_patterns": "Kontainer pola: jumlah pola"
 }

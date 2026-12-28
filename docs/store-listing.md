@@ -163,7 +163,11 @@ Un Mixin redirige l'appel `ByteBufCodecs.map(..., 128)` de l'initialiseur statiq
 - Code et documentation : MIT © 2026 Suikit.
 - Icône : dérivée des textures d'Applied Energistics 2 — © 2020 Ridanisaurus Rid, © 2013–2020 AlgorithmX2 et al. — sous licence CC BY-NC-SA 3.0 (https://creativecommons.org/licenses/by-nc-sa/3.0/). L'icône est distribuée sous CC BY-NC-SA 3.0 et n'est pas couverte par la licence MIT du reste du projet.
 
-## Changelog v1.4.0 (pour la release)
+## Changelog v1.4.1 (pour la release)
+
+- Fixed Jade integration config translation in all 22 languages (fixes a dev-environment assertion on the title screen with Jade installed; proper label in Jade's plugin config screen).
+
+## Changelog v1.4.0
 
 - High limits above 16384 (up to 32704) now require a two-step confirmation: `/aepattern limit <value>` stores a pending request (warning + 60 s expiry) and `/aepattern limit confirm` (alias `/aepattern confirm`) applies it; pending requests shown by `/aepattern status`.
 - Decode cap raised to 32704; config screen shows a read-only "Confirmed high limit" message above 16384; 3 new strings translated into 22 languages.

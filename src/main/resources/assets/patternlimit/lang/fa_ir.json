@@ -13,5 +13,6 @@
   "patternlimit.tooltip.container": "الگوها: %s (محدودیت: %s)",
   "commands.patternlimit.confirm.required": "هشدار: %s الگو بیشتر از حداکثر عادی %s است. فهرست‌های بزرگ الگو می‌توانند بسته‌های عظیم و مصرف زیاد حافظه/پهنای باند کلاینت ایجاد کنند. برای اعمال، ظرف ۶۰ ثانیه /aepattern limit confirm را اجرا کنید.",
   "commands.patternlimit.confirm.none": "هیچ محدودیت بالای در انتظار تأییدی وجود ندارد (ابتدا /aepattern limit <value> را اجرا کنید؛ درخواست پس از ۶۰ ثانیه منقضی می‌شود).",
-  "patternlimit.screen.high_limit": "محدودیت بالای تأییدشده: %s الگو (بالاتر از حداکثر عادی %s) — برای تغییر از /aepattern limit استفاده کنید"
+  "patternlimit.screen.high_limit": "محدودیت بالای تأییدشده: %s الگو (بالاتر از حداکثر عادی %s) — برای تغییر از /aepattern limit استفاده کنید",
+  "config.jade.plugin_patternlimit.container_patterns": "ظرف‌های الگو: تعداد الگو"
 }

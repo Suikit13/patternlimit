@@ -13,5 +13,6 @@
   "patternlimit.tooltip.container": "แพตเทิร์น: %s (ขีดจำกัด: %s)",
   "commands.patternlimit.confirm.required": "คำเตือน: %s แพตเทิร์นเกินค่าสูงสุดปกติ %s รายการแพตเทิร์นขนาดใหญ่มากอาจทำให้เกิดแพ็กเก็ตขนาดมหึมาและใช้หน่วยความจำ/แบนด์วิดท์ของไคลเอนต์สูง รัน /aepattern limit confirm ภายใน 60 วินาทีเพื่อนำไปใช้",
   "commands.patternlimit.confirm.none": "ไม่มีขีดจำกัดสูงที่รอการยืนยัน (รัน /aepattern limit <value> ก่อน คำขอจะหมดอายุหลัง 60 วินาที)",
-  "patternlimit.screen.high_limit": "ขีดจำกัดสูงที่ยืนยันแล้ว: %s แพตเทิร์น (เกินค่าสูงสุดปกติ %s) — ใช้ /aepattern limit เพื่อเปลี่ยน"
+  "patternlimit.screen.high_limit": "ขีดจำกัดสูงที่ยืนยันแล้ว: %s แพตเทิร์น (เกินค่าสูงสุดปกติ %s) — ใช้ /aepattern limit เพื่อเปลี่ยน",
+  "config.jade.plugin_patternlimit.container_patterns": "คอนเทนเนอร์แพตเทิร์น: จำนวนแพตเทิร์น"
 }

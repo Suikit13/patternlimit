@@ -231,6 +231,10 @@ icon.png                            icône du projet (incluse dans le jar / list
 
 ## Changelog
 
+### 1.4.1
+
+- Correction de la traduction de configuration de l'intégration Jade (`config.jade.plugin_patternlimit.container_patterns`) dans les 22 langues — corrige une assertion en environnement de dev sur l'écran titre avec Jade installé et affiche un libellé propre dans l'écran de config des plugins Jade.
+
 ### 1.4.0
 
 - **Limites hautes au-dessus de 16384 soumises à confirmation :** `/aepattern limit <valeur>` accepte jusqu'à 32704, mais les valeurs au-dessus du maximum normal (16384) ne s'appliquent jamais directement — un avertissement s'affiche et l'opérateur doit confirmer avec `/aepattern limit confirm` (ou `/aepattern confirm`) dans les 60 secondes. Les demandes en attente sont effacées par tout changement/réinitialisation/reload ou à l'expiration ; `/aepattern status` les affiche.

@@ -13,5 +13,6 @@
   "patternlimit.tooltip.container": "樣板：%s（上限：%s）",
   "commands.patternlimit.confirm.required": "警告：%s 個樣板超過正常最大值 %s。大量樣板可能導致巨大的封包並佔用大量用戶端記憶體/頻寬。請在 60 秒內執行 /aepattern limit confirm 以套用。",
   "commands.patternlimit.confirm.none": "沒有待確認的高上限（請先執行 /aepattern limit <value>；要求在 60 秒後過期）。",
-  "patternlimit.screen.high_limit": "已確認的高上限：%s 個樣板（超過正常最大值 %s）— 使用 /aepattern limit 修改"
+  "patternlimit.screen.high_limit": "已確認的高上限：%s 個樣板（超過正常最大值 %s）— 使用 /aepattern limit 修改",
+  "config.jade.plugin_patternlimit.container_patterns": "樣板容器：樣板數量"
 }

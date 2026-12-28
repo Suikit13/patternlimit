@@ -13,5 +13,6 @@
   "patternlimit.tooltip.container": "Mga pattern: %s (limitasyon: %s)",
   "commands.patternlimit.confirm.required": "Babala: ang %s pattern ay lumalampas sa normal na maximum na %s. Ang napakalaking listahan ng pattern ay maaaring magdulot ng malalaking packet at mataas na paggamit ng memory/bandwidth ng client. Patakbuhin ang /aepattern limit confirm sa loob ng 60 segundo para ilapat ito.",
   "commands.patternlimit.confirm.none": "Walang nakabinbing mataas na limitasyon na kukumpirmahin (patakbuhin muna ang /aepattern limit <value>; mag-e-expire ang kahilingan pagkatapos ng 60 segundo).",
-  "patternlimit.screen.high_limit": "Kumpirmadong mataas na limitasyon: %s pattern (lampas sa normal na maximum na %s) — gamitin ang /aepattern limit para baguhin ito"
+  "patternlimit.screen.high_limit": "Kumpirmadong mataas na limitasyon: %s pattern (lampas sa normal na maximum na %s) — gamitin ang /aepattern limit para baguhin ito",
+  "config.jade.plugin_patternlimit.container_patterns": "Mga container ng pattern: bilang ng pattern"
 }

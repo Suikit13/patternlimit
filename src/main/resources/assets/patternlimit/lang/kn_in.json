@@ -13,5 +13,6 @@
   "patternlimit.tooltip.container": "ಪ್ಯಾಟರ್ನ್‌ಗಳು: %s (ಮಿತಿ: %s)",
   "commands.patternlimit.confirm.required": "ಎಚ್ಚರಿಕೆ: %s ಪ್ಯಾಟರ್ನ್‌ಗಳು ಸಾಮಾನ್ಯ ಗರಿಷ್ಠ %s ಮೀರಿವೆ. ತುಂಬಾ ಹೆಚ್ಚು ಪ್ಯಾಟರ್ನ್‌ಗಳು ದೊಡ್ಡ ಪ್ಯಾಕೆಟ್‌ಗಳನ್ನು ಮತ್ತು ಹೆಚ್ಚಿನ ಕ್ಲೈಂಟ್ ಮೆಮೊರಿ/ಬ್ಯಾಂಡ್‌ವಿಡ್ತ್ ಬಳಕೆಯನ್ನು ಉಂಟುಮಾಡಬಹುದು. ಅನ್ವಯಿಸಲು 60 ಸೆಕೆಂಡುಗಳ ಒಳಗೆ /aepattern limit confirm ಚಲಾಯಿಸಿ.",
   "commands.patternlimit.confirm.none": "ದೃಢೀಕರಿಸಲು ಬಾಕಿ ಇರುವ ಹೆಚ್ಚಿನ ಮಿತಿ ಇಲ್ಲ (ಮೊದಲು /aepattern limit <value> ಚಲಾಯಿಸಿ; ವಿನಂತಿ 60 ಸೆಕೆಂಡುಗಳ ನಂತರ ಅವಧಿ ಮುಗಿಯುತ್ತದೆ).",
-  "patternlimit.screen.high_limit": "ದೃಢೀಕರಿಸಿದ ಹೆಚ್ಚಿನ ಮಿತಿ: %s ಪ್ಯಾಟರ್ನ್‌ಗಳು (ಸಾಮಾನ್ಯ ಗರಿಷ್ಠ %s ಮೀರಿ) — ಬದಲಿಸಲು /aepattern limit ಬಳಸಿ"
+  "patternlimit.screen.high_limit": "ದೃಢೀಕರಿಸಿದ ಹೆಚ್ಚಿನ ಮಿತಿ: %s ಪ್ಯಾಟರ್ನ್‌ಗಳು (ಸಾಮಾನ್ಯ ಗರಿಷ್ಠ %s ಮೀರಿ) — ಬದಲಿಸಲು /aepattern limit ಬಳಸಿ",
+  "config.jade.plugin_patternlimit.container_patterns": "ಪ್ಯಾಟರ್ನ್ ಕಂಟೇನರ್‌ಗಳು: ಪ್ಯಾಟರ್ನ್ ಸಂಖ್ಯೆ"
 }

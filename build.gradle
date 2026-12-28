@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.152'
 }
 
-version = '1.4.0'
+version = '1.4.1'
 group = 'com.suikito.patternlimit'
 
 base {
@@ -49,8 +49,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'org.appliedenergistics:appliedenergistics2:19.2.20'
-    compileOnly('maven.modrinth:jade:15.10.6+neoforge') {
+    // implementation (not compileOnly) so AE2 and Jade are also on the runtime classpath of the dev runs (runClient / runServer)
+    implementation 'org.appliedenergistics:appliedenergistics2:19.2.20'
+    implementation('maven.modrinth:jade:15.10.6+neoforge') {
         transitive = false
     }
 }
