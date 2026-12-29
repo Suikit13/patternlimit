@@ -65,3 +65,15 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = 21
 }
+
+// Common sources shared by the root project and every port (identical across versions)
+sourceSets {
+    main {
+        java {
+            srcDir 'shared/src/main/java'
+        }
+        resources {
+            srcDir 'shared/src/main/resources'
+        }
+    }
+}

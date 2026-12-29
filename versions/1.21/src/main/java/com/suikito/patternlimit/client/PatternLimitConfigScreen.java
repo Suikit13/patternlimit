@@ -26,6 +26,8 @@ public final class PatternLimitConfigScreen extends Screen {
     private int serverHideAbove;
     private boolean highLimitManaged;
     private int highLimitValue;
+    private boolean syncPending;
+    private int syncCooldown;
 
     public PatternLimitConfigScreen(Screen parent) {
         super(Component.translatable("patternlimit.screen.title"));
@@ -137,7 +139,26 @@ public final class PatternLimitConfigScreen extends Screen {
     }
 
     @Override
+    public void tick() {
+        super.tick();
+        // Debounce server sync while a slider is being dragged: send at most once every 4 ticks.
+        if (this.syncPending && --this.syncCooldown <= 0) {
+            this.syncPending = false;
+            PatternLimitNetwork.broadcast();
+        }
+    }
+
+    private void scheduleSync() {
+        this.syncPending = true;
+        this.syncCooldown = 4;
+    }
+
+    @Override
     public void onClose() {
+        if (this.syncPending) {
+            this.syncPending = false;
+            PatternLimitNetwork.broadcast();
+        }
         if (!this.serverManaged) {
             PatternLimitConfig.save();
         }
@@ -146,7 +167,7 @@ public final class PatternLimitConfigScreen extends Screen {
         }
     }
 
-    private static final class MaxPatternsSlider extends AbstractSliderButton {
+    private final class MaxPatternsSlider extends AbstractSliderButton {
         MaxPatternsSlider(int x, int y, int width, int height) {
             super(x, y, width, height, Component.empty(), fractionFromValue(PatternLimitConfig.get()));
             updateMessage();
@@ -176,11 +197,11 @@ public final class PatternLimitConfigScreen extends Screen {
         @Override
         protected void applyValue() {
             PatternLimitConfig.set(currentValue());
-            PatternLimitNetwork.broadcast();
+            scheduleSync();
         }
     }
 
-    private static final class HideAboveSlider extends AbstractSliderButton {
+    private final class HideAboveSlider extends AbstractSliderButton {
         HideAboveSlider(int x, int y, int width, int height) {
             super(x, y, width, height, Component.empty(), fractionFromValue(PatternLimitConfig.getHideAbove()));
             updateMessage();
@@ -205,7 +226,7 @@ public final class PatternLimitConfigScreen extends Screen {
         @Override
         protected void applyValue() {
             PatternLimitConfig.setHideAbove(currentValue());
-            PatternLimitNetwork.broadcast();
+            scheduleSync();
         }
     }
 }

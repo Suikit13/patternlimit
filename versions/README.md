@@ -53,6 +53,18 @@ For the 26.x ports, install JDK 25 (e.g. Temurin 25) and make sure Gradle can de
 JDK 25 are installed by `actions/setup-java` and every project in the matrix is built with
 `./gradlew -p <project> build`.
 
+## Shared sources
+
+Code and resources that are identical across every Minecraft version live once in shared/:
+
+- shared/src/main/java: DynamicSlotsCodec, PatternLimitScanner, PatternLimitState, ClientLimitState,
+  PatternLimitJadePlugin, PatternAccessTermMenuMixin, PatternAccessTerminalPacketMixin.
+- shared/src/main/resources: patternlimit.mixins.json and all 22 language files (assets/patternlimit/lang/*.json).
+
+Every build.gradle (root and ports) adds these two directories to sourceSets.main. Edit those files in shared/
+only; version-specific files stay under each project's own src/. Version bootstrap files (neoforge.mods.toml)
+and files that differ per API (commands, config, network payload, config screen, client setup) remain per project.
+
 ## Version-specific source differences
 
 Most code is identical to the root project; only these API changes were adapted:

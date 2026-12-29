@@ -57,3 +57,15 @@ tasks.withType(JavaCompile).configureEach {
 tasks.named('jar') {
     archiveFileName = "patternlimit-${version}-mc1.20.5.jar"
 }
+
+// Common sources shared by the root project and every port (identical across versions)
+sourceSets {
+    main {
+        java {
+            srcDir '../../shared/src/main/java'
+        }
+        resources {
+            srcDir '../../shared/src/main/resources'
+        }
+    }
+}
