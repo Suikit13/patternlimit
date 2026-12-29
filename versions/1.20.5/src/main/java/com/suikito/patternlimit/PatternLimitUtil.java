@@ -40,8 +40,12 @@ public final class PatternLimitUtil {
         if (inv == null) {
             return false;
         }
-        int count = 0;
         int size = inv.size();
+        if (size <= hideAbove) {
+            // Even if every slot were filled, the container could not exceed hideAbove.
+            return false;
+        }
+        int count = 0;
         for (int i = 0; i < size; i++) {
             ItemStack stack = inv.getStackInSlot(i);
             if (stack != null && !stack.isEmpty()) {

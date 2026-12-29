@@ -45,7 +45,7 @@ public final class PatternLimitScanner {
                 if (chunk == null) {
                     continue;
                 }
-                for (BlockEntity blockEntity : List.copyOf(chunk.getBlockEntities().values())) {
+                for (BlockEntity blockEntity : chunk.getBlockEntities().values()) {
                     if (!(blockEntity instanceof PatternContainer container)) {
                         continue;
                     }

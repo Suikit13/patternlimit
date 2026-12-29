@@ -65,7 +65,13 @@ public abstract class PatternAccessTermMenuMixin {
                 if (container == null || !patternlimit$isVisible(container)) {
                     continue;
                 }
-                int count = PatternLimitUtil.countPatterns(container.getTerminalPatternInventory());
+                InternalInventory inv = container.getTerminalPatternInventory();
+                // A container cannot hold more patterns than it has slots: skip the slot scan
+                // entirely when it is dimensioned to stay within the current limit.
+                if (inv == null || inv.size() <= limit) {
+                    continue;
+                }
+                int count = PatternLimitUtil.countPatterns(inv);
                 if (count > limit && count > worstCount) {
                     worst = container;
                     worstCount = count;

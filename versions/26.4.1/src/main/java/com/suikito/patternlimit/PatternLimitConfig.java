@@ -23,6 +23,7 @@ public final class PatternLimitConfig {
     public static final ModConfigSpec.IntValue HIDE_ABOVE;
 
     private static volatile int current = DEFAULT;
+    private static volatile int hideAbove = 0;
     private static volatile boolean syncedFromConfig = false;
 
     static {
@@ -57,6 +58,7 @@ public final class PatternLimitConfig {
     public static void onConfigChanged(ModConfigEvent event) {
         if (event.getConfig().getSpec() == SPEC) {
             current = MAX_PATTERNS.getAsInt();
+            hideAbove = HIDE_ABOVE.getAsInt();
             syncedFromConfig = true;
             PatternLimitNetwork.broadcast();
         }
@@ -71,6 +73,7 @@ public final class PatternLimitConfig {
             MAX_PATTERNS.clearCache();
             HIDE_ABOVE.clearCache();
             current = MAX_PATTERNS.getAsInt();
+            hideAbove = HIDE_ABOVE.getAsInt();
             syncedFromConfig = true;
         }
         PatternLimitNetwork.broadcast();
@@ -78,26 +81,26 @@ public final class PatternLimitConfig {
     }
 
     public static int getHideAbove() {
-        if (SPEC.isLoaded()) {
-            try {
-                return HIDE_ABOVE.getAsInt();
-            } catch (RuntimeException ignored) {
-                // Config not available, treat as disabled.
-            }
-        }
-        return 0;
+        ensureLoaded();
+        return hideAbove;
     }
 
     public static int get() {
+        ensureLoaded();
+        return current;
+    }
+
+    /** Reads both cached values from the config once it is loaded. */
+    private static void ensureLoaded() {
         if (!syncedFromConfig && SPEC.isLoaded()) {
             try {
                 current = MAX_PATTERNS.getAsInt();
+                hideAbove = HIDE_ABOVE.getAsInt();
                 syncedFromConfig = true;
             } catch (RuntimeException ignored) {
-                // Config not available yet, keep the default.
+                // Config not available yet, keep the defaults.
             }
         }
-        return current;
     }
 
     /**
@@ -135,6 +138,7 @@ public final class PatternLimitConfig {
     public static void setHideAbove(int value) {
         int clamped = Math.max(0, Math.min(ABSOLUTE_MAX, value));
         HIDE_ABOVE.set(clamped);
+        hideAbove = clamped;
     }
 
     /** Normal setter: always stays within [MIN, MAX] (values above MAX are clamped down to MAX). */
