@@ -1,6 +1,6 @@
 # Store listing — Pattern Access Limit (`patternlimit`)
 
-Textes prêts à coller pour Modrinth et CurseForge (v1.5.0). Le README du dépôt reste la référence complète.
+Textes prêts à coller pour Modrinth et CurseForge (v1.5.1). Le README du dépôt reste la référence complète.
 
 ## Métadonnées
 
@@ -9,7 +9,7 @@ Textes prêts à coller pour Modrinth et CurseForge (v1.5.0). Le README du dép�
 | Nom (EN) | Pattern Access Limit |
 | Nom (FR) | Pattern Access Limit (limite du terminal d'accès aux patterns AE2) |
 | Slug | `patternlimit` |
-| Version | 1.5.0 |
+| Version | 1.5.1 |
 | Licence | MIT (code et documentation) · CC BY-NC-SA 3.0 (icône, dérivée des textures d'AE2 — © 2020 Ridanisaurus Rid, © 2013–2020 AlgorithmX2 et al.) |
 | Minecraft | 1.21.1 |
 | Loader | NeoForge 21.1.169+ |
@@ -55,7 +55,7 @@ Pattern Access Limit replaces the fixed 128 with a configurable limit (default 2
 - **High limits (> 16384, up to 32704) require confirmation:** `/aepattern limit <value>` only stores a pending request (60 s lifetime) with a warning; `/aepattern limit confirm` (or `/aepattern confirm`) must be run afterwards to apply it.
 - **`hideAbove` in game:** `/aepattern hideabove <value>` hides containers with more than N patterns (saved and synced), `/aepattern hideabove off` disables it; also a Hide above slider in the config screen.
 - **`/aepattern scan [radius]` & lowering warning:** lists pattern containers around you (default 32, max 128 blocks) with counts and `[exceeds limit]` / `[hidden by hideAbove]` flags; lowering the limit below nearby containers shows a red warning naming the largest one.
-- ✅ **Testing status:** version 1.5.0 was tested in multiplayer on a local dedicated server (NeoForge 21.1.268 + AE2 19.2.20) with a client running Jade 15.10.6: commands (`limit`, `hideabove`, `scan`, `status`, high-limit confirmation, out-of-range rejection), server→client sync (limit + `hideAbove`, item tooltip, Jade overlay), the config screen (two sliders in singleplayer, read-only server values) and the two-step high-limit confirmation all work. Singleplayer works too. Versions 1.3.0 and 1.4.0 were only verified on a dedicated server (commands, config reload, mixin application) and not in multiplayer on those builds. Please report any issue on GitHub.
+- ✅ **Testing status:** the 1.5.0 feature set was tested in multiplayer on a local dedicated server (NeoForge 21.1.268 + AE2 19.2.20) with a client running Jade 15.10.6: commands (`limit`, `hideabove`, `scan`, `status`, high-limit confirmation, out-of-range rejection), server→client sync (limit + `hideAbove`, item tooltip, Jade overlay), the config screen (two sliders in singleplayer, read-only server values) and the two-step high-limit confirmation all work. Singleplayer works too. Versions 1.3.0 and 1.4.0 were only verified on a dedicated server (commands, config reload, mixin application) and not in multiplayer on those builds. Please report any issue on GitHub. Version 1.5.1 adds only performance and packaging improvements (no feature change) and passed the 1.21 dedicated-server command test and the 8-project CI build.
 - Clear diagnostics: instead of a cryptic netty error, an overflowing container shows a readable translated message to the player and logs the container name, position, pattern count and limit for admins.
 - Tooltip line on AE2's ME Pattern Access Terminal item with the current limit; optional Jade tooltip on pattern containers (`Patterns: X (limit: Y)`).
 - Project icon shown in the NeoForge Mods list.

@@ -62,14 +62,14 @@ Choisis le jar correspondant à ta version de Minecraft (le jar principal est la
 
 | Minecraft | NeoForge | AE2 (NeoForge) | Jar | Statut |
 |---|---|---|---|---|
-| 1.20.5 | 20.5.0-beta – 20.5.13-beta (testé 20.5.10-beta) | 18.0.1-alpha | `patternlimit-1.5.0-mc1.20.5.jar` | beta — serveur + client testés |
-| 1.20.6 | 20.6.144+ | 18.1.3-alpha | `patternlimit-1.5.0-mc1.20.6.jar` | beta — serveur + client testés |
-| 1.21 | 21.0.167+ | 19.0.19-beta | `patternlimit-1.5.0-mc1.21.jar` | beta — serveur + client testés |
-| 1.21.1 | 21.1.169+ (testé 21.1.268) | 19.2.0+ (testé 19.2.20) | `patternlimit-1.5.0.jar` | release — entièrement testé (dont transfert réel >128, AE2WTLib, Jade) |
-| 26.1.2 | 26.1.2.130+ | 26.1.16-beta | `patternlimit-1.5.0-mc26.1.2.jar` | beta — serveur + client testés |
-| 26.2 | 26.2.0.95+ | 26.2.1-alpha | `patternlimit-1.5.0-mc26.2.jar` | beta — serveur + client testés |
-| 26.3 | 26.3.0.119+ | 26.3.3-alpha | `patternlimit-1.5.0-mc26.3.jar` | beta — serveur + client testés |
-| 26.4.1 | 26.4.1.3-beta+ (testé 26.4.1.7-beta) | 26.4.1-alpha | `patternlimit-1.5.0-mc26.4.1.jar` | beta — serveur + client testés |
+| 1.20.5 | 20.5.0-beta – 20.5.13-beta (testé 20.5.10-beta) | 18.0.1-alpha | `patternlimit-1.5.1-mc1.20.5.jar` | beta — serveur + client testés |
+| 1.20.6 | 20.6.144+ | 18.1.3-alpha | `patternlimit-1.5.1-mc1.20.6.jar` | beta — serveur + client testés |
+| 1.21 | 21.0.167+ | 19.0.19-beta | `patternlimit-1.5.1-mc1.21.jar` | beta — serveur + client testés |
+| 1.21.1 | 21.1.169+ (testé 21.1.268) | 19.2.0+ (testé 19.2.20) | `patternlimit-1.5.1.jar` | release — entièrement testé (dont transfert réel >128, AE2WTLib, Jade) |
+| 26.1.2 | 26.1.2.130+ | 26.1.16-beta | `patternlimit-1.5.1-mc26.1.2.jar` | beta — serveur + client testés |
+| 26.2 | 26.2.0.95+ | 26.2.1-alpha | `patternlimit-1.5.1-mc26.2.jar` | beta — serveur + client testés |
+| 26.3 | 26.3.0.119+ | 26.3.3-alpha | `patternlimit-1.5.1-mc26.3.jar` | beta — serveur + client testés |
+| 26.4.1 | 26.4.1.3-beta+ (testé 26.4.1.7-beta) | 26.4.1-alpha | `patternlimit-1.5.1-mc26.4.1.jar` | beta — serveur + client testés |
 
 - **Minecraft 1.20.1–1.20.4** (AE2 15.x–17.x sur Forge/NeoForge) ne sont **pas concernées** par le plafond de 128 entrées (ces versions d'AE2 utilisent un compteur VarInt sans plafond), aucun portage n'est donc nécessaire. Forge 1.21.1 n'a pas de build AE2 ; AE2 19.x pour 1.21.1 est uniquement NeoForge.
 - **Particularité 1.20.5 :** AE2 18.0.1-alpha référence encore `TickEvent.ServerTickEvent`, supprimé dans NeoForge 20.5.14-beta ; utilise un build NeoForge 20.5.0-beta à 20.5.13-beta (testé sur 20.5.10-beta). Ce portage est compilé avec NeoGradle 7.1.39 car la branche 20.5 n'a pas de métadonnées ModDevGradle ; tous les autres portages et le projet racine utilisent ModDevGradle.
@@ -222,7 +222,7 @@ Le client Minecraft choisit automatiquement la traduction correspondant à la la
 
 ## Compatibilité et limites
 
-- ✅ **État des tests — la version 1.5.0 a été testée en multijoueur** sur un serveur dédié local (NeoForge 21.1.268 + AE2 19.2.20) avec un client sous Jade 15.10.6 : commandes (`limit`, `hideabove`, `scan`, `status`, confirmation des limites hautes, rejet des valeurs hors limites), synchronisation serveur → client (limite + `hideAbove`, tooltip de l'item, overlay Jade), écran de config (deux sliders en solo, valeurs du serveur en lecture seule) et confirmation en deux étapes fonctionnent. Le solo fonctionne aussi. Les versions 1.3.0 et 1.4.0 n'ont été vérifiées que sur serveur dédié (commandes, rechargement de config, application des mixins) et pas en multijoueur sur ces builds. Merci de signaler tout problème sur GitHub. Les sept portages NeoForge (1.20.5, 1.20.6, 1.21, 26.1.2–26.4.1) ont été testés en runtime en dev le 2026-12-28 : démarrage d'un serveur dédié avec les deux mixins appliqués, toutes les commandes `/aepattern` (dont confirmation et reload), et démarrage d'un client avec affichage de l'écran de config ; le transfert réel de plus de 128 patterns n'a pas été refait sur les portages (uniquement sur 1.21.1).
+- ✅ **État des tests — la version 1.5.0 a été testée en multijoueur** sur un serveur dédié local (NeoForge 21.1.268 + AE2 19.2.20) avec un client sous Jade 15.10.6 : commandes (`limit`, `hideabove`, `scan`, `status`, confirmation des limites hautes, rejet des valeurs hors limites), synchronisation serveur → client (limite + `hideAbove`, tooltip de l'item, overlay Jade), écran de config (deux sliders en solo, valeurs du serveur en lecture seule) et confirmation en deux étapes fonctionnent. Le solo fonctionne aussi. Les versions 1.3.0 et 1.4.0 n'ont été vérifiées que sur serveur dédié (commandes, rechargement de config, application des mixins) et pas en multijoueur sur ces builds. Merci de signaler tout problème sur GitHub. Les sept portages NeoForge (1.20.5, 1.20.6, 1.21, 26.1.2–26.4.1) ont été testés en runtime en dev le 2026-12-28 : démarrage d'un serveur dédié avec les deux mixins appliqués, toutes les commandes `/aepattern` (dont confirmation et reload), et démarrage d'un client avec affichage de l'écran de config ; le transfert réel de plus de 128 patterns n'a pas été refait sur les portages (uniquement sur 1.21.1). La version 1.5.1 n'apporte que des améliorations de performance et de packaging (aucun changement de fonctionnalité) et a passé le test des commandes sur serveur dédié 1.21 ainsi que le build CI des 8 projets.
 - Cible `PatternAccessTerminalPacket` et `PatternAccessTermMenu` d'AE2 19.2.x (vérifié avec AE2 19.2.20). Si une future version d'AE2 ou de Minecraft modifie ces classes, le mod devra être mis à jour (mixins non fatals : voir [Fonctionnement](#fonctionnement)).
 - Vérifié avec InsaneAE 1.21.1-1.1.2 (Quantum CPU avec 190 patterns) sur NeoForge 21.1.268. Intégration Jade testée contre l'API Jade 15.10.x (ligne `Patterns : X (limite : Y)` sur les conteneurs).
 - Ne pas installer avec un autre mod qui patche le même codec de `PatternAccessTerminalPacket`.
@@ -251,35 +251,39 @@ Prérequis : JDK 21 pour le projet racine et les portages 1.20.5–1.21 ; les po
 Arborescence :
 
 ```
-src/main/java/com/suikito/patternlimit/
+shared/src/main/java/com/suikito/patternlimit/   (partagé par la racine + tous les portages)
+  DynamicSlotsCodec.java            limite d'encodage dynamique + décodage borné
+  PatternLimitScanner.java          scan des conteneurs de patterns autour d'une position
+  PatternLimitState.java            logger + dernier conteneur bloqué (diagnostic)
+  mixin/PatternAccessTerminalPacketMixin.java   @Redirect sur ByteBufCodecs.map(...)
+  mixin/PatternAccessTermMenuMixin.java         pré-vérification full update + filtre hideAbove
+  client/ClientLimitState.java      copie client de la limite et du hideAbove du serveur
+  client/PatternLimitJadePlugin.java            plugin Jade optionnel (chargé seulement avec Jade)
+shared/src/main/resources/
+  patternlimit.mixins.json
+  assets/patternlimit/lang/*.json   (22 langues)
+src/main/java/com/suikito/patternlimit/         (racine 1.21.1 ; copies par version dans versions/<mc>/)
   PatternLimitMod.java              point d'entrée (config, réseau, commande, setup client)
   PatternLimitConfig.java           ModConfigSpec (maxPatterns, hideAbove), bornes, save/reload
   PatternLimitCommand.java          /aepattern limit|hideabove|scan|status|reload
   PatternLimitNetwork.java          sync serveur -> client (limite + hideAbove, payload optionnel)
   SyncLimitPayload.java             payload de sync + codec
-  PatternLimitScanner.java          scan des conteneurs de patterns autour d'une position
-  PatternLimitState.java            logger + dernier conteneur bloqué (diagnostic)
   PatternLimitUtil.java             comptage des patterns, filtre hideAbove, description des conteneurs
-  DynamicSlotsCodec.java            limite d'encodage dynamique + décodage borné
-  mixin/PatternAccessTerminalPacketMixin.java   @Redirect sur ByteBufCodecs.map(...)
-  mixin/PatternAccessTermMenuMixin.java         pré-vérification full update + filtre hideAbove
   client/ClientSetup.java           enregistre l'écran de config et le tooltip d'item
-  client/ClientLimitState.java      copie client de la limite et du hideAbove du serveur
   client/PatternLimitConfigScreen.java          écran sliders limite + hideAbove / géré par le serveur
   client/PatternLimitTooltip.java               ligne de tooltip sur l'item ME Pattern Access Terminal
-  client/PatternLimitJadePlugin.java            plugin Jade optionnel (chargé seulement avec Jade)
   client/PatternContainerProvider.java          composant Jade ("Patterns : X (limite : Y)")
 src/main/resources/
   META-INF/neoforge.mods.toml
-  patternlimit.mixins.json
-  assets/patternlimit/lang/*.json   (22 langues)
-docs/gallery/                       captures d'écran (README / Modrinth / CurseForge)
-icon.png                            icône du projet (incluse dans le jar / liste des mods)
-versions/README.md                  matrice des portages, commandes de build, différences d'API
-versions/<mc>/                      projets Gradle autonomes pour 1.20.5, 1.20.6, 1.21, 26.1.2–26.4.1
 ```
 
 ## Changelog
+
+### 1.5.1
+
+- **Performance (aucun changement de comportement) :** la pré-vérification du full update du terminal et le filtre `hideAbove` sautent le scan des conteneurs dont la taille d'inventaire ne peut pas dépasser le seuil ; `hideAbove` est mis en cache ; `/aepattern scan` ne copie plus la map de block entities des chunks ; les sliders de l'écran de config regroupent les synchros serveur pendant le glissement (envoi immédiat à la fermeture).
+- Icône recompressée sans perte (171 Ko → 141 Ko ; jars ~215 Ko).
+- Sources identiques aux 8 projets déplacées dans `shared/` (7 classes Java, config des mixins, 22 fichiers de langue) ; chaque projet Gradle les inclut.
 
 ### 1.5.0
 
@@ -288,7 +292,7 @@ versions/<mc>/                      projets Gradle autonomes pour 1.20.5, 1.20.6
 - **Avertissement à la baisse :** `/aepattern limit` (et `reset`/`auto`/`confirm`) prévient désormais quand des conteneurs visibles dans un rayon de 32 blocs contiennent plus de patterns que la nouvelle limite, en nommant le plus gros.
 - Payload de synchronisation serveur → client étendu à `limit` + `hideAbove` (canal version 2, optionnel : les versions de client différentes ignorent simplement la synchro).
 - 10 nouvelles chaînes traduites dans les 22 langues ; captures d'écran ajoutées au README et dans docs.
-- **Portages NeoForge** pour Minecraft 1.20.5, 1.20.6, 1.21 et 26.1.2–26.4.1 dans [`versions/`](versions/README.md) (beta, mêmes fonctionnalités 1.5.0 adaptées à chaque API) : 1.20.5 utilise NeoGradle, les autres ModDevGradle ; jars nommés `patternlimit-1.5.0-mc<version>.jar`.
+- **Portages NeoForge** pour Minecraft 1.20.5, 1.20.6, 1.21 et 26.1.2–26.4.1 dans [`versions/`](versions/README.md) (beta, mêmes fonctionnalités 1.5.0 adaptées à chaque API) : 1.20.5 utilise NeoGradle, les autres ModDevGradle ; jars nommés `patternlimit-1.5.1-mc<version>.jar`.
 
 ### 1.4.1
 

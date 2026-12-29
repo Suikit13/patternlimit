@@ -40,7 +40,8 @@ $classes = Join-Path $proj "build\classes"
 if (Test-Path $classes) { Remove-Item $classes -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $classes | Out-Null
 
-$src = Get-ChildItem (Join-Path $proj "src\main\java") -Recurse -Filter *.java | ForEach-Object { $_.FullName }
+$srcDirs = @((Join-Path $proj "src\main\java"), (Join-Path $proj "shared\src\main\java"))
+$src = $srcDirs | Where-Object { Test-Path $_ } | ForEach-Object { Get-ChildItem $_ -Recurse -Filter *.java } | ForEach-Object { $_.FullName }
 $javacArgs = @("-encoding", "UTF-8", "--release", "21", "-nowarn", "-cp", $cp, "-d", $classes) + $src
 $prevEap = $ErrorActionPreference
 $ErrorActionPreference = "Continue"
@@ -52,9 +53,10 @@ if ($LASTEXITCODE -ne 0) {
 }
 if ($output) { $output | ForEach-Object { "javac: $_" } }
 
-# Copy resources next to classes
-$res = Join-Path $proj "src\main\resources"
-Copy-Item (Join-Path $res "*") $classes -Recurse -Force
+# Copy resources next to classes (project-specific first, then shared)
+foreach ($res in @((Join-Path $proj "src\main\resources"), (Join-Path $proj "shared\src\main\resources"))) {
+    if (Test-Path $res) { Copy-Item (Join-Path $res "*") $classes -Recurse -Force }
+}
 
 # Include the project icon in the jar (referenced by logoFile in neoforge.mods.toml)
 $icon = Join-Path $proj "icon.png"
@@ -63,7 +65,7 @@ if (Test-Path $icon) { Copy-Item $icon (Join-Path $classes "icon.png") -Force }
 # Package jar
 $jarDir = Join-Path $proj "build\libs"
 New-Item -ItemType Directory -Force -Path $jarDir | Out-Null
-$jarPath = Join-Path $jarDir "patternlimit-1.5.0.jar"
+$jarPath = Join-Path $jarDir "patternlimit-1.5.1.jar"
 if (Test-Path $jarPath) { Remove-Item $jarPath -Force }
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem

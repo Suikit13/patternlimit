@@ -44,8 +44,8 @@ From the repository root:
 .\gradlew.bat -p versions\26.4.1 build
 ```
 
-The jar is written to `versions/<mc>/build/libs/patternlimit-1.5.0-mc<mc>.jar`
-(the root project builds `build/libs/patternlimit-1.5.0.jar`).
+The jar is written to `versions/<mc>/build/libs/patternlimit-1.5.1-mc<mc>.jar`
+(the root project builds `build/libs/patternlimit-1.5.1.jar`).
 
 For the 26.x ports, install JDK 25 (e.g. Temurin 25) and make sure Gradle can detect it
 (`org.gradle.java.installations.paths=...` in `~/.gradle/gradle.properties`, or CI's
@@ -95,3 +95,10 @@ Every port was booted in a dev dedicated server and a dev client against the AE2
   and `PatternLimitJadePlugin` loads (where AE2's own Jade plugin also loads).
 - The live transfer of a container with more than 128 patterns to a real Pattern Access Terminal was validated on
   **1.21.1 only** (190 patterns with AE2WTLib + Jade); the ports use the same `DynamicSlotsCodec` and mixin code.
+
+## Re-test after the 1.5.1 refactor (2026-12-29)
+
+Version 1.5.1 moves the sources shared by all projects into `shared/` and adds performance/packaging
+improvements without changing behaviour. All 8 projects (root + 7 ports) build locally and in CI;
+the 1.21 port passed the dedicated-server command test (`status`, `limit`, `hideabove`, `scan`,
+high-limit confirmation).

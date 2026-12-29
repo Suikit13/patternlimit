@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.5.1 — 2026-12-29
+
+### Changed
+- **Performance (no behaviour change):** the Pattern Access Terminal full-update pre-check and the `hideAbove` filter now skip scanning a container's slots when its inventory size cannot exceed the threshold; `hideAbove` is cached alongside `maxPatterns`; `/aepattern scan` no longer copies each chunk's block-entity map; the config screen's sliders debounce server sync while dragging (at most one sync every 4 ticks, flushed on close).
+- **Smaller jar:** project icon recompressed losslessly (171 KB → 141 KB; jars ≈ 215 KB instead of 244 KB).
+- **Maintenance:** code and resources identical across all 8 projects (root + 7 ports) now live in `shared/` (7 Java classes, `patternlimit.mixins.json`, 22 language files) and are included by every Gradle project; no behaviour change, same features as 1.5.0.
+
+### Testing status
+- Version 1.5.1 brings only performance and packaging improvements over 1.5.0. Dedicated-server command test on 1.21 (`status`, `limit`, `hideabove`, `scan`, high-limit confirmation) and the 8-project CI build passed; the feature set is unchanged from 1.5.0 (tested in multiplayer).
+
 ## 1.5.0 — 2026-12-28
 
 ### Added

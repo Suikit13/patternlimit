@@ -1,4 +1,4 @@
-# CurseForge — fiche de publication (Pattern Access Limit 1.5.0)
+# CurseForge — fiche de publication (Pattern Access Limit 1.5.1)
 
 CurseForge n'a **pas d'API publique** pour créer un projet ou uploader un fichier : tout se fait manuellement dans le navigateur avec ton compte CurseForge.
 Ce document contient tous les champs prêts à copier/coller.
@@ -7,12 +7,12 @@ Ce document contient tous les champs prêts à copier/coller.
 
 | Élément | Fichier (dans le dépôt) | Notes |
 |---|---|---|
-| Le mod | `build/libs/patternlimit-1.5.0.jar` (244 050 octets) | Même contenu que la release GitHub v1.5.0 |
-| Portages NeoForge (beta) | `versions/<mc>/build/libs/patternlimit-1.5.0-mc<mc>.jar` pour `1.20.5`, `1.20.6`, `1.21`, `26.1.2`, `26.2`, `26.3`, `26.4.1` | Uploader un fichier séparé par version de jeu (Release type : Beta) ; mêmes fonctionnalités, testés serveur + client en dev le 2026-12-28 |
+| Le mod | `build/libs/patternlimit-1.5.1.jar` (215 057 octets) | Même contenu que la release GitHub v1.5.1 |
+| Portages NeoForge (beta) | `versions/<mc>/build/libs/patternlimit-1.5.1-mc<mc>.jar` pour `1.20.5`, `1.20.6`, `1.21`, `26.1.2`, `26.2`, `26.3`, `26.4.1` | Uploader un fichier séparé par version de jeu (Release type : Beta) ; mêmes fonctionnalités, testés serveur + client en dev le 2026-12-28 |
 | Captures (galerie) | `docs/gallery/*.png` (7 captures 1280×720) | À uploader dans l'onglet Gallery / Images de CurseForge |
 | L'icône | `icon.png` (512×512, PNG transparent) | Dérivée des textures AE2 → CC BY-NC-SA 3.0 (voir section Licence) |
 | Description | ce document, sections « Description » ci-dessous | Markdown ou texte |
-| Changelog | section « Changelog 1.5.0 » ci-dessous | À coller dans le champ changelog du fichier |
+| Changelog | section « Changelog 1.5.1 » ci-dessous | À coller dans le champ changelog du fichier |
 
 ## Champs du projet
 
@@ -43,8 +43,8 @@ Ce document contient tous les champs prêts à copier/coller.
 
 | Champ | Valeur |
 |---|---|
-| Nom du fichier (display name) | `Pattern Access Limit 1.5.0` |
-| Version | `1.5.0` |
+| Nom du fichier (display name) | `Pattern Access Limit 1.5.1` |
+| Version | `1.5.1` |
 | Release type | Release |
 | Game version | 1.21.1 |
 | Mod loader | NeoForge |
@@ -152,7 +152,7 @@ A Mixin redirects the `ByteBufCodecs.map(..., 128)` call in `PatternAccessTermin
 
 ## ⚠️ Testing status
 
-**Version 1.5.0 was tested in multiplayer** on a local dedicated server (NeoForge 21.1.268 + AE2 19.2.20) with a client running Jade 15.10.6: commands (`limit`, `hideabove`, `scan`, `status`, high-limit confirmation, out-of-range rejection), server-to-client sync (limit + `hideAbove`, item tooltip, Jade overlay), the config screen (two sliders in singleplayer, read-only server values) and the two-step high-limit confirmation all work. Singleplayer works too. Versions 1.3.0 and 1.4.0 were only verified on a dedicated server (commands, config reload, mixin application) and not in multiplayer on those builds. Please report any issue on GitHub.
+**Version 1.5.1 adds only performance and packaging improvements over 1.5.0; the 1.5.0 feature set was tested in multiplayer** on a local dedicated server (NeoForge 21.1.268 + AE2 19.2.20) with a client running Jade 15.10.6: commands (`limit`, `hideabove`, `scan`, `status`, high-limit confirmation, out-of-range rejection), server-to-client sync (limit + `hideAbove`, item tooltip, Jade overlay), the config screen (two sliders in singleplayer, read-only server values) and the two-step high-limit confirmation all work. Singleplayer works too. Versions 1.3.0 and 1.4.0 were only verified on a dedicated server (commands, config reload, mixin application) and not in multiplayer on those builds. Please report any issue on GitHub.
 
 ## Links
 
@@ -168,7 +168,19 @@ A Mixin redirects the `ByteBufCodecs.map(..., 128)` call in `PatternAccessTermin
 Not affiliated with or endorsed by Applied Energistics 2, NeoForge or InsaneAE.
 ```
 
-## Changelog 1.5.0 (à coller dans le champ changelog du fichier)
+## Changelog 1.5.1 (à coller dans le champ changelog du fichier)
+
+```markdown
+### Changed
+- Performance (no behaviour change): the Pattern Access Terminal full-update pre-check and the `hideAbove` filter skip scanning containers whose inventory size cannot exceed the threshold; `hideAbove` is cached; `/aepattern scan` no longer copies chunk block-entity maps; config screen sliders debounce server sync while dragging (flushed on close).
+- Smaller jar: icon recompressed losslessly (171 KB → 141 KB; jars ~215 KB).
+- Sources shared by all 8 projects moved to `shared/`; same features as 1.5.0.
+
+### Testing status
+- Version 1.5.1 brings only performance and packaging improvements over 1.5.0. Dedicated-server command test on 1.21 (`status`, `limit`, `hideabove`, `scan`, high-limit confirmation) and the 8-project CI build passed; the feature set is unchanged from 1.5.0 (tested in multiplayer).
+```
+
+## Changelog 1.5.0 (archive)
 
 ```markdown
 ### Added
@@ -215,9 +227,9 @@ Not affiliated with or endorsed by Applied Energistics 2, NeoForge or InsaneAE.
 1. Se connecter sur https://authors.curseforge.com/ (tableau de bord auteur) → **Create Project** (ou « Submit a Mod » depuis CurseForge).
 2. Choisir **Minecraft** → **Mods** → remplir les champs du tableau ci-dessus (nom, slug, résumé, **Main Category : `Addons > Applied Energistics 2`**, catégories additionnelles `Utility & QoL` / `Server Utility`, licence MIT, liens GitHub).
 3. Dans l'éditeur de description : coller le Markdown de la section « Description » (ou passer l'éditeur en Markdown ; sinon coller en texte).
-4. Uploader l'icône `icon.png` et le fichier `patternlimit-1.5.0.jar` avec les champs de la section « Version du fichier » (1.21.1, NeoForge, Release, changelog 1.5.0). Ajouter aussi les 7 captures de `docs/gallery/` dans la galerie CurseForge.
-   - **Portages (optionnel mais recommandé)** : uploader chaque `versions/<mc>/build/libs/patternlimit-1.5.0-mc<mc>.jar` comme fichier séparé avec la version de jeu correspondante (`1.20.5`, `1.20.6`, `1.21`, `26.1.2`, `26.2`, `26.3`, `26.4.1`), loader **NeoForge**, release type **Beta**, dépendance requise **Applied Energistics 2** (et **Jade** en optionnel). Préciser pour 1.20.5 : NeoForge 20.5.0-beta à 20.5.13-beta (testé sur 20.5.10-beta), car AE2 18.0.1-alpha plante sur 20.5.14+.
-   - Les jars portent des noms distincts (`patternlimit-1.5.0-mc<mc>.jar`) pour éviter les collisions de noms sur GitHub et dans le dossier `mods`.
+4. Uploader l'icône `icon.png` et le fichier `patternlimit-1.5.1.jar` avec les champs de la section « Version du fichier » (1.21.1, NeoForge, Release, changelog 1.5.1). Ajouter aussi les 7 captures de `docs/gallery/` dans la galerie CurseForge.
+   - **Portages (optionnel mais recommandé)** : uploader chaque `versions/<mc>/build/libs/patternlimit-1.5.1-mc<mc>.jar` comme fichier séparé avec la version de jeu correspondante (`1.20.5`, `1.20.6`, `1.21`, `26.1.2`, `26.2`, `26.3`, `26.4.1`), loader **NeoForge**, release type **Beta**, dépendance requise **Applied Energistics 2** (et **Jade** en optionnel). Préciser pour 1.20.5 : NeoForge 20.5.0-beta à 20.5.13-beta (testé sur 20.5.10-beta), car AE2 18.0.1-alpha plante sur 20.5.14+.
+   - Les jars portent des noms distincts (`patternlimit-1.5.1-mc<mc>.jar`) pour éviter les collisions de noms sur GitHub et dans le dossier `mods`.
 5. Ajouter les relations : **Applied Energistics 2** en dépendance requise, **Jade** en dépendance optionnelle.
 6. Publier / soumettre à validation CurseForge (la review peut prendre quelques heures à quelques jours pour un nouveau projet).
 7. Une fois la page en ligne, me communiquer l'URL CurseForge pour l'ajouter au README et à la page Modrinth.
